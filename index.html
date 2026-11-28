@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>neloqir-dev|手作業を減らす仕組みを作ります</title>
+  <meta name="description" content="データの収集と業務の自動化を請け負う、個人の開発者です。実際に触れるデモつきの作品を7本公開しています。">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1+Code:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top wrap">
+    <p class="handle">neloqir-dev</p>
+    <h1>手作業を減らす<br>仕組みを作ります</h1>
+    <p class="lead">データの収集と業務の自動化を請け負う、個人の開発者です。毎日くり返している確認や転記を、自動で動く仕組みに置きかえます。</p>
+    <p class="lead-note">下の7つは、どれもその場で触って試せます。画面のデータは説明用の架空のものです。</p>
+  </header>
+
+  <main class="wrap">
+    <h2 id="works-title">作品</h2>
+    <ol class="works" aria-labelledby="works-title">
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/form-to-sheet-notifier/"><img src="images/form-to-sheet-notifier.jpg" width="800" height="500" alt="予約・問い合わせの自動化のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>予約・問い合わせの自動化</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">届いた予約を表に書き写し、確認メールを返す</dd></div>
+            <div><dt>これから</dt><dd>送信されたら、記録・通知・返信まで自動で進む</dd></div>
+          </dl>
+          <p class="detail">フォームの内容をスプレッドシートに記録し、お店に通知して、お客様に確認メールを返します。満席や二重送信も、その場で判定します。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/form-to-sheet-notifier/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/form-to-sheet-notifier">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/invoice-pdf-to-csv/"><img src="images/invoice-pdf-to-csv.jpg" width="800" height="500" alt="請求書・伝票PDFのデータ化のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>請求書・伝票PDFのデータ化</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">請求書を見ながら、会計ソフトに手で打ちこむ</dd></div>
+            <div><dt>これから</dt><dd>読み取って検算し、会計用の表にまとめる</dd></div>
+          </dl>
+          <p class="detail">品名・数量・金額を読み取ってCSVにします。計算が合わない請求書や、登録番号のない請求書には「要確認」の印が付きます。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/invoice-pdf-to-csv/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/invoice-pdf-to-csv">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/ec-price-checker/"><img src="images/ec-price-checker.jpg" width="800" height="500" alt="競合価格チェッカーのデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>競合価格チェッカー</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">毎朝、競合の商品ページを開いて価格を確かめる</dd></div>
+            <div><dt>これから</dt><dd>毎朝自動で記録し、変わった商品だけ通知が届く</dd></div>
+          </dl>
+          <p class="detail">価格と在庫を毎朝記録して、推移をグラフにします。値下げ・値上げ・在庫切れがあった商品だけを知らせます。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/ec-price-checker/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/ec-price-checker">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/ec-stock-alert/"><img src="images/ec-stock-alert.jpg" width="800" height="500" alt="在庫切れ・入荷アラートのデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>在庫切れ・入荷アラート</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">仕入れ先や競合の在庫を、何度も見に行く</dd></div>
+            <div><dt>これから</dt><dd>在庫切れ・入荷・残りわずかを、変わった瞬間に知る</dd></div>
+          </dl>
+          <p class="detail">決まった間隔で在庫を確認し、状態が変わったときだけ通知します。同じ内容をくり返し知らせることはありません。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/ec-stock-alert/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/ec-stock-alert">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/sales-list-builder/"><img src="images/sales-list-builder.jpg" width="800" height="500" alt="営業リスト自動作成のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>営業リスト自動作成</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">条件に合う会社を検索して、表に書き写す</dd></div>
+            <div><dt>これから</dt><dd>条件を書くだけで一覧ができ、新着だけ毎週届く</dd></div>
+          </dl>
+          <p class="detail">国が公開している法人データから、地域・業種・規模で会社を一覧にします。扱うのは法人の公開情報だけです。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/sales-list-builder/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/sales-list-builder">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/review-insight-dashboard/"><img src="images/review-insight-dashboard.jpg" width="800" height="500" alt="口コミ分析ダッシュボードのデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>口コミ分析ダッシュボード</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">口コミを1件ずつ読んで、不満の傾向を数える</dd></div>
+            <div><dt>これから</dt><dd>種類ごとに分類され、増えている不満が分かる</dd></div>
+          </dl>
+          <p class="detail">口コミのCSVを読み込み、配送・梱包・品質などに分類してグラフにします。分類のルールは自由に変えられます。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/review-insight-dashboard/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/review-insight-dashboard">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/ec-stock-sync/"><img src="images/ec-stock-sync.jpg" width="800" height="500" alt="EC在庫の同期のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>EC在庫の同期</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">1つの店で売れるたびに、ほかの店の在庫を直す</dd></div>
+            <div><dt>これから</dt><dd>在庫が自動でそろい、売り越しはすぐ通知される</dd></div>
+          </dl>
+          <p class="detail">複数のネットショップの在庫数をそろえる仕組みです。実際の店舗への導入は、内容を確認しながら進めます。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/ec-stock-sync/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/ec-stock-sync">説明とコード</a>
+          </p>
+        </div>
+      </li>
+    </ol>
+
+    <h2 id="way-title">進め方</h2>
+    <ul class="ways" aria-labelledby="way-title">
+      <li>
+        <h3>ルールを守って集めます</h3>
+        <p>対象サイトの利用規約を確認します。公式の提供窓口(API)があれば、そちらを優先します。規約で禁止されている方法は、理由をお伝えしたうえでお断りします。</p>
+      </li>
+      <li>
+        <h3>運用費を抑えます</h3>
+        <p>常に動かし続けるサーバーを使わず、必要なときだけ動く構成にします。上の7つは、どれも月額の費用なしで動きます。</p>
+      </li>
+      <li>
+        <h3>できないことも先に伝えます</h3>
+        <p>読み取れない書類や、防ぎきれない場面は、作る前にお伝えします。各作品の説明にも、対応していないことを書いています。</p>
+      </li>
+    </ul>
+
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">ご相談</h2>
+      <p>「これは頼めるのか」という段階のご相談も歓迎です。上の作品に近いものでも、まったく別の作業でも構いません。</p>
+      <p class="contact-links">
+        <a class="go" href="mailto:info@neloqir.com">info@neloqir.com</a>
+        <a href="https://github.com/neloqir-dev">GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>neloqir-dev</p>
+  </footer>
+</body>
+</html>
