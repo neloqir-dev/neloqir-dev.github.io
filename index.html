@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>neloqir-dev|手作業を減らす仕組みを作ります</title>
-  <meta name="description" content="データの収集と業務の自動化を請け負う、個人の開発者です。実際に触れるデモつきの作品25本と、手元で動かす作品2本を公開しています。">
+  <meta name="description" content="データの収集と業務の自動化を請け負う、個人の開発者です。実際に触れるデモつきの作品25本と、手元で動かす作品4本を公開しています。">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
     <p class="handle">neloqir-dev</p>
     <h1>手作業を減らす<br>仕組みを作ります</h1>
     <p class="lead">データの収集と業務の自動化を請け負う、個人の開発者です。毎日くり返している確認や転記を、自動で動く仕組みに置きかえます。</p>
-    <p class="lead-note">下の27個のうち25個は、その場で触って試せます。検査ツールとスマートフォンのアプリの2つは、手元で動かすものです。画面のデータは説明用の架空のものです。</p>
+    <p class="lead-note">下の29個のうち25個は、その場で触って試せます。検査ツール、スマートフォンのアプリ、録画アプリ、チャートのアプリの4つは、手元で動かすものです。画面のデータは説明用の架空のものです（チャートの値段だけは、撮ったときの実際の相場です）。</p>
   </header>
 
   <main class="wrap">
@@ -449,6 +449,36 @@
           <p class="detail">Flutter で作った、お店のスタンプカードのアプリの見本です。スタンプを押すのとクーポンを使うのは、お店の人が番号を入れます。まだ実際の iPhone・Android では確かめていません。これだけはデモがなく、画面の画像を説明のページに載せています。</p>
           <p class="links">
             <a class="go" href="https://github.com/neloqir-dev/stamp-card-app">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://github.com/neloqir-dev/rucoder"><img src="images/rucoder.jpg" width="800" height="500" alt="画面の録画・クリップ・配信アプリ（Rust・Tauri）の録画画面" loading="lazy"></a>
+        <div class="about">
+          <h3>画面の録画・クリップ・配信アプリ（Rust・Tauri）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">録画、切り取り、容量の調整、送信を、別々のソフトで行う</dd></div>
+            <div><dt>これから</dt><dd>録るところから Discord に送るまでが、1つのアプリで済む</dd></div>
+          </dl>
+          <p class="detail">Rust（Tauri と GStreamer）で作った、パソコンの画面を録るアプリです。直前の 15 秒〜2 分をあとから保存でき、ゲームの音・通話の音・マイクを別々に録って、あとで音ごとに音量を変えられます。使う範囲を決め、10 MB などの大きさに収めて書き出します。動くのを確かめたのは Windows で、実際の Discord にはまだ送っていません。デモはなく、手元のパソコンで動かします。</p>
+          <p class="links">
+            <a class="go" href="https://github.com/neloqir-dev/rucoder">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://github.com/neloqir-dev/sumi-chart"><img src="images/sumi-chart.jpg" width="800" height="500" alt="株・FX・暗号資産のチャート（Rust）の、4つに分けた画面" loading="lazy"></a>
+        <div class="about">
+          <h3>株・FX・暗号資産のチャート（Rust）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">銘柄ごとに、別々のサイトやアプリを開いて見くらべる</dd></div>
+            <div><dt>これから</dt><dd>1つの画面を分けて並べ、指標や線を重ねて見られる</dd></div>
+          </dl>
+          <p class="detail">Rust で作ったチャートのアプリです。パソコンのアプリとしても、ブラウザでも動きます。1つの画面を最大 3×3 に分け、44 種類の指標と 16 種類の描画を使えます。MetaTrader 5 とつなぐと、過去の足までさかのぼって出せます。個人で使うための道具で、売買はしません。動くのを確かめたのは Mac だけです。デモはなく、手元のパソコンで動かします。</p>
+          <p class="links">
+            <a class="go" href="https://github.com/neloqir-dev/sumi-chart">説明とコード</a>
           </p>
         </div>
       </li>
