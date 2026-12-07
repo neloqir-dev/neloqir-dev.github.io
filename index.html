@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>neloqir-dev|手作業を減らす仕組みを作ります</title>
-  <meta name="description" content="データの収集と業務の自動化を請け負う、個人の開発者です。実際に触れるデモつきの作品25本と、手元で動かす作品4本を公開しています。">
+  <meta name="description" content="データの収集と業務の自動化を請け負う、個人の開発者です。実際に触れるデモつきの作品25本と、手元で動かす作品5本を公開しています。">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
     <p class="handle">neloqir-dev</p>
     <h1>手作業を減らす<br>仕組みを作ります</h1>
     <p class="lead">データの収集と業務の自動化を請け負う、個人の開発者です。毎日くり返している確認や転記を、自動で動く仕組みに置きかえます。</p>
-    <p class="lead-note">下の29個のうち25個は、その場で触って試せます。検査ツール、スマートフォンのアプリ、録画アプリ、チャートのアプリの4つは、手元で動かすものです。画面のデータは説明用の架空のものです（チャートの値段だけは、撮ったときの実際の相場です）。</p>
+    <p class="lead-note">下の30個のうち25個は、その場で触って試せます。検査ツール、スマートフォンのアプリ、録画アプリ、チャートのアプリ、ファイルを送るアプリの5つは、手元で動かすものです。画面のデータは説明用の架空のものです（チャートの値段だけは、撮ったときの実際の相場です）。</p>
   </header>
 
   <main class="wrap">
@@ -479,6 +479,21 @@
           <p class="detail">Rust で作ったチャートのアプリです。パソコンのアプリとしても、ブラウザでも動きます。1つの画面を最大 3×3 に分け、44 種類の指標と 16 種類の描画を使えます。MetaTrader 5 とつなぐと、過去の足までさかのぼって出せます。個人で使うための道具で、売買はしません。動くのを確かめたのは Mac だけです。デモはなく、手元のパソコンで動かします。</p>
           <p class="links">
             <a class="go" href="https://github.com/neloqir-dev/sumi-chart">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://github.com/neloqir-dev/nifuda"><img src="images/nifuda.jpg" width="800" height="500" alt="端末どうしで直接ファイルを送るアプリ（Rust・Tauri）の、送る・受け取るの画面" loading="lazy"></a>
+        <div class="about">
+          <h3>端末どうしで直接ファイルを送るアプリ（Rust・Tauri）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">パソコンとスマートフォンの間のファイルを、メールやクラウドに一度あずけて移す</dd></div>
+            <div><dt>これから</dt><dd>同じ Wi‑Fi の端末は一覧から押すだけ、離れた相手には共有コードで、端末どうしで直接送れる</dd></div>
+          </dl>
+          <p class="detail">Rust（Tauri）で作った、ファイルを送るアプリです。アカウントは要らず、通信は端末の間で暗号化されます。届いたら毎回、受け取るかどうかを尋ね、窓を閉じると通信も止まります。動くのを確かめたのは、Mac、iPhone のシミュレーター、Android のエミュレーターです。Ubuntu はテストとパッケージ作成まで、Windows は手元では確かめていません。途中で止まった転送の続きからの再開はできません。画像は、説明用の見本のデータを入れた画面です。</p>
+          <p class="links">
+            <a class="go" href="https://github.com/neloqir-dev/nifuda">説明とコード</a>
           </p>
         </div>
       </li>
