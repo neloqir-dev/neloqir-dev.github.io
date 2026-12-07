@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>neloqir-dev|手作業を減らす仕組みを作ります</title>
-  <meta name="description" content="データの収集と業務の自動化を請け負う、個人の開発者です。実際に触れるデモつきの作品11本と、検査ツール1本を公開しています。">
+  <meta name="description" content="データの収集と業務の自動化を請け負う、個人の開発者です。実際に触れるデモつきの作品25本と、手元で動かす作品2本を公開しています。">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
     <p class="handle">neloqir-dev</p>
     <h1>手作業を減らす<br>仕組みを作ります</h1>
     <p class="lead">データの収集と業務の自動化を請け負う、個人の開発者です。毎日くり返している確認や転記を、自動で動く仕組みに置きかえます。</p>
-    <p class="lead-note">下の12個のうち11個は、その場で触って試せます。最後の検査ツールだけは、手元で動かすものです。画面のデータは説明用の架空のものです。</p>
+    <p class="lead-note">下の27個のうち25個は、その場で触って試せます。検査ツールとスマートフォンのアプリの2つは、手元で動かすものです。画面のデータは説明用の架空のものです。</p>
   </header>
 
   <main class="wrap">
@@ -211,6 +211,244 @@
           <p class="links">
             <a class="go" href="https://github.com/neloqir-dev/neloqir-check">説明とコード</a>
             <a href="https://github.com/neloqir-dev/neloqir-check/blob/main/docs/article.md">10本のアプリで試した記事</a>
+          </p>
+        </div>
+      </li>
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/mail-triage-assistant/"><img src="images/mail-triage-assistant.jpg" width="800" height="500" alt="問い合わせメールの仕分けと返事の下書き（AI）のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>問い合わせメールの仕分けと返事の下書き（AI）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">届いたメールを1通ずつ読んで分け、返事を一から書く</dd></div>
+            <div><dt>これから</dt><dd>AI が種類と急ぎ度を付け、返事は下書きを直すだけになる</dd></div>
+          </dl>
+          <p class="detail">Python と Claude API で作った見本です。送るのは人で、AI は自動で送りません。メールに書かれた指示には従わない作りにし、そのテストも入れています。デモは、実際に AI が出した結果の記録を再生します（その場では AI を呼びません）。当たり外れの数と1通あたりの費用は、説明のページに測ったまま載せています。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/mail-triage-assistant/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/mail-triage-assistant">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/docs-qa-assistant/"><img src="images/docs-qa-assistant.jpg" width="800" height="500" alt="社内文書に答えるチャット（AI・RAG）のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>社内文書に答えるチャット（AI・RAG）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">マニュアルや規程を開いて、書いてある所を探し回る</dd></div>
+            <div><dt>これから</dt><dd>質問すると、出典つきの答えが出る。書いていないことは「見当たりません」と返る</dd></div>
+          </dl>
+          <p class="detail">Python と FastAPI で作った、文書を探してから答える仕組み（RAG）の見本です。Claude API でも、社内のパソコンだけで動くローカルの AI でも動きます。デモは記録の再生です。何問中何問合ったかは、外した問いもふくめて説明のページに載せています。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/docs-qa-assistant/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/docs-qa-assistant">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/office-assistant-local/"><img src="images/office-assistant-local.jpg" width="800" height="500" alt="社内だけで動く事務アシスタント（ローカル AI）のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>社内だけで動く事務アシスタント（ローカル AI）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">メール・顧客の表・予定の整理を、外の AI サービスに中身を渡さずにはできない</dd></div>
+            <div><dt>これから</dt><dd>社内のパソコン1台の中で AI が案を出し、人が承認したものだけが実行される</dd></div>
+          </dl>
+          <p class="detail">メールや表の中身を外の AI サービスに送らず、小さい AI をパソコンの中で動かす見本です。AI は案を出すだけで、予定の同期と「誰が何を見られるか」の権限は、決まりどおりに動く普通のプログラムが受け持ちます。小さい AI は外すこともあるので、測った数字（あやしいメールの見落としもふくめて）をそのまま載せ、人の承認を必ず挟む作りにしています。デモは記録の再生で、ログインの機能は入っていません。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/office-assistant-local/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/office-assistant-local">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/booking-admin/"><img src="images/booking-admin.jpg" width="800" height="500" alt="予約の管理画面（React・Supabase）のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>予約の管理画面（React・Supabase）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">予約を表計算の表で管理し、変更のたびに書きかえる</dd></div>
+            <div><dt>これから</dt><dd>週の表示と一覧で、入れる・変える・取り消すを画面からできる</dd></div>
+          </dl>
+          <p class="detail">Next.js・TypeScript・Supabase で作った、お店の側の管理画面の見本です。時間の重なりはデータベースが止め、ほかの店のデータは読めないようにしています。デモはデータベースにつながず、保存されません。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/booking-admin/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/booking-admin">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/repair-ticket-desk/"><img src="images/repair-ticket-desk.jpg" width="800" height="500" alt="修理の受付と案件の管理（Laravel）のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>修理の受付と案件の管理（Laravel）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">受付票とメモで、いまどの修理がどこまで進んだかを追う</dd></div>
+            <div><dt>これから</dt><dd>受付から返却までの状態を一覧で見て、役割ごとにできる操作が分かれる</dd></div>
+          </dl>
+          <p class="detail">PHP の Laravel で作った小さな業務システムの見本です。店長・受付・修理の担当で、見えるボタンとできる操作が変わります。検索、状態の変更、CSV の出力、入力の確かめを入れています。デモは本物の画面を書き出したもので、保存はされません。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/repair-ticket-desk/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/repair-ticket-desk">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/repair-counter-vue/"><img src="images/repair-counter-vue.jpg" width="800" height="500" alt="修理の受付カウンターの画面（Vue）のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>修理の受付カウンターの画面（Vue）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">受付の入力で、まちがいに気づくのは保存したあと</dd></div>
+            <div><dt>これから</dt><dd>入力のその場でまちがいが出て、状態ごとのボードで進み具合が見える</dd></div>
+          </dl>
+          <p class="detail">Vue 3 と TypeScript で作った画面の見本です。上の Laravel の見本とつながる作りで、部品の分け方、フォームの確かめ、キーボードや読み上げでの使いやすさ、部品のテストを見せています。デモはサーバーを呼びません。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/repair-counter-vue/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/repair-counter-vue">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/line-reminder-bot/"><img src="images/line-reminder-bot.jpg" width="800" height="500" alt="LINE の予約リマインドと問い合わせ BOTのデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>LINE の予約リマインドと問い合わせ BOT</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">予約の前の日に、1人ずつ手でメッセージを送る</dd></div>
+            <div><dt>これから</dt><dd>前の日に自動でお知らせが届き、「変更したい」はお店に通知される</dd></div>
+          </dl>
+          <p class="detail">LINE の Messaging API に合わせて TypeScript で作った見本です。同意した人にだけ送り、受け口は署名を必ず確かめます。見本としては LINE につないでおらず、デモはブラウザの中だけでトークの流れを再現します。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/line-reminder-bot/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/line-reminder-bot">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/discord-desk-bot/"><img src="images/discord-desk-bot.jpg" width="800" height="500" alt="Discord の問い合わせ受付とお知らせ BOTのデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>Discord の問い合わせ受付とお知らせ BOT</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">問い合わせが雑談に流れ、だれが対応したか分からなくなる</dd></div>
+            <div><dt>これから</dt><dd>コマンドで受け付けて番号を返し、運営のチャンネルで受け持ちと解決を記録する</dd></div>
+          </dl>
+          <p class="detail">Discord のスラッシュコマンドとボタンに合わせて TypeScript で作った見本です。毎週のお知らせも出せます。見本としては Discord につないでおらず、デモは手元で動かした記録を1つずつ見せます。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/discord-desk-bot/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/discord-desk-bot">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/invoice-batch-maker/"><img src="images/invoice-batch-maker.jpg" width="800" height="500" alt="請求書の一括作成（Excel マクロ・Google スプレッドシート）のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>請求書の一括作成（Excel マクロ・Google スプレッドシート）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">表の1行ずつを請求書のひな形に写して、1枚ずつ PDF にする</dd></div>
+            <div><dt>これから</dt><dd>ボタン1つで、取引先ごとの請求書がまとめてできる</dd></div>
+          </dl>
+          <p class="detail">Excel の VBA 版と、Google スプレッドシートの Apps Script 版があります。消費税は税率ごとに分けて計算し、作る前に入力のまちがいを知らせます。Excel 版は、まだ実際の Excel で動かして確かめていません。請求書の項目は、使う前に税理士か国税庁の案内で確かめてください。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/invoice-batch-maker/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/invoice-batch-maker">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/kintone-lending-custom/"><img src="images/kintone-lending-custom.jpg" width="800" height="500" alt="kintone の備品の貸し出し台帳のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>kintone の備品の貸し出し台帳</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">貸出中の備品を二重に貸してしまい、期限切れにも気づかない</dd></div>
+            <div><dt>これから</dt><dd>保存のときに二重の貸し出しを止め、一覧で期限切れに印が付く</dd></div>
+          </dl>
+          <p class="detail">kintone の JavaScript カスタマイズの見本です。備品コードの書き方をそろえ、日付の前後を確かめます。本物の kintone ではまだ動かしておらず、kintone の動きをまねたものの上で確かめています。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/kintone-lending-custom/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/kintone-lending-custom">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/wp-business-calendar/"><img src="images/wp-business-calendar.jpg" width="800" height="500" alt="WordPress の営業日カレンダーと表示の直しのデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>WordPress の営業日カレンダーと表示の直し</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">休みの日を変えるたびに、制作会社にページの修正を頼む</dd></div>
+            <div><dt>これから</dt><dd>管理画面で定休日と臨時休業を決めると、カレンダーと「本日の営業」が変わる</dd></div>
+          </dl>
+          <p class="detail">WordPress のプラグインと子テーマの見本です。設定を変えられるのは管理者だけにし、表示する文字はすべて安全な形にしています。テーマは、読みにくかった行間や折り返しを直し、直す前とあとの画像を載せています。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/wp-business-calendar/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/wp-business-calendar">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/shopify-theme-fixes/"><img src="images/shopify-theme-fixes.jpg" width="800" height="500" alt="Shopify のテーマの直しのデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>Shopify のテーマの直し</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">送料無料の案内や売り切れの表示がまちがっていて、お客さんが迷う</dd></div>
+            <div><dt>これから</dt><dd>まちがっていた5か所が直り、直す前とあとを見比べられる</dd></div>
+          </dl>
+          <p class="detail">Shopify のテーマ（Liquid）でよくある不具合を5つ直した見本です。送料無料までの金額、予約を受ける商品の売り切れ表示、セールの表示、検索エンジン向けの情報、画像の読みこみ。本物のストアではまだ動かしておらず、手元で描画して確かめています。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/shopify-theme-fixes/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/shopify-theme-fixes">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/sales-sql-report/"><img src="images/sales-sql-report.jpg" width="800" height="500" alt="売上の分析レポート（SQL）のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>売上の分析レポート（SQL）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">注文のデータはあるが、月ごと・商品ごとの数字を出すのに毎回手で集計する</dd></div>
+            <div><dt>これから</dt><dd>月ごとの推移、また買ってくれた人の割合、売れ筋が1枚のレポートになる</dd></div>
+          </dl>
+          <p class="detail">SQL で集計して、表とグラフのレポートにする見本です。どの数字にも、出すのに使った SQL を付けています。データは架空で、見えている傾向は作ったものです。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/sales-sql-report/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/sales-sql-report">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://neloqir-dev.github.io/csv-fast-convert/"><img src="images/csv-fast-convert.jpg" width="800" height="500" alt="大きな CSV の読みかえ（Go）のデモ画面" loading="lazy"></a>
+        <div class="about">
+          <h3>大きな CSV の読みかえ（Go）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">レジや会計ソフトの CSV を、Excel で開いて手で直す</dd></div>
+            <div><dt>これから</dt><dd>日付・金額・コードの書き方がそろい、直せなかった行は理由つきで別に出る</dd></div>
+          </dl>
+          <p class="detail">Go で作った変換の道具です。文字化けしやすい Shift_JIS の CSV を読み、決まりのファイルどおりに直して集計します。100万行が、手元のパソコンで約1.5秒でした。デモはブラウザの中で同じプログラムが動き、ファイルはどこにも送りません。</p>
+          <p class="links">
+            <a class="go" href="https://neloqir-dev.github.io/csv-fast-convert/">デモを試す</a>
+            <a href="https://github.com/neloqir-dev/csv-fast-convert">説明とコード</a>
+          </p>
+        </div>
+      </li>
+
+      <li class="work">
+        <a class="shot" href="https://github.com/neloqir-dev/stamp-card-app"><img src="images/stamp-card-app.jpg" width="800" height="500" alt="スタンプカードのアプリ（Flutter）の画面" loading="lazy"></a>
+        <div class="about">
+          <h3>スタンプカードのアプリ（Flutter）</h3>
+          <dl class="change">
+            <div><dt>これまで</dt><dd class="before">紙のスタンプカードを忘れたり、なくしたりする</dd></div>
+            <div><dt>これから</dt><dd>スマートフォンの中にカードがあり、たまるとクーポンになる</dd></div>
+          </dl>
+          <p class="detail">Flutter で作った、お店のスタンプカードのアプリの見本です。スタンプを押すのとクーポンを使うのは、お店の人が番号を入れます。まだ実際の iPhone・Android では確かめていません。これだけはデモがなく、画面の画像を説明のページに載せています。</p>
+          <p class="links">
+            <a class="go" href="https://github.com/neloqir-dev/stamp-card-app">説明とコード</a>
           </p>
         </div>
       </li>
