@@ -94,7 +94,7 @@
     <div><strong>8<small>/ 8</small></strong><span>安全の確かめ通過</span></div>
     <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
     <div><strong>0<small>件</small></strong><span>部品の知られた弱点</span></div>
-    <div class="bad"><strong>2<small>件</small></strong><span>今回見つけた問題（どちらも軽い。手元で直し、本番はまだ）</span></div>
+    <div class="bad"><strong>2<small>件</small></strong><span>今回見つけた問題（どちらも軽い。同じ日に直した）</span></div>
   </div>
 
   <section>
@@ -110,7 +110,7 @@
       <a href="https://apps.apple.com/jp/app/id6848799016">App Store で見る</a>
       <a href="https://play.google.com/store/apps/details?id=com.neloqir.sawattara">Google Play で見る</a>
     </div>
-    <p class="note">検査したコードは手元の最新で、公開中の 1.1 に、まだ出していない機能3つ（いっしょに勉強・自分たちのお題・今週の順位）を足した物です。Android は、公開した 1.1 のファイルそのものも調べました。</p>
+    <p class="note">検査したコードは手元の最新で、アプリは公開中の 1.1 に、まだ出していない機能3つ（いっしょに勉強・自分たちのお題・今週の順位）を足した物です。サーバーは、検査したコードを同じ日に本番へ出しました。Android は、公開した 1.1 のファイルそのものも調べました。</p>
   </section>
 
   <section>
@@ -146,8 +146,8 @@
         <span class="mark">1 か所</span>
       </div>
       <div class="row">
-        <div><h3>本番のページ（読むだけで確認）</h3><p>プライバシーポリシー・問い合わせ・招待のページ。決めたページのほかは見えない事は確認できました。ただし下の2件が見つかりました。</p></div>
-        <span class="mark ng">問題 2 件</span>
+        <div><h3>本番のページ（読むだけで確認）</h3><p>プライバシーポリシー・問い合わせ・招待のページ。決めたページのほかは見えない事は確認できました。軽い問題が2件見つかり、同じ日に直しました（下の 3）。</p></div>
+        <span class="mark">2 件を直した</span>
       </div>
     </div>
   </section>
@@ -157,16 +157,16 @@
     <h3>今回の検査で見つけた物</h3>
     <div class="cards">
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">手元で直した</span><span class="tag">本番はまだ</span>
+        <span class="tag r">軽い</span><span class="tag">直した</span><span class="tag">本番で確認ずみ</span>
         <h3>ページが http のままでも開ける</h3>
         <p>守られていない通信のまま、プライバシーポリシーや招待のページが開けました。アプリの通信は初めから https だけなので、遊びには影響しません。</p>
-        <p>直し：http で来たら https へ送り、次からは初めから https でつなぐ知らせを付けました。テストを2個足して確かめています。</p>
+        <p>直し：http で来たら https へ送り、次からは初めから https でつなぐ知らせを付けました。テストを2個足し、本番に出したあと、http で 30回開いて 30回とも https へ送られる事を確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">手元で直した</span><span class="tag">本番はまだ</span>
+        <span class="tag r">軽い</span><span class="tag">直した</span><span class="tag">本番で確認ずみ</span>
         <h3>ほかのサイトの枠の中に入れられる</h3>
         <p>ページを別のサイトの中にはめ込む事を、止めていませんでした。ログインも入力もないページなので害は小さいですが、止めておくのが決まりです。</p>
-        <p>直し：枠に入らない決まりと、来た場所を外に伝えない決まりを付けました。</p>
+        <p>直し：枠に入らない決まりと、来た場所を外に伝えない決まりを付けました。本番のページに決まりが付いている事を確かめています。</p>
       </div>
     </div>
     <h3>作っている途中に見つけて直した物</h3>
@@ -225,7 +225,7 @@
       <div class="row"><div><h3>本物のスマホでの 1.1 の通し</h3><p>1.1 は、iPhone のシミュレータ2機種と Android のエミュレータで確かめました。長い時間の電池と熱も見ていません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>鍵のもれは、自分で書いた決まりで探しました。専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>iPhone 1.1 の公開ファイルの中身</h3><p>手元に残っているのは 1.0 の送ったファイルで、調べたのはそちらです。</p></div><span class="mark yet">未確認</span></div>
-      <div class="row"><div><h3>本番のサーバーへのいたずらの試し</h3><p>本番には送っていません。手元で動かした同じサーバーで試しました。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本番のサーバーへのいたずらの試し</h3><p>本番には送っていません。手元で動かした同じサーバーで試しました。本番では、2人が同じテーブルに入れる事だけを見ています。</p></div><span class="mark yet">未確認</span></div>
     </div>
   </section>
 
