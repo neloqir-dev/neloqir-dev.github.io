@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜予約のお知らせ BOT</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1>予約のお知らせ BOT</h1>
+    <p class="lead">AI（Claude）と作った、LINE で予約の前日にお知らせを送る仕組みの見本を、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のページと、そのコード</li>
+      <li><b>題材</b>架空の整体院「せぼね堂」</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>59<small>/ 59</small></strong><span>自動テスト通過</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>25<small>/ 25</small></strong><span>開けたファイルとリンク</span></div>
+    <div class="bad"><strong>14<small>件</small></strong><span>今回見つけた問題（重いが1件、中が5件、軽いが8件。うち重い1件は同じ日に直して公開した）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>小さなお店が、予約の前日に手で送っている連絡を、LINE で自動にする仕組みの見本です。お客様は「予約どおり」か「変更したい」を押します。よくある質問には、決まった答えを返します。答えの無い質問と変更の希望は、お店に通知します。</p>
+    <p>お店・お客様・予約は、すべて架空です。本物の LINE にはつないでおらず、何も送っていません。</p>
+    <div class="rows">
+      <div class="row">
+        <div><h3>本体</h3><p>LINE からの知らせを受け、返事とお知らせを作るプログラムです。TypeScript で 1,016 行。質問への答えに AI は使っていません。</p></div>
+      </div>
+      <div class="row">
+        <div><h3>見本のページ</h3><p>流れをブラウザの中だけで再現します。文は本体と同じ部品から出ています。</p></div>
+      </div>
+      <div class="row">
+        <div><h3>テスト</h3><p>動きを確かめるテストが 592 行あります。</p></div>
+      </div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/line-reminder-bot/">見本のページを見る</a>
+      <a href="https://github.com/neloqir-dev/line-reminder-bot">コードを見る</a>
+    </div>
+    <p class="note">行の数とテストの数は、重い1件を直したあとの物です。</p>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+      <div class="row">
+        <div><h3>自動テスト</h3><p>59 個を流して 59 個が通過。署名の確かめ、予約とのつなぎ、前日のお知らせ、ボタン、保存の期限などを見ています。途中で切れた通信のあつかいなど、3 個を今日足しました。直す前は 56 個で、すべて通過でした。書き方の点検2つも通過です。</p></div>
+        <span class="mark">59 / 59</span>
+      </div>
+      <div class="row">
+        <div><h3>GitHub の上の自動テスト</h3><p>直す前の最後の結果（12月7日）は成功でした。直した物を公開したあと、GitHub の上でも通る事を確かめました。</p></div>
+        <span class="mark">成功</span>
+      </div>
+      <div class="row">
+        <div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 44 個と、直す前の 1 回分の変更の記録を、鍵や合言葉の形で探しました。当たったのは 2 か所で、どちらもテスト用の作りものの値でした。自分で書いた決まりで、専用の道具（gitleaks など）ではありません。画像 3 個の中は見ていません。</p></div>
+        <span class="mark">0 件</span>
+      </div>
+      <div class="row">
+        <div><h3>外の部品</h3><p>動かす時に使う外の部品はありません。作る時とテストに直接使う 6 個を、弱点の一覧（OSV）に問い合わせ、0 件でした。その 6 個が連れてくる部品までは、問い合わせていません。</p></div>
+        <span class="mark">6 個で 0 件</span>
+      </div>
+      <div class="row">
+        <div><h3>にせの通知を断るか</h3><p>LINE から来た印（署名）が無い物や違う物は、処理せずに断ります。コードを読み、テストの結果でも確かめました。ボタンの中身を書きかえても、ほかの人の予約は動きません。</p></div>
+        <span class="mark">通過</span>
+      </div>
+      <div class="row">
+        <div><h3>公開中のページ（読むだけで確認）</h3><p>ページのファイル 11 個がすべて開け、手元と同じ中身でした。直した物を公開したあとも、同じ中身です。README などのリンク 14 本も開けました。http で開くと、守られた https へ送られます。ページが外へ読みに行く物はありません。</p></div>
+        <span class="mark">25 / 25</span>
+      </div>
+      <div class="row">
+        <div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで開きました。横にずれて動く事はなく、ページのエラーと外への通信は 0 件です。小さい押す所、小さい字、1〜2字の落ちが見つかりました（下の 3）。</p><p>台本は、質問の例のボタンを「はみ出し」と知らせました。横に送って見る作りなので、問題に数えていません。エラーも 2 件出ましたが、手元のサーバーにアイコンの絵が無いためでした。</p></div>
+        <span class="mark ng">問題あり</span>
+      </div>
+      <div class="row">
+        <div><h3>見本のページの操作</h3><p>画面に出さない Chrome の幅 390 で、お知らせを出し、「変更したい」を押し、質問を送りました。お店への通知は正しく増えました。命令に見える文字を送っても、ただの文字として出ました。</p></div>
+        <span class="mark">通過</span>
+      </div>
+      <div class="row">
+        <div><h3>意地悪な使い方</h3><p>テストが見ていない動きを、小さな台本で試しました。LINE には送っていません。下の 3 の問題は、ここで多く見つかりました。</p></div>
+        <span class="mark ng">問題あり</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <p>14 件のうち、重い1件は同じ日に直して公開しました。残りの 13 件は、まだ直していません。自動テストは全部通っていましたが、テストが見ていない所に問題がありました。本物のお店で使う前に、中の5件も直す必要があります。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">重い</span><span class="tag">直して公開した</span>
+        <h3>通信が途中で切れると、受け口が止まる</h3>
+        <p>LINE からの知らせを受けるプログラムが、途中で切れた通信1つで、丸ごと止まる事がありました。</p>
+        <p>直し：途中で切れた通信、大きすぎる文、思わぬ失敗の時は、その通信だけを閉じます。受け口は動き続けます。</p>
+        <p>足した 3 個のテストで確かめました。直す前のコードでは、3 個とも落ちます。</p>
+        <p>残り：公開の場所に置いた時の動きは、確かめていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>変更の希望が、店に届かず消える事がある</h3>
+        <p>店への通知に1回失敗すると、お客様に返事が届きません。もう一度押すと「受け付けています」と答えますが、店には届かないままです。</p>
+        <p>再現しました。先に「受け付けた」印を付け、通知をあとにしているためです。</p>
+        <p>場所：<code>src/bot.ts</code> 67〜68行目</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>「キャンセルしたい」と書いても店に届かない</h3>
+        <p>「明日の予約をキャンセルしたいです」と送ると、決まりの説明だけを返します。お客様は伝えたつもりでも、店には通知されません。再現しました。</p>
+        <p>場所：<code>src/faq.ts</code> 30行目</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>番号を知った人が、予約を自分につなげる</h3>
+        <p>つなぎ終わった番号を別の人が送ると、その人につなぎ変わりました。お知らせはその人に届き、変更の希望も出せます。再現しました。</p>
+        <p>番号をまちがえる回数にも、限りがありません。5,000 回送って、すべてに返事をしました。</p>
+        <p>場所：<code>src/bot.ts</code> 90〜102行目</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>試しに動かすと、本物のお知らせが出なくなる</h3>
+        <p>「記録だけ」の試しでも「送った」印が付きます。同じ保存先で本物に切りかえると、その予約には送りません。再現しました。</p>
+        <p>場所：<code>src/reminder.ts</code> 49行目</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>保存先が使用中だと、お客様の文を取りこぼす</h3>
+        <p>お知らせなど別の処理が書きこんでいる間に文が届くと、待たずに失敗しました。LINE には「受け取った」と答えたあとなので、返事も通知も出ません。再現しました。</p>
+        <p>場所：<code>src/store.ts</code> 101行目</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>言葉の見分けが大ざっぱ</h3>
+        <p>「子どもの施術はやっていますか」に営業時間を答えます。「thanks」は予約の番号とまちがえます。「お知らせ停止しないでください」でも、お知らせを止めます。再現しました。</p>
+        <p>場所：<code>src/faq.ts</code> 15行目、<code>src/bot.ts</code> 28・84行目</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>送らないのに「前日に送ります」と答える</h3>
+        <p>前日の夜 8 時や、予約が終わったあとに番号を送っても、「前日にお知らせを送ります」と答えます。お知らせは届きません。再現しました。</p>
+        <p>場所：<code>src/bot.ts</code> 101〜103行目</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>待機中のブロックを見落とす</h3>
+        <p>店のアカウントが「待機」の時にブロックされると、LINE の ID が残ります。README の「すぐ消す」と違います。作った通知で再現しました。</p>
+        <p>場所：<code>src/bot.ts</code> 36行目</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>見本のページで「お知らせ停止」が効かない</h3>
+        <p>ページの中で「お知らせ停止」と送るよう案内しますが、送ると、ただの質問として扱います。本体では止まります。再現しました。</p>
+        <p>場所：<code>docs/app.js</code> 118〜126行目</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>押す所が小さい</h3>
+        <p>目安の高さ 44 に足りません。質問の例の4つは 29、「送る」と「はじめに戻す」は 39 です。下のリンクは、文字の高さの 13 だけです。どの幅でも同じです。</p>
+        <p>場所：<code>docs/style.css</code></p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>小さい字がある</h3>
+        <p>トークの中の「友だちに入れたとき」などの添え書きが 11 で、目安の 12 より小さい字です。</p>
+        <p>場所：<code>docs/style.css</code></p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>文の終わりに1〜2字だけ落ちる</h3>
+        <p>16 の文で、どこかの幅で起きました。いちばん多い文は、166 とおりのうち 93 とおりです。</p>
+        <p>場所：<code>docs/style.css</code></p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>README が今と合っていない</h3>
+        <p>公開ずみのページを「置く予定」と書いています。友だちの記録は「つながりが無くなって30日」で消すとありますが、予約が消えると同時に消える事があります。</p>
+        <p>場所：<code>README.md</code>、<code>src/store.ts</code> 240〜244行目</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row">
+        <div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div>
+        <span class="mark yet">未確認</span>
+      </div>
+      <div class="row">
+        <div><h3>本物の LINE での動き</h3><p>公式アカウントを作っておらず、LINE には一度も送っていません。お知らせの見え方や、文の長さの上限も確かめていません。README にも、そう書いています。</p></div>
+        <span class="mark yet">未確認</span>
+      </div>
+      <div class="row">
+        <div><h3>公開の場所に置いた時の動き</h3><p>受け口は、自分のパソコンの中だけで動かしました。お客様が何百人もいる時の速さも、見ていません。</p></div>
+        <span class="mark yet">未確認</span>
+      </div>
+      <div class="row">
+        <div><h3>予約の仕組みとのつなぎこみ</h3><p>この見本には入っていません。予約は、架空の物を自分で入れています。</p></div>
+        <span class="mark yet">未確認</span>
+      </div>
+      <div class="row">
+        <div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div>
+        <span class="mark yet">未確認</span>
+      </div>
+      <div class="row">
+        <div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div>
+        <span class="mark yet">未確認</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。LINE には送りません。</p>
+    <ul>
+      <li>部品の用意：<code>npm ci</code></li>
+      <li>書き方の点検とテスト：<code>npm run check</code><br>Node.js 24 以上が要ります。今日は 26.10.0 で流しました。</li>
+      <li>架空の流れを見る：<code>npm run simulate</code><br>送るはずの中身を、画面に出すだけです。</li>
+    </ul>
+    <p class="note">幅の点検、鍵を探す台本、意地悪な使い方の台本は手元の道具で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

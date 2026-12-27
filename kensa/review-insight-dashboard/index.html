@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜口コミ分析ダッシュボード</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1>口コミ分析の画面</h1>
+    <p class="lead">AI（Claude）と作った、口コミを分けて数える仕組みを、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のページと、そのコード</li>
+      <li><b>題材</b>架空の口コミ 438 件</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>43<small>/ 43</small></strong><span>自動テスト通過</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>0<small>件</small></strong><span>外の部品 2 個で見つかった弱点</span></div>
+    <div><strong>14<small>/ 14</small></strong><span>開けたリンクと部品</span></div>
+    <div class="bad"><strong>17<small>件</small></strong><span>今回見つけた問題（中が4件、軽いが13件。まだ直していない）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>ネットショップの口コミの CSV を読み、「配送」「梱包」などの種類に分けて数える仕組みです。どの不満が多いか、増えているかを、表とグラフで見せます。増えた不満は Slack や Discord に知らせられます。</p>
+    <p>分け方は、決めた言葉が入っているかどうかです。AI は使っていません。</p>
+    <p>公開中の口コミと商品名は、すべて架空です。本物のお店や購入者の物ではありません。</p>
+    <div class="rows">
+      <div class="row"><div><h3>分けて数えるプログラム</h3><p>Python で 565 行。動かすのに、外の部品は要りません。</p></div></div>
+      <div class="row"><div><h3>結果を見る画面</h3><p>HTML・CSS・JavaScript で 1,174 行。グラフは Chart.js という外の部品で描きます。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>2つ合わせて 390 行あります。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/review-insight-dashboard/">公開中の画面を見る</a>
+      <a href="https://github.com/neloqir-dev/review-insight-dashboard">コードを見る</a>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+      <div class="row"><div><h3>分けて数える所のテスト</h3><p>32 個を流して 32 個が通過。種類の分け方、日付と星の読み方、連絡先を伏せる事、通知の文などを見ています。</p></div><span class="mark">32 / 32</span></div>
+      <div class="row"><div><h3>画面の集計のテスト</h3><p>11 個を流して 11 個が通過。画面の数が、プログラムの出した数と合う事も見ています。</p></div><span class="mark">11 / 11</span></div>
+      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>いちばん新しい結果は成功です。2026年11月30日、今のコードを送った時の物です。毎週の自動の集計も、直近の 3 回は成功しています。</p></div><span class="mark">成功</span></div>
+      <div class="row"><div><h3>見本の結果の作り直し</h3><p>架空の口コミから、結果の CSV を作り直しました。公開中の物と、1字も違いませんでした。</p></div><span class="mark">一致</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>ソースのファイル 32 個と、6 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。32 個のうち画像 4 個は、絵の中の文字を見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>外の部品の弱点</h3><p>画面の Chart.js 4.4.7 と、テスト用の pytest 9.2.0 を、弱点の一覧（OSV）で調べました。pytest は「8 以上」とだけ決めてあり、版は固定していません。調べたのは手元の版です。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>画面に入れた文字のあつかい</h3><p>「分け方をためす」に命令の形の文を入れました。命令としては動かず、ただの文字として出ました。</p></div><span class="mark">通過</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページと部品と画像の 10 個、GitHub、作品の一覧、文字の形、グラフの部品の、合わせて 14 か所が開けました。10 個は手元の物と同じ中身です。</p><p>http で開くと、守られた https へ送られます。グラフの部品は、すりかえを防ぐ印が本物と合いました。</p></div><span class="mark">14 / 14</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで開きました。エラーは 0 件です。小さいボタンが 1 つ、1〜2字の落ちが 18 の文でありました（下の 3）。</p><p>手元では口コミのデータをじかに読めないため、同じデータを中に入れた写しで測りました。外の文字の形とグラフの部品は、止めて測っています。</p><p>月ごとの表は、幅 530 より狭いと、枠の中で横に動かして見る作りです。問題には数えていません。幅 320 だけ、画面が 9 横にずれました。グラフの部品を止めたためで、グラフの場所を外すと消えました。</p></div><span class="mark ng">問題 2 件</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <h3>今回の検査で見つけた物</h3>
+    <p>17件とも、まだ直していません。テストがすべて通っていても、テストが見ていない所に残っていました。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>本物の口コミが、公開用のフォルダに入る</h3>
+        <p>説明のとおりに自分の口コミを分析すると、結果は <code>docs/data</code> に書かれます。ここは Git が記録する場所です。</p>
+        <p>元の CSV は Git に入らない設定ですが、結果の CSV には本文がそのまま入ります。気づかず送ると、公開の場所では本文が見えてしまいます。</p>
+        <p>README には、本物の口コミは非公開の場所で使うよう書いてあります。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>伏せられない電話番号がある</h3>
+        <p>全角の数字、点や全角の空白で区切った番号、+81 で始まる番号は、そのまま結果に出ました。</p>
+        <p>番号のすぐ後で改行し、次の行が数字で始まる時は、下4けたが残りました。逆に、10けたの注文番号の一部を電話番号とまちがえて伏せます。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>ありえない日付が1つあると、全部止まる</h3>
+        <p>「2月30日」のような日付が、いちばん新しい日付になった時に起きます。集計が止まり、結果は1つも出ません。</p>
+        <p>README では、読めない行は飛ばして止まらないと説明しています。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>口コミの文が、表計算の式になりうる</h3>
+        <p>「=」で始まる口コミを、そのまま CSV に書き出します。Excel で開くと、式として読まれるおそれがあります。</p>
+        <p>書き出された中身までを確かめました。Excel では開いていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>メールの前後の文まで消える</h3>
+        <p>「アドレスに送ったが返信がない」のように文が続くと、くっついた日本語まで一緒に伏せます。大事な不満の文が、読めなくなる事があります。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>読みまちがえる星の書き方がある</h3>
+        <p>「★4」「★★★★☆(4)」は、星なしになります。「5点満点中2点」は、星5になります。知らせは出ません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>月から始まる日付を読みまちがえる</h3>
+        <p>「1/5/2026 12:30」は、12月30日になりました。時刻がない「1/5/2026」は、読めない行として飛ばします。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>改行でつながる言葉がある</h3>
+        <p>1件の口コミの中に改行があると、前後の文字がすき間なくつながります。元の区切りは残りません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>同じ画面で、割合が1%ずれる事がある</h3>
+        <p>8件のうち1件が不満の時、まとめの文は 12%、上の数字は 13% になります。はしたの丸め方が、2つのプログラムで違うためです。今の見本の数では起きていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>伏せた印の文字に、色が付く</h3>
+        <p>「(連絡先を伏せました)」の「連絡」が、「対応・サポート」の言葉として印が付きます。その種類に入っていない口コミでも付きます。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>決まりを変えても、画面に出ない事がある</h3>
+        <p>言葉を足しても、口コミの分かれ方が変わらない時は、GitHub の自動の集計が「変更なし」とします。画面の「分け方の決まり」は、古いままです。</p>
+        <p>手元の写しで、同じ手順をまねて確かめました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>通知先の書きまちがいが、記録に出る</h3>
+        <p>通知先の URL の始めの https:// を忘れると、URL がそのまま実行の記録に出ます。通知先の URL は、合言葉と同じあつかいの物です。</p>
+        <p>にせの URL で確かめました。外へは送っていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <h3>はじめの言葉の表に、まぎらわしい物がある</h3>
+        <p>「品質が高い」は、「価格」にも入ります。星のない口コミでは、「間違いない商品」が不満になります。「違い」という字を含むためです。</p>
+        <p>文の意味を読めない事は README に書いてあります。言葉の表は、自分で変えられます。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">幅の点検で確認</span>
+        <h3>CSV を保存するボタンが、少し小さい</h3>
+        <p>高さは 40 で、目安の 44 に足りません。どの幅でも同じです。README には、高さを 40 にそろえたと書いてあります。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">幅の点検で確認</span>
+        <h3>文の終わりに1〜2字だけ落ちる</h3>
+        <p>口コミの本文も入れて、18 の文で起きました。いちばん多い文は、166 とおりのうち 12 とおりです。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">コードを読んで確認</span>
+        <h3>外から読む物の説明が、ページにない</h3>
+        <p>文字の形は Google から、グラフの部品は jsDelivr から読みます。開いた事はそこへ伝わりますが、その説明がありません。口コミの文は送りません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">コードを読んで確認</span>
+        <h3>「動きを減らす」設定を見ていない</h3>
+        <p>棒や種類の名前を押すと、画面がなめらかに動きます。端末で動きを減らす設定にしていても、同じように動きます。</p>
+      </div>
+    </div>
+    <h3>作っている途中に見つけて直した物</h3>
+    <p class="note">README と変更の記録（2026年11月30日）から書いています。今日の検査の結果ではありません。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">画面</span>
+        <h3>グラフの色が多すぎた</h3>
+        <p>8 色だったグラフを、「良い」と「不満」の 2 色に減らしました。</p>
+      </div>
+      <div class="card">
+        <span class="tag">説明</span>
+        <h3>説明と動きが食いちがっていた</h3>
+        <p>打ち消しの文の例と、押せる場所の説明を直しました。</p>
+      </div>
+      <div class="card">
+        <span class="tag">スマホ</span>
+        <h3>押す部品の高さが足りなかった</h3>
+        <p>スマートフォンでの高さを直しました。CSV のボタンは、今日の点検でまだ 40 でした。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録 6 回すべてに、Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の口コミでの当たりぐあい</h3><p>試したのは架空の口コミだけです。本物の口コミを、どれだけ正しく分けられるかは測っていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Slack と Discord への通知</h3><p>本物の通知先には送っていません。テストは、にせの送り先で確かめています。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Excel での見え方</h3><p>書き出した CSV を、本物の Excel では開いていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>外の部品も読んだ時の画面</h3><p>グラフの絵と、本当の文字の形での幅は、今日は見ていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>ボタンと入力欄の大きさ</h3><p>すべての幅で測ったのは、リンクだけです。README には、パソコンでは 32〜40 の高さにしたと書いてあります。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>たくさんの口コミ</h3><p>見本は 438 件です。何万件もある時の速さは、測っていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
+    <ul>
+      <li>分けて数える所：<code>pytest</code><br>Python 3.12 以上と pytest が要ります。今日は Python 3.15.2 で流しました。</li>
+      <li>画面の集計：<code>node --test tests/js/*.test.js</code><br>Node.js 22 以上が要ります。今日は 26.10.0 で流しました。</li>
+    </ul>
+    <p class="note">幅の点検と鍵を探す台本は手元の道具で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

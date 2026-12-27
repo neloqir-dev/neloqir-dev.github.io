@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜営業リスト自動作成</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1 style="word-break:keep-all">営業リスト<wbr>自動作成</h1>
+    <p class="lead">AI（Claude）と作った、会社の一覧を毎週作る仕組みを、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のページと、そのコード</li>
+      <li><b>題材</b>架空の会社のリスト（見本）</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>79<small>/ 79</small></strong><span>自動テスト通過</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>10<small>/ 10</small></strong><span>公開中のファイルが手元と同じ</span></div>
+    <div class="bad"><strong>16<small>件</small></strong><span>今回見つけた問題（中が5件、軽いが11件。まだ直していない）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>「東京都の情報通信業で、従業員10〜100人」のような条件を書くと、合う会社の一覧ができる仕組みです。国の法人データ（Gビズインフォ）から毎週取り直し、新しい会社だけを Slack などに知らせます。</p>
+    <p>公開中のページの会社名・法人番号・所在地・数字は、すべて架空です。本物のデータは、まだ入っていません。</p>
+    <div class="rows">
+<div class="row"><div><h3>集める部分</h3><p>Python で作っています。動かすのに、外から組みこんだ部品はありません。</p></div></div>
+<div class="row"><div><h3>見る部分</h3><p>HTML・CSS・JavaScript だけのページです。文字の形（フォント）だけ、Google から読みます。</p></div></div>
+<div class="row"><div><h3>大きさ</h3><p>コードは全部で 3,312 行。そのうち 860 行がテストです。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/sales-list-builder/">見本のページを見る</a>
+      <a href="https://github.com/neloqir-dev/sales-list-builder">コードを見る</a>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+<div class="row"><div><h3>集める部分のテスト</h3><p>63 個を流して 63 個が通過。業種でしぼる、前の週と比べて新着を出す、失敗したらやり直す、などを見ています。本物の取得元にはつながず、にせの答えで動かします。</p></div><span class="mark">63 / 63</span></div>
+<div class="row"><div><h3>画面のしぼり込みのテスト</h3><p>16 個を流して 16 個が通過。条件ごとの件数、並べ方、ページ送り、CSV などを見ています。</p></div><span class="mark">16 / 16</span></div>
+<div class="row"><div><h3>GitHub の上の自動テスト</h3><p>いちばん新しい結果（2026年12月1日）は成功でした。公開中のコードと同じ版です。</p></div><span class="mark">成功</span></div>
+<div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 39 個と、7 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。画像 3 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
+<div class="row"><div><h3>外の部品</h3><p>動かすための部品はありません。テストの道具 pytest 9.2.0 と、それが使う 4 個を、弱点の一覧（OSV）に問い合わせました。pytest は「8 以上」とだけ決めているので、入れる日によって版が変わります。</p></div><span class="mark">弱点 0 件</span></div>
+<div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページとデータと画像の 10 個がすべて開け、手元と同じ中身でした。http で開くと、守られた https へ送られます。GitHub へのリンクと、フォントの読み先も開けました。</p></div><span class="mark">10 / 10</span></div>
+<div class="row"><div><h3>画面の操作</h3><p>画面に出さない Chrome で開きました。78社のうち 20社が並び、「10〜29人」を選ぶと、横に出ていた数と同じ 16社になりました。そのURLを開き直しても 16社です。</p></div><span class="mark">通過</span></div>
+<div class="row"><div><h3>画面の幅</h3><p>手元のサーバーで、一覧が出た形を、幅 320〜1920 の 166 とおりで開きました。エラーは 0 件、小さいリンクも、小さすぎる字もありません。はみ出しと、1〜2字の落ちが見つかりました（下の 3）。</p><p>大きな「78社」の「社」も「1字の落ち」と出ましたが、わざと小さく添えた字なので、問題に数えていません。測った時は、代わりの字で出ています。</p></div><span class="mark ng">問題あり</span></div>
+<div class="row"><div><h3>入力のあつかい</h3><p>コードを読んで確かめました。画面では、会社名や検索の文字を、ただの文字として出します。命令として動かす所は見つかりませんでした。CSV の式よけだけ、足りない所があります（下の 3）。</p></div><span class="mark ng">一部あり</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <h3>今回の検査で見つけた物</h3>
+    <p>16件とも、まだ直していません。「再現」と書いた物は、実際に動かして確かめました。</p>
+    <div class="cards">
+<div class="card red"><span class="tag r">中</span><span class="tag">まだ直していない</span><h3>1社を調べられないだけで、リストが止まる</h3><p>1社の詳しい情報が「見つからない」と返ると、そのリスト全体の更新が失敗します。同じ会社で毎週つまずくので、ずっと止まったままになります。ほかのリストの更新は続きます。</p><p>再現：にせの取得元で3週分を動かし、3週とも失敗しました。</p><p>場所：builder.py 82行</p></div>
+<div class="card red"><span class="tag r">中</span><span class="tag">まだ直していない</span><h3>急いで切りかえると、別のリストの会社が出る</h3><p>リストの札を続けて押すと、あとから届いた方の中身が出ます。東京のリストの名前の下に、大阪の会社73社が並びました。</p><p>再現：片方の読みこみをわざと 1.5 秒おそくして、確かめました。</p><p>場所：app.js 364〜390行</p></div>
+<div class="card red"><span class="tag r">中</span><span class="tag">まだ直していない</span><h3>0社の次の週に見つかった会社が、名前で届かない</h3><p>前の週が0社だと、次の週を「初めての実行」と見なします。通知は「1社のリストを作成しました」だけで、会社の名前がありません。画面にも「新着」の印が付きません。</p><p>再現：0社の週と1社の週を続けて動かしました。</p><p>場所：builder.py 67行</p></div>
+<div class="card red"><span class="tag r">中</span><span class="tag">まだ直していない</span><h3>2,000社をこえた分を、だまって捨てる</h3><p>条件に合う会社が多い時、調べるのは 2,000社までです。残りがある事は、画面にも通知にも出ません。説明書（README）にも書いていません。</p><p>再現：2,600社の時、残り600社は「未調査0社」のあつかいでした。</p><p>場所：builder.py 21行と55行</p></div>
+<div class="card red"><span class="tag r">中</span><span class="tag">まだ直していない</span><h3>キーボードだけで使うと、場所を見失う</h3><p>条件を1つ選ぶか、会社の行を開くたびに、いた場所の印が消えます。続けて選ぶには、ページの始めからたどり直しになります。</p><p>再現：画面に出さない Chrome で確かめました。</p><p>場所：app.js 43〜87行と208〜249行</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>前からあった会社も「新着」で届く</h3><p>1回に調べるのは300社までです。残りを次の週に調べると、前からあった会社でも「新着」と知らせます。</p><p>再現：400社の時、2週目に100社が「新着」になりました。</p><p>場所：builder.py 97〜101行</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>送れなかった新着は、送り直されない</h3><p>Slack などへの通知が失敗しても、会社は「知らせた物」として残ります。次に動かしても、もう届きません。失敗した事は記録に残ります。</p><p>再現：にせの送り先で確かめました。</p><p>場所：main.py 139行と177行</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>「新しく加わった会社だけ」に、前の会社が出る</h3><p>新着が0社の週でも、最後に会社が加わった日の分が出ます。文には「今回新しく加わった」と書かれます。</p><p>再現：しぼり込みの部分だけを動かしました。</p><p>場所：logic.js 110行</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>リスト全体のCSVに、式よけがない</h3><p>「=」などで始まる文字は、表計算ソフトで式として動く事があります。しぼった結果のCSVでは防いでいますが、リスト全体のCSVはそのままです。取得元は国の公開データです。</p><p>再現：「=1+1」という社名が、そのまま書き出されました。</p><p>場所：companies.py 106〜122行</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>業種の書き方をまちがえても、止まらない</h3><p>業種をかっこ [ ] なしで書くと、1字ずつに分かれます。「製造業」のつもりが、「業」の付く業種のほとんどに当てはまります。</p><p>再現：「製造業」の条件に、情報通信業の会社が当てはまりました。</p><p>場所：config.py 159行</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>同じ名前のリストは、シートで上書きされる</h3><p>名前が同じリストが2つあると、スプレッドシートでは、あとの1つだけが残ります。注意も出ません。</p><p>再現：Googleの機能をまねた物で動かしました。</p><p>場所：config.py 118行、main.py 84行</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>通知先のURLが、記録に出る事がある</h3><p>送り先のURLを「https://」なしで登録すると、エラーの文にURLが丸ごと出ます。通知先のURLは、合言葉と同じくらい大事な物です。</p><p>再現：にせのURLで確かめました。</p><p>場所：retry.py 22行</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>「表示する項目」の欄が、右に切れる</h3><p>幅 430〜700 の16とおりで、開いた欄が画面の右から約31はみ出します。ページが横に動くようになります。</p><p>再現：6つの幅で開き、430・560・700 で起きました。</p><p>場所：style.css 151行</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>条件を選ぶ行が、少し低い</h3><p>チェックを付ける行の高さは36で、目安の44に足りません。スマホの幅でも同じです。パソコンの幅では、「条件をクリア」が26でした。</p><p>場所：style.css 108行と135行</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>文の終わりに1〜2字だけ落ちる</h3><p>9つの文と見出しで、どこかの幅で起きました。いちばん多い文は、166 とおりのうち7とおりです。</p></div>
+<div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><h3>フォントを Google から読んでいる</h3><p>ページを開くと、見る人のブラウザが Google につなぎます。選んだ条件は送りませんが、つないだ事は伝わります。その説明がページにありません。</p><p>場所：index.html 9〜11行</p></div>
+    </div>
+    <h3>作っている途中に見つけて直した物</h3>
+    <p class="note">README と変更の記録（2026年11月30日）から書いています。今日の検査の結果ではありません。</p>
+    <div class="cards">
+<div class="card"><span class="tag">画面</span><h3>大きな数字と件数が合わない時があった</h3><p>数え上がる演出の途中で、食いちがいました。演出をやめ、いつも同じ数が出るようにしました。</p></div>
+<div class="card"><span class="tag">データ</span><h3>「・」が入る業種の名前が切れていた</h3><p>「電気・ガス・熱供給・水道業」などを、1つの業種として扱うように直しました。</p></div>
+<div class="card"><span class="tag">説明</span><h3>通知の見本の件数が違っていた</h3><p>README の見本を、実際の件数に合わせました。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+<div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
+<div class="row"><div><h3>本物の法人データでの動き</h3><p>Gビズインフォには、つないでいません。使うための鍵がまだ登録されていないので、毎週の自動の更新も、何もせずに終わっています。12月21日の記録で確かめました。</p><p>一覧と詳細で「更新日」の書き方が違うと、同じ会社を毎週取り直し、残りの会社に進めません。にせのデータでは起きました。本物で起きるかは分かりません。</p></div><span class="mark yet">未確認</span></div>
+<div class="row"><div><h3>Slack・Discord への通知</h3><p>本物の送り先には送っていません。</p></div><span class="mark yet">未確認</span></div>
+<div class="row"><div><h3>スプレッドシートへの書き込み</h3><p>本物のシートには書いていません。README にも、公開の時点で確かめていないと書いています。数式で読みこむ方法は、変更の記録に「実際に確かめた」とありますが、今日は見ていません。</p></div><span class="mark yet">未確認</span></div>
+<div class="row"><div><h3>Excel で開いた時の見え方</h3><p>README には「そのまま開けます」とありますが、今日は開いていません。13桁の法人番号の見え方も見ていません。</p></div><span class="mark yet">未確認</span></div>
+<div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div><span class="mark yet">未確認</span></div>
+<div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
+    <ul>
+      <li>集める部分のテスト：<code>pytest</code><br>Python 3.12 以上と、pytest が要ります。今日は 3.15.2 で流しました。</li>
+      <li>画面のしぼり込みのテスト：<code>node --test tests/js/*.test.js</code><br>Node.js 22 以上が要ります。今日は 26.10.0 で流しました。</li>
+    </ul>
+    <p class="note">幅の点検、鍵を探す台本、問題を再現した台本は手元の道具で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

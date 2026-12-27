@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜売上と在庫の見える画面</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1 style="text-wrap:balance">売上と在庫の見える画面</h1>
+    <p class="lead">AI（Claude）と作ったお店の集計画面の見本を、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のページと、そのコード</li>
+      <li><b>題材</b>架空の焼き菓子の店「こむぎ舎」</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>16<small>/ 16</small></strong><span>自動テスト通過</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>11<small>/ 11</small></strong><span>公開中のファイルが、手元と同じ中身</span></div>
+    <div class="bad"><strong>13<small>件</small></strong><span>今回見つけた問題（中が4件、軽いが9件。どれもまだ直していない）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>小さなネットショップの、注文の表と在庫の表を読む画面の見本です。売上、商品ごとの動き、在庫があと何日もつかを、1枚にまとめます。急いで見る事は、いちばん上に文で出します。</p>
+    <p>店・商品・注文・在庫は、すべて架空です。6か月分の注文 1,655 行と、13 商品の在庫を使っています。画面は表を読むだけで、書きかえも送信もしません。</p>
+    <div class="rows">
+      <div class="row"><div><h3>ページ</h3><p>HTML・CSS・JavaScript だけで作っています。設定のファイルも入れて 1,363 行です。外から組みこんだ部品はありません。文字の形（フォント）だけ、Google から読みます。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>計算の部分を確かめるテストが 181 行あります。画面の部分のテストはありません。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/shop-sales-dashboard/">見本のページを見る</a>
+      <a href="https://github.com/neloqir-dev/shop-sales-dashboard">コードを見る</a>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+      <div class="row"><div><h3>計算のテスト</h3><p>16 個を流して 16 個が通過。期間の分け方、前の期間との比べ方、在庫の見込み、読めない行の数え方などを見ています。GitHub の上の自動テストも、いちばん新しい回（11月30日）が成功です。</p></div><span class="mark">16 / 16</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 16 個と、変更の記録 1 回分を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。画像 4 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>外の部品</h3><p>ページにもテストにも、外から組みこんだ部品はありません。そのため、部品の弱点の一覧（OSV）には問い合わせていません。</p></div><span class="mark">部品なし</span></div>
+      <div class="row"><div><h3>入力のあつかい</h3><p>コードを読んで確かめました。表の文字は、ただの文字として画面に出します。命令として動かす所は見つかりませんでした。</p></div><span class="mark">危ない所なし</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページと部品の 11 個がすべて開け、手元のファイルと同じ中身でした。http で開くと、守られた https へ送られます。</p></div><span class="mark">11 / 11</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>手元のサーバーで、幅 320〜1920 の 166 とおりを開きました。横のはみ出しと、エラーは 0 件です。ボタンと入力欄 18 個は、どの幅でも 44 以上ありました。</p><p>1〜2字の落ちと、小さい印がありました（下の 3）。開いたのは、30日間の画面だけです。</p></div><span class="mark ng">一部 問題</span></div>
+      <div class="row"><div><h3>画面の操作</h3><p>画面に出さない Chrome の幅 1280 で動かしました。5つの期間、在庫切れでのしぼり込み、商品名の検索、並べかえ、「表で見る」は、どれも動きました。</p></div><span class="mark">通過</span></div>
+      <div class="row"><div><h3>見本のデータの作り直し</h3><p>データを作る台本を別の場所で流すと、公開中の表と同じ中身ができました。</p></div><span class="mark">同じ</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <p>13件とも、まだ直していません。公開中のページにも残っています。どれも手元で動かして確かめました。先の日付、読めない在庫の表、返品、読めない在庫数は、画面を開いて見ました。28日の見積もり、CSV、2行ある商品、日付、先月、" の件は、計算の部分だけを動かしました。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>先の日付が1行まざると、数字がほぼ消える</h3>
+        <p>いちばん新しい注文日を「今日」とする作りです。見本の表に2062年の1行を足すと、30日間の売上が 833,980円から 1,280円に変わりました。</p>
+        <p>「そろそろ発注」の3件も消え、11 商品が「売れていません」に変わりました。画面に出る日付は「11/30」で年がないため、打ちまちがいに気づきにくいです。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>在庫の表が読めなくても、はっきり知らせない</h3>
+        <p>在庫の表だけを消して開くと、「在庫切れ 0」と出ました。急ぎの知らせも消えます。</p>
+        <p>手がかりは、上の小さな「在庫の表 なし」と、商品ごとの「在庫の表にありません」だけです。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>売り始めたばかりの商品は、在庫が長くもつと出る</h3>
+        <p>売り始めて何日目でも、28日で割って見積もります。7日前から1日4個売れ、残りが20個の商品で試しました。</p>
+        <p>本当は約5日でなくなりますが、「あと約20日」と出て、発注の知らせに入りません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>保存したCSVで、減った金額が文字になる</h3>
+        <p>式を止めるための印（'）が、マイナスの数にも付きます。「差」が -200 の時、'-200 と書き出されました。</p>
+        <p>見本の30日間では、13商品のうち5商品が当てはまります。表計算ソフトで足し算すると、ぬけるおそれがあります。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>返品が多いと「あと約-252日」と出る</h3>
+        <p>売れていない商品に、返品としてマイナス2個の行を足すと、こう出ました。「そろそろ発注」にも入ります。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>読めない在庫数が、上の知らせに出ない</h3>
+        <p>在庫を「なし」や「約9」と書くと、数として読めません。その商品は、急ぎや注意の知らせから消えます。</p>
+        <p>下の表には「在庫数が読めません」と出ます。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>同じ商品が在庫の表に2行あると、食いちがう</h3>
+        <p>在庫が0の行と50の行を入れました。上の知らせは「在庫切れ」、下の表は「50個」になる計算でした。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>ない日付を、そのまま受け取る</h3>
+        <p>「11月31日」の注文を、読めない行として数えません。期間の売上には入り、日ごとのグラフには入らないので、合計が合いません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>「先月の同じ日数」が、同じ日数でない時がある</h3>
+        <p>3月31日に見ると、31日間を2月の28日間と比べます。毎日同じ売上でも「+10.7%」と出ました。画面に、その説明はありません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>商品名に " が1つあると、後の行も消える</h3>
+        <p>「12"皿」のような名前で試すと、3行の注文が全部読めませんでした。画面が知らせる数は「1行」だけになります。</p>
+        <p>表計算ソフトが書き出した表なら、ふつうは起きない形です。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>文の終わりに1〜2字だけ落ちる</h3>
+        <p>17 の文で、どこかの幅で起きました。166 とおりのうち 131 とおりで、1つ以上あります。いちばん多い文は 83 とおりです。代わりの字で測った数です。本当のフォントでも、16 の文、132 とおりで起きました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>小さすぎる印がある</h3>
+        <p>増減の ▲▼ が 11、在庫の ○ が 10 の大きさです。目安の 12 に足りません。となりの文字は 12 以上です。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>フォントを Google から読む説明がない</h3>
+        <p>ページを開くと、見る人のブラウザが Google につなぎます。売上の数字は送りません。その説明が、ページにも README にもありません。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Google スプレッドシートを読む所</h3><p>公開した表を画面から読む方法は、試していません。README にも、確かめていないと書いています。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のお店の表</h3><p>使ったのは、架空のデータだけです。本物の店が書き出した表では試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>保存したCSVを表計算ソフトで開く所</h3><p>書き出す文字の中身だけを見ました。Excel などでは開いていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。README にも、実機では確かめていないと書いています。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
+    <ul>
+      <li>計算のテスト：<code>npm test</code><br>Node.js 22 以上が要ります。今日は 26.10.0 で流しました。</li>
+    </ul>
+    <p class="note">幅の点検、鍵を探す台本、問題を試した台本は手元の道具で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

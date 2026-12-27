@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜SQL での売上の分析レポート</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1>SQL での売上の分析レポート</h1>
+    <p class="lead">AI（Claude）と作った売上レポートの見本を、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のレポートと、そのコード</li>
+      <li><b>題材</b>架空のお茶の店「茶の葉 こもれび」</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>10<small>/ 10</small></strong><span>自動テスト通過</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>3<small>/ 3</small></strong><span>公開中のファイルが、手元と同じ中身</span></div>
+    <div class="bad"><strong>10<small>件</small></strong><span>今回見つけた問題（中が2件、軽いが8件。どれもまだ直していない）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>お店の2年分の注文を集計し、表とグラフのレポート1枚にする見本です。集計は SQL（データベースに問い合わせる言葉）で書いています。月ごとの売上、種類ごとの割合、また買った人の割合などが出ます。</p>
+    <p>店・お客・注文は、すべてプログラムで作った架空のデータです。季節の山や2年めの伸びも、作る時に入れた形です。本物の店の発見ではありません。</p>
+    <div class="rows">
+      <div class="row"><div><h3>集計とレポート</h3><p>Python と SQL で作っています。見た目の決まりも合わせて、コードは 602 行です。外から組みこんだ部品はありません。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>集計の答えを、SQL を使わずに数え直して比べるテストが 164 行あります。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/sales-sql-report/">見本のレポートを見る</a>
+      <a href="https://github.com/neloqir-dev/sales-sql-report">コードを見る</a>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+      <div class="row"><div><h3>集計のテスト</h3><p>10 個を流して 10 個が通過。売上、前の年との差、種類ごとの割合などを、別の方法で数え直して比べています。GitHub の上の自動テストも、最後の回（12月7日）は成功でした。</p></div><span class="mark">10 / 10</span></div>
+      <div class="row"><div><h3>レポートの作り直し</h3><p>架空のデータを作る所からやり直しました。できたレポートは、公開中の物と1文字もちがいませんでした。お客 2,395、注文 4,404、明細 8,060 の数も、README と同じです。</p></div><span class="mark">同じ中身</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 19 個と、1 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks など）ではありません。画像 4 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>外の部品</h3><p>Python に最初から入っている物だけで動きます。外の部品はないので、弱点の一覧（OSV）には問い合わせていません。</p></div><span class="mark">部品なし</span></div>
+      <div class="row"><div><h3>データの中の文字のあつかい</h3><p>商品と種類の名前に、命令の形の文字を入れて試しました。レポートには、ただの文字として出ました。</p></div><span class="mark">危ない所なし</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>レポートと部品 2 個が開け、手元のファイルと同じ中身でした。http で開くと、守られた https へ送られます。ページが外から読む物はありません。</p></div><span class="mark">3 / 3</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで開きました。ページ全体が横にずれる事はなく、エラーと外への通信は 0 件です。1〜2字の落ちが 10 の文でありました（下の 3）。</p><p>台本は、せまい幅で表とグラフの「はみ出し」も知らせました。どれも、枠の中だけを横に動かして見る作りの中にありました。問題には数えていません。</p></div><span class="mark ng">落ち 10</span></div>
+      <div class="row"><div><h3>ふつうでないデータ</h3><p>注文の無い月、短い期間、ありえない時刻、大きい売上などを、写しのデータで試しました。まちがった数字が出る場合と、止まる場合がありました（下の 3）。</p></div><span class="mark ng">問題あり</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <p>今の見本のデータでは、集計の数字にまちがいは見つかっていません。中の2件は、本物の店で使い続ける時に起きる物です。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>月を進めても、グラフと文が前の月のまま</h3>
+        <p>次の月に進める手順のとおりに、期間を書きかえて試しました。上の売上の数字は新しい期間になりました。でも、グラフ、期間の見出し、「いちばん多い月」の文は、前の期間のままでした。</p>
+        <p>わけ：期間が、手順に無いレポート作りのプログラムの中にも書いてあります。</p>
+        <p>場所：<code>scripts/build_report.py</code> の 88・151・187 行め</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>注文の無い月があると、前の年との差がずれる</h3>
+        <p>「12か月前」を、月ではなく「12行前」で探しています。2026年2月の注文を消すと、3月から11月までの9か月が、1つ前の月と比べられました。3月の差は、正しくは +29.0% なのに +121.7% と出ました。</p>
+        <p>知らせは出ず、レポートもそのまま作られます。</p>
+        <p>場所：<code>sql/02_monthly.sql</code></p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>2年分そろわない店では、作れずに止まる</h3>
+        <p>開店から12か月と18か月のデータで試すと、どちらも途中で止まりました。出るのはプログラムのエラーだけで、理由は分かりません。</p>
+        <p>場所：<code>scripts/build_report.py</code> の 62・139 行め</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>ありえない時刻を見のがす</h3>
+        <p>「27時」の注文を5件入れても、データの確かめは 0 件のままでした。その5件は、曜日と時間帯の表からだまって消えました。</p>
+        <p>場所：<code>sql/07_checks.sql</code>（数字の並びの形だけを見ている）</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>売上の大きさによって、グラフがくずれる</h3>
+        <p>横の線は、いつも20万円ごとです。売上を20倍（多い月で約3,100万円）にすると線が157本になり、左の目もりの字が重なって読めません。</p>
+        <p>逆に、とても小さい種類では、棒の形の書き方がこわれ、エラーが出ました。</p>
+        <p>場所：<code>scripts/build_report.py</code> の 63・104 行め</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>データの場所をまちがえると、空のファイルを作る</h3>
+        <p>無いファイルを指定すると、エラーで止まります。その時、中身が空のデータのファイルが残ります。</p>
+        <p>場所：<code>scripts/build_report.py</code> の 129 行め</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>テストが見ていない所がある</h3>
+        <p>わざとこわして試しました。レポートの売上を前の期間の数字に変えても、10 個とも通りました。作るたびにお客の県が変わるようにしても、通りました。</p>
+        <p>わけ：レポートは見出しがあるかだけ、データは件数だけを見ています。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>小さい字、低い押す所、うすい色がある</h3>
+        <p>スマホの幅では、グラフの字が 9.8 の大きさになります（目安は 12）。「SQL を見る」などの押す所は、高さが 22 です（目安は 44）。</p>
+        <p>色つきの表では、128 マスのうち 14 マスで、字と地の色の差が 4.13 でした（目安は 4.5）。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>文の終わりに1〜2字だけ落ちる</h3>
+        <p>10 の文で、どこかの幅で起きました。1つの文につき、166 とおりのうち 3〜4 とおりです。幅 320〜860 の間で起きます。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>README に「公開していません」とある</h3>
+        <p>レポートはもう公開しています。説明のほうが古いままです。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の店のデータ</h3><p>架空のデータだけで試しています。毎月の作業が何分短くなるかも、測っていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>とても多い注文での速さ</h3><p>何百万件もの注文では試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>ほかのデータベース</h3><p>SQLite だけで動かしました。MySQL や PostgreSQL では試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>色の見分けやすさ</h3><p>README には、色覚のちがいでも見分けられる色を選んだとあります。今日は確かめていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。Safari などでは見ていません。</p></div><span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
+    <ul>
+      <li>集計のテスト：<code>python3 -m unittest discover -s tests -v</code><br>README では Python 3.10 以上です。今日は 3.15.2 で流しました。</li>
+    </ul>
+    <p class="note">幅の点検、鍵を探す台本、ふつうでないデータの台本は手元の道具で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

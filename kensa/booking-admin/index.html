@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜予約の管理画面</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1>予約の管理画面</h1>
+    <p class="lead">AI（Claude）と作ったお店の管理画面の見本を、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のデモと、そのコード</li>
+      <li><b>題材</b>架空の整体院「せぼね堂」</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>47<small>/ 47</small></strong><span>自動テスト通過</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>0<small>件</small></strong><span>直接使う部品 17 個の、知られた弱点</span></div>
+    <div><strong>30<small>/ 30</small></strong><span>手元と同じ中身だった公開ファイル</span></div>
+    <div class="bad"><strong>22<small>件</small></strong><span>今回見つけた問題（中が6件、軽いが16件。まだ直していない）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>小さなお店が、予約を1つの画面で管理する仕組みの見本です。週の表と一覧で予約を見て、入れる、変える、取り消す、受付時間を決める、ができます。</p>
+    <p>店・お客様の名前・電話番号は、すべて架空です。公開中のデモはブラウザの中だけで動き、変えた内容は保存されません。</p>
+    <div class="rows">
+      <div class="row"><div><h3>画面</h3><p>Next.js という部品の集まりで作っています。画面とデータベースの決まりを合わせて、コードは 2,398 行です。</p></div></div>
+      <div class="row"><div><h3>実物のつなぎ先</h3><p>実物では、Supabase というデータベースのサービスにつなぎます。店の人がログインし、自分の店の予約だけを見る作りです。デモはつなぎません。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>画面とデータベースを確かめるテストが、合わせて 692 行あります。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/booking-admin/">デモの画面を見る</a>
+      <a href="https://github.com/neloqir-dev/booking-admin">コードを見る</a>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>とくに書いていない物は、2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+      <div class="row"><div><h3>予約の決まりと画面のテスト</h3><p>47 個を流して 47 個が通過。空き枠の出し方、重なりを断る事、予約を入れる・変える・取り消す操作などを、デモのデータで見ています。書き方の点検も 2 種類流し、どちらも通りました。</p></div><span class="mark">47 / 47</span></div>
+      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>最後に動いたのは 2026年12月7日で、成功でした。画面のテスト 47 個と、データベースの守りのテスト 20 個が通った記録を、今日見て確かめました。</p></div><span class="mark">成功</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>公開しているファイル 74 個のうち、画像 5 個をのぞく 69 個と、変更の記録 1 回分を、鍵や合言葉の形で探しました。自分で書いた決まりで、gitleaks などの専用の道具ではありません。画像の中は見ていません。</p><p>3 個のファイルが形に当たりました。中を見ると、部品の中の言葉、設定の名前だけの行、手元の試し用の見本の合言葉で、本物の鍵ではありませんでした。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>外の部品</h3><p>直接使っている 17 個の名前と版を、弱点の一覧（OSV）に問い合わせました。知られた弱点はありませんでした。その部品がさらに使う部品は、調べていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>入力のあつかい</h3><p>コードを読んで確かめました。入力した文字は、ただの文字として画面に出します。命令として動かす所は見つかりませんでした。</p></div><span class="mark">危ない所なし</span></div>
+      <div class="row"><div><h3>公開中のデモ（読むだけで確認）</h3><p>30 個のファイルが全部開け、手元の物と同じ中身でした。http で開くと、守られた https へ送られます。コードのページも開けました。</p></div><span class="mark">30 / 30</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>週の表・一覧・設定の 3 つの画面を、幅 320〜1920 の 166 とおりで開きました。公開中と同じファイルを、手元で動かして測っています。ページ全体が横にずれる事はなく、外への通信も 0 件です。</p><p>週の表は、せまい画面では表の中だけを横にずらして見る作りです。これは問題に数えていません。小さいボタン、小さい字、1〜2字の落ちは見つかりました（下の 3）。</p><p>エラーは、ページの小さな印の絵（favicon）が無いという知らせだけでした。</p></div><span class="mark ng">問題あり</span></div>
+      <div class="row"><div><h3>自動テストが見ていない動き</h3><p>小さな台本 12 本と、画面に出さない Chrome での操作で、失敗した時や端の値の動きを試しました。見つけた問題は、下の 3 に書いています。</p></div><span class="mark ng">問題あり</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <h3>今回の検査で見つけた物</h3>
+    <p>22 件とも、まだ直していません。二重の予約が入ってしまう問題は、見つかっていません。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>受付時間を短くすると、入っている予約が表から消える</h3>
+        <p>全部の曜日の始まりを12時に変えると、月曜10時の予約が週の表に出なくなりました。火曜11時の予約は、上が切れました。</p>
+        <p>予約そのものは残り、一覧には出ます。でも、表だけを見ていると気づけません。</p>
+        <p>場所：<code>WeekView.tsx</code> 20・72行。手元のデモの画面で確かめました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>ほかの週の日付を選ぶと、埋まった時刻も「空き」と出る</h3>
+        <p>今週を開いたまま、入力の窓で次の週の日付を選ぶと、すでに予約のある11時も選べました。重なりを、開いている週の予約だけで見ているためです。</p>
+        <p>保存は止まるので、二重の予約にはなりません。ただ、電話で「空いています」と答えてしまう心配があります。</p>
+        <p>場所：<code>AdminApp.tsx</code> 259行。小さな台本で再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>通信が遅い時、次の週が全部空いて見える</h3>
+        <p>次の週へ動くと、予約が届くまで、空の表がそのまま出ます。「読み込み中」の知らせはありません。</p>
+        <p>一覧では、週の日付だけが先に変わり、中身は前の週の予約のままでした。</p>
+        <p>場所：<code>AdminApp.tsx</code> 71〜81行。返事をわざと止めた台本で再現しました。実物のつなぎ方の時だけ起きます。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>取り消された予約を変えても「変えました」と出る</h3>
+        <p>予約を開いている間に、ほかの人がそれを取り消した場面です。時刻を変えて保存すると「変えました」と出ますが、予約は取り消しのままです。</p>
+        <p>店の人は、予約が生きていると思いこみます。</p>
+        <p>場所：<code>supabaseRepository.ts</code> 153行と、デモ用の同じ所。デモ用の部品で再現し、実物用はコードを読みました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>保存できたのに「失敗しました」と出る事がある</h3>
+        <p>保存のすぐあと、一覧の読み直しだけが失敗した時です。予約は入っているのに、通信の失敗と出ます。</p>
+        <p>もう一度押すと、今度は「ほかの予約と重なる」と断られます。相手は、さっき入れた自分の予約です。</p>
+        <p>場所：<code>AdminApp.tsx</code> 98〜108行。わざと失敗させた台本で再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>名簿に無い人がログインすると、行き止まりになる</h3>
+        <p>手順書には「どの店の名簿にも入っていません」と出ると書いてあります。でも画面には「変える権限がありません」と出ました。</p>
+        <p>ログアウトのボタンも出ないので、別の人でログインし直せません。</p>
+        <p>場所：<code>repository.ts</code> 21行、<code>AdminApp.tsx</code> 127行。にせの接続を使った台本で再現しました。</p>
+      </div>
+    </div>
+    <h3>軽い物（16件）</h3>
+    <p>どれも、まだ直していません。</p>
+    <div class="rows">
+      <div class="row"><div><h3>受付を10時15分からにすると、選べる時刻が全部断られる</h3><p>30分きざみの店で、画面が出した11時45分を選ぶと「開始は30分きざみです」と断られました。受付時間の保存では、止めていません。画面で確かめました。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>時刻を空にして保存すると、何も起きない</h3><p>受付時間の欄を空にして保存を押すと、中でエラーが起き、画面には何も出ません。画面で確かめました。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>日付を空にすると、おかしな文字が出る</h3><p>「NaN/NaN（）は定休日です」と出ます。台本で確かめました。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>使わないメニューも選べる</h3><p>「使わない」印を付けたメニューが、選ぶ欄に残り、予約もできます。台本で確かめました。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>休みにした日の予約は、メモも直せない</h3><p>「連絡ずみ」と書いて保存しようとしても、「この日は臨時休業です」と断られます。取り消しはできます。台本で確かめました。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>取り消しが、1回押すだけで決まる</h3><p>「取り消しますか」とは聞きません。元に戻すボタンもなく、入れ直しになります。画面で確かめました。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>1回の通信の失敗で、画面全体が使えなくなる</h3><p>次の週を1回読めなかっただけで、エラーの文だけになり、ボタンが全部消えます。開き直すと戻ります。台本で確かめました。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>同じ日の休みの理由を、書き直せないはず</h3><p>実物のデータベースに、休みの「書きかえ」の許しがありません。デモでは書き直せます。コードを読んだだけです。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>受付時間の保存が、途中まで進む事がある</h3><p>消す、足す、の2回に分けて送ります。足す方が失敗すると、消した分だけが残ります。にせの接続を使った台本で確かめました。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>ログインの失敗が、いつも同じ文になる</h3><p>通信の失敗でも「メールアドレスかパスワードが違います」と出ます。コードを読んだだけです。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>キーボードで使いにくい</h3><p>予約の入力の窓を開いても、文字を打つ場所が窓に移りません。Esc キーでも閉じません。画面で確かめました。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>ほかのサイトの枠の中に入れられる</h3><p>はめ込みを止める決まりが、公開ページにありません。デモでは害は小さいですが、実物の管理画面では要ります。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>押す所が小さい</h3><p>目安の高さ 44 に対し、主なボタンは 42〜43、休みを「消す」ボタンは 31、週の表の空き枠は 28 です。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>週の表の時刻の字が小さい</h3><p>左の列の字が、目安の 12 より小さい 11 です。どの幅でも同じです。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>文の終わりに1〜2字だけ落ちる</h3><p>4 つの文で起きました。いちばん多い文は、166 とおりのうち 7 とおりです。</p></div><span class="mark">軽い</span></div>
+      <div class="row"><div><h3>README が、公開する前のまま</h3><p>「公開後は置く予定」「自動テストは動かしていない」と書いてあります。今は公開ずみで、自動テストも通っています。</p></div><span class="mark">軽い</span></div>
+    </div>
+    <h3>作っている途中に見つけて直した物</h3>
+    <p class="note">README の記録から書いています。今日の検査の結果ではありません。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">データベース</span>
+        <h3>ほかの店の人にも見える決まりになっていた</h3>
+        <p>守りの決まりの書き方を誤り、いつも通す形になった版がありました。データベースのテストが失敗し、別の点検の道具も 5 件を知らせたので、直しました。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は、人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>データベースの守りを、今日もう一度流す事</h3><p>手元でデータベースを動かす道具が止まっていたので、今日は流していません。README には、2026年12月7日に手元で守りのテスト 20 件と読み書きのテスト 3 件が通った、とあります。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本番の Supabase での動き</h3><p>クラウドの Supabase では動かしていません。README にも、確かめていないと書いています。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>ログインから操作まで通す事</h3><p>実物のつなぎ方で、画面のログインから予約の操作までを、続けて試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>予約がとても多い時の速さ</h3><p>予約が数千件ある時や、多くの人が同時に使う時の速さは測っていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。読み上げソフトでも試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
+    <ul>
+      <li>はじめに1回だけ、部品を入れる：<br><code>npm ci</code></li>
+      <li>予約の決まりと画面のテスト：<code>npm test</code><br>Node.js 22 以上が要ります。今日は 26.10.0 で流しました。</li>
+      <li>書き方の点検も合わせて流す：<br><code>npm run check</code></li>
+      <li>データベースの守りのテスト：<code>supabase start</code> のあとに <code>npm run test:db</code><br>Supabase CLI と Docker が要ります。</li>
+    </ul>
+    <p class="note">幅の点検、鍵を探す台本、問題を再現した台本は手元の道具で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

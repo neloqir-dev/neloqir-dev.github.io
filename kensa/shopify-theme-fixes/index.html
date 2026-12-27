@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜Shopify のテーマの直し</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1>Shopify の<br>テーマの直し</h1>
+    <p class="lead">AI（Claude）と作った、ネットのお店の画面を直す見本を、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のページと、そのコード</li>
+      <li><b>題材</b>架空の器の店「やちむん工房 ほたる」</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>22<small>/ 22</small></strong><span>自動テスト通過</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>0<small>/ 6</small></strong><span>弱点が見つかった外の部品</span></div>
+    <div><strong>24<small>/ 24</small></strong><span>公開中で、手元と同じ中身のファイル</span></div>
+    <div class="bad"><strong>10<small>件</small></strong><span>今回見つけた問題（中が3件、軽いが7件。まだ直していない）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>Shopify で作ったお店の画面（テーマ）にある、5つの不具合を直した見本です。送料無料の表示や、予約の商品が買えない事などを直しています。直す前と直したあとを、同じデータで見比べられます。</p>
+    <p>お店・商品・値段・画像は、すべて架空です。本物の Shopify のストアでは動かしていません。</p>
+    <div class="rows">
+      <div class="row"><div><h3>テーマ</h3><p>商品のページとカートだけの、小さなテーマです。直したファイルは4つです。</p></div></div>
+      <div class="row"><div><h3>手元で画面にする仕組み</h3><p>Shopify が出している部品（liquid）を使います。Shopify だけの機能は、公式の文書を読んで作ったまねです。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/shopify-theme-fixes/">見本のページを見る</a>
+      <a href="https://github.com/neloqir-dev/shopify-theme-fixes">コードを見る</a>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>GitHub の上の自動テストのほかは、2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+      <div class="row"><div><h3>直した事のテスト</h3><p>22 個を流して 22 個が通過。直す前と直したあとを、同じ架空のデータで画面にして比べます。送料無料の計算、予約の商品、セールの表示、検索エンジン向けの情報、画像を見ています。</p></div>
+        <span class="mark">22 / 22</span></div>
+      <div class="row"><div><h3>書き方の検査</h3><p>この見本のために書いた、小さな検査です。直したあとは 0 件、直す前は 5 件で、説明のとおりでした。Shopify の本物の検査ではありません。見のがす所もあります（下の 3）。</p></div>
+        <span class="mark">0 件</span></div>
+      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>いちばん新しい結果は、12月8日（日本の時刻）の「成功」です。今日、流し直した物ではありません。</p></div>
+        <span class="mark">成功</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 64 個と、1 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。写真の形の画像 4 個の中は見ていません。</p></div>
+        <span class="mark">0 件</span></div>
+      <div class="row"><div><h3>外の部品の弱点</h3><p>使っている 6 個の部品を、版まで決めた形で弱点の一覧（OSV）に問い合わせました。Shopify が出している liquid 5.14.0 も入っています。</p></div>
+        <span class="mark">0 / 6</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ファイル 24 個がすべて開け、手元と同じ中身でした。http で開くと、守られた https へ送られます。</p><p>ページの中のリンクと部品 79 か所も、行き先のファイルがありました。外のサイトから読む物はありません。</p></div>
+        <span class="mark">24 / 24</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>説明のページと、直したあとの皿のページを見ました。幅 320〜1920 の 166 とおりです。横のはみ出し、エラー、外への通信は 0 件です。小さいリンクと、1〜2字の落ちがありました（下の 3）。</p></div>
+        <span class="mark ng">問題あり</span></div>
+      <div class="row"><div><h3>テストに無い場面</h3><p>売り切れの色を選んだ時、色で値段がちがう時、画像が無い時などを、手元で画面にしました。まちがった動きが見つかりました（下の 3）。</p></div>
+        <span class="mark ng">問題あり</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <h3>今回の検査で見つけた物</h3>
+    <p>10件とも、まだ直していません。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>売り切れの色で開くと、別の色も買えない</h3>
+        <p>売り切れの「青」を選んだ形で開くと、ボタンは「売り切れ」で押せません。在庫のある「飴色」に選び直しても、ボタンは変わりません。</p>
+        <p>手元で画面にして確かめました。選び直しに合わせて画面を変える処理が、テーマにありません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>色を変えても、値段が変わらない</h3>
+        <p>色で値段がちがう商品では、はじめの色の値段が出たままです。お客さんは、ちがう値段を見てカートに入れます。</p>
+        <p>青を 5,000円、飴色を 3,300円に変えて確かめました。見本の皿は同じ値段なので、公開中のページでは起きません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>Shopify で必ず要る1行が無い</h3>
+        <p>ページの土台のファイルに、Shopify が必ず入れるよう決めている <code>content_for_header</code> がありません。直す前のテーマにもありません。</p>
+        <p>このままでは、本物のストアのテーマとして使えないおそれがあります。コードと公式の文書を読んで見つけました。ストアでは試していません。</p>
+        <p>手順書では、直した所だけを写すよう書いています。そのとおりなら、この土台は使いません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>売り切れの色を「在庫あり」と伝える</h3>
+        <p>検索エンジン向けの情報は、選んだ色ではなく、商品全体の在庫を見ています。売り切れの「青」でも「在庫あり」と出ました。手元で確かめました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>画像の無い商品で、画像の住所がこわれる</h3>
+        <p>検索エンジン向けの情報に「https:」だけが出ました。手元で確かめました。本物の Shopify では、出方がちがうかもしれません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>商品名が、ページの題名にそのまま入る</h3>
+        <p>商品名に命令の形の文字を入れると、題名の所から命令として出ました。商品名を書けるのはお店の人だけなので、害は小さいです。</p>
+        <p>手元で確かめました。本物の Shopify が先に直して渡すかは、見ていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>書き方の検査に、見のがしがある</h3>
+        <p>設定の画面の訳が無い時と、二重の引用符で書いた訳が無い時は、0 件と出ました。訳のファイルがこわれていると、結果を出さず、エラーで止まります。</p>
+        <p>どれも、写しをわざとこわして確かめました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>説明が、今の様子と合わない</h3>
+        <p>README に「公開していません」とありますが、公開ずみです。テストの名前は「5つのファイルだけ」ですが、本当は4つです。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>押す所が小さいリンクがある</h3>
+        <p>目安の高さ 44 に足りません。説明のページの「直す前」「直したあと」は、高さ 28 でした。皿のページでは、店名、カート、上の帯のリンクも小さいです。</p>
+        <p>どちらのページも、測った 166 とおりのほぼすべての幅で起きます。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>文の終わりに1〜2字だけ落ちる</h3>
+        <p>説明のページの 2 つの文と、皿のページの 1 つの文で起きました。いちばん多い文は、166 とおりのうち 7 とおりです。</p>
+      </div>
+    </div>
+    <h3>この見本で直した、5つの不具合</h3>
+    <p class="note">README から書いています。見本のために用意した、直す前のテーマにあった物です。直っている事は、今日のテストでも通りました。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">お金</span>
+        <h3>送料無料の計算がまちがっていた</h3>
+        <p>4,840円のカートで「送料無料になりました」と出ていました。今は「あと ¥160」と出ます。</p>
+      </div>
+      <div class="card">
+        <span class="tag">在庫</span>
+        <h3>予約の商品が買えなかった</h3>
+        <p>在庫が 0 でも売る設定の商品が、「売り切れ」になっていました。</p>
+      </div>
+      <div class="card">
+        <span class="tag">値段</span>
+        <h3>セールでないのにセールと出ていた</h3>
+        <p>元の値段が、今の値段と同じ時にも出ていました。</p>
+      </div>
+      <div class="card">
+        <span class="tag">検索</span>
+        <h3>検索エンジン向けの情報がこわれていた</h3>
+        <p>商品名に引用符があると読めない形になり、値段は 100 倍で出ていました。</p>
+      </div>
+      <div class="card">
+        <span class="tag">画像</span>
+        <h3>画像の出し方が重かった</h3>
+        <p>大きな画像を1枚だけ、説明の文字も大きさも付けずに出していました。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div>
+        <span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の Shopify のストア</h3><p>ストアには入れていません。値段や画像の出し方は、公式の文書を読んで作った「まね」で確かめています。本物とは、ちがう所があります。</p></div>
+        <span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Shopify の本物の検査の道具</h3><p>Theme Check は流していません。管理画面での見え方も見ていません。</p></div>
+        <span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>円のほかのお金と、ほかの言葉</h3><p>README にも、確かめていないと書いています。今日も試していません。</p></div>
+        <span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>残りのページの幅</h3><p>幅を測ったのは、11 ページのうち 2 ページです。カートなどの 9 ページは測っていません。</p></div>
+        <span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>ボタンと選ぶ欄の大きさ</h3><p>今日の台本が大きさを測るのは、リンクだけです。</p></div>
+        <span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div>
+        <span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>問い合わせが減るか</h3><p>本物のお店で使っていないので、効き目は測っていません。</p></div>
+        <span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
+    <ul>
+      <li>はじめに一度だけ<br><code>bundle install</code><br>Ruby 4.0 が要ります。今日は 4.0.10 で流しました。</li>
+      <li>直した事のテスト<br><code>bin/test</code></li>
+      <li>書き方の検査（直したあと）<br><code>bin/check</code></li>
+      <li>書き方の検査（直す前）<br><code>bin/check before</code></li>
+    </ul>
+    <p class="note">幅の点検、鍵を探す台本、テストに無い場面の台本は手元の道具で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

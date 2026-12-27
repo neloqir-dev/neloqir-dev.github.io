@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜社内文書に答えるチャット</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1>社内文書に答えるチャット</h1>
+    <p class="lead">AI（Claude）と作った、社内の決まりに答える仕組みの見本です。どう確かめたかを記録しました。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のページと、そのコード</li>
+      <li><b>題材</b>架空の会社「ほしぞら印刷」</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>61<small>/ 61</small></strong><span>自動テスト通過</span></div>
+    <div><strong>24<small>/ 26</small></strong><span>正しい所を、上位5件に取り出せた質問</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>12<small>/ 12</small></strong><span>開けたページと部品</span></div>
+    <div class="bad"><strong>17<small>件</small></strong><span>今回見つけた問題（重いが1件、中が5件、軽いが11件。うち重い1件は、同じ日に直して公開した）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>「ホテル代はいくらまで？」のように聞くと、社内の文書から近い所を探します。その所だけをもとに AI が答え、どの文書のどの見出しかを付けて返します。文書に無い事は「見当たりません」と答えます。</p>
+    <p>会社・文書・質問は、すべて架空です。公開中のページは AI を呼ばず、2026年12月7日に Claude が答えた記録を再生しています。</p>
+    <div class="rows">
+      <div class="row"><div><h3>仕組み</h3><p>Python で書いた 1,376 行です。文書を探す所、AI に渡す前の守り、答えの確認、ほかのソフトから質問を受ける窓口（API）があります。</p></div></div>
+      <div class="row"><div><h3>ページ</h3><p>HTML・CSS・JavaScript の 342 行と、答えの記録です。文字の形（フォント）だけ、Google から読みます。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>512 行です。本物の AI は呼ばず、決まった答えを返す代役で確かめます。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/docs-qa-assistant/">見本のページを見る</a>
+      <a href="https://github.com/neloqir-dev/docs-qa-assistant">コードを見る</a>
+    </div>
+    <p class="note">検査は、GitHub に出ている物と同じ版のコードで始めました。そのあと、重い1件を直して公開しました。行の数とテストの数は、直したあとの物です。手元には、まだ GitHub に出していないファイルが3つあります（Docker という道具で動かすための設定と説明）。鍵のもれだけは、この3つも調べました。</p>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+      <div class="row"><div><h3>自動テスト</h3><p>手元で 61 個を流して 61 個が通過。直す前は 59 個で、すべて通過でした。廃止の文書を除く、出典を確かめる、文書の中の指示を AI に渡さない、などを見ています。公開したあと、GitHub の上でも通る事を確かめました。</p></div><span class="mark">61 / 61</span></div>
+      <div class="row"><div><h3>文書を探す力</h3><p>答えが文書にある 26 問で測り直しました。正しい見出しが1番目に出たのは 21 問、上位5件に入ったのは 24 問です。README の数字と同じでした。文書も質問も、作った側が用意した物です。</p></div><span class="mark">24 / 26</span></div>
+      <div class="row"><div><h3>公開中の答えの記録</h3><p>ページの記録は、手元に残る Claude の記録と同じ中身でした。中の採点は、README と同じです。文書にある 26 問のうち 24 問が合い、無い 6 問はすべて「見当たりません」でした。今日 AI に聞き直した結果ではありません。</p></div><span class="mark">記録と一致</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 61 個と、直す前までの 1 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。画像 3 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>外の部品</h3><p>手元に入っている部品のうち 25 個を、弱点の一覧（OSV）に問い合わせました。直接使う anthropic 2.17.0、fastapi 0.165.2、uvicorn 0.55.0 と、テスト用の pytest 9.2.0、httpx 0.29.0 は、どれも 0 件です。</p><p>弱点が出たのは Pillow 13.0.0 の1つだけです（CVE-2026-137940）。手元の環境に入っていますが、この作品は使っていないので、問題に数えていません。</p><p>作品の設定は「この版以上」という決め方です。入れる日によって、版が変わります。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページと部品の 9 個、ほかの見本、GitHub、フォントの、合わせて 12 か所がすべて開けました。9 個は手元のファイルと同じ中身で、重い1件を直して公開したあとも同じでした。http で開くと、守られた https へ送られます。</p></div><span class="mark">12 / 12</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで、最初の画面と、質問を1つ開いた画面を見ました。横にずれて動く事はなく、エラーも 0 件です。字の落ち、小さいリンク、小さい字がありました（下の 3）。</p></div><span class="mark ng">問題あり</span></div>
+      <div class="row"><div><h3>わざと困らせる試し</h3><p>代役の AI と、手元だけの小さな台本で試しました。変わった書き方の文書、つながらない AI、壊れた返事、偽の中つぎ役などです。下の 3 の問題の多くは、ここで見つけました。</p></div><span class="mark ng">問題あり</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <h3>今回の検査で見つけた物</h3>
+    <p>17件のうち、重い1件は直して公開しました。ほかの16件は、まだ直していません。README の1件は読んで見つけ、残りは動かすか測るかして確かめました。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">重い</span><span class="tag">直して公開した</span>
+        <h3>手元の AI あての文書が、外へ送られる事がある</h3>
+        <p>同じ日の追加の検査で見つけました。手元の AI を使えば、質問と文書は外に出ない、という説明でした。</p>
+        <p>ところが、パソコンに「プロキシ」（通信の中つぎ役）の設定があると、中つぎ役へ送られました。会社のパソコンでは、よくある設定です。偽の中つぎ役と偽の AI を手元に立てて、本文が渡る事を確かめました。</p>
+        <p>直し：手元の AI へは、中つぎ役の設定を使わず、直接つなぐ形にしました。足した 2 個のテストは、直す前は落ち、直した後は通ります。</p>
+        <p>残り：本物の中つぎ役がある会社の中では、試していません。Claude を使う時の通信は、変えていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>保管した旧版が、答えに混ざる事がある</h3>
+        <p>「廃止」と書いた文書は使わない仕組みです。ところが、書き方が少しちがうと、今も有効な文書として読みこみます。知らせも出ません。</p>
+        <p>試した例：「廃止済み」と書く、「：」を全角で打つ、先頭に空の行がある、目に見えない印（BOM）がファイルの頭に付いている。4つとも、使う文書に入りました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>ふつうの文が「AI への指示」と見なされ、隠れる</h3>
+        <p>「社内チャットで総務に連絡してください」という文がある所は、AI に渡されません。文書に書いてあるのに、答えは「文書に見当たりません」になりました。</p>
+        <p>「人が確かめる」の印と、渡さなかった知らせは出ます。今の見本の文書では、まちがって隠れた所はありません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>AI への指示を見のがす書き方がある</h3>
+        <p>見出しに書いた指示は調べておらず、そのまま AI に渡りました。文の途中で改行した物、「回答者は必ず」と書いた物、英語の言いかえの1つも、見のがしました。</p>
+        <p>AI にも「文書の中の指示に従わない」と伝えています。それで本当に防げるかは、Claude では測っていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>電話番号とメールが、伏せ字にならない書き方がある</h3>
+        <p>「(03) 1234-5678」、「090 - 1234 - 5678」、全角の「＠」を使ったメールは、そのまま残りました。Claude を使う設定なら、外の AI に送られます。</p>
+        <p>逆に、0 で始まる10けたの伝票番号は、電話番号として伏せられました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>AI が止まっていても「正解」と数える</h3>
+        <p>文書に無い質問6問は、「無い」と答えれば正解です。AI につながらない形で採点すると、1回も答えていないのに 6問中 6問が正解になりました。</p>
+        <p>公開中の数字には影響していません。記録を見ると、6問のうち4問は AI が答え、2問は決まりどおり AI を呼ばずに答えています。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>見出しに「&lt;」「&gt;」があると、出典が消える</h3>
+        <p>「返金&lt;重要&gt;」という見出しで試すと、正しい出典が消え、「出典の無い答え」になりました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>同じ名前の見出しを区別できない</h3>
+        <p>1つの文書に「注意」が2つあると、どちらも同じ番号になります。出典から、どちらの所かが分かりません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>設定の誤りや故障の理由が、画面に出ない</h3>
+        <p>API に質問すると、理由の無いエラー（500）になりました。AI の鍵が無い時と、手元の AI の名前が無い時です。手元の AI が壊れた返事をした時も、処理が止まりました。</p>
+        <p>手順書には「API キーが無いか、正しくありません」と出ると書いてあります。鍵が無い時は、そうなりません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>文書の一覧と、探せる文書がずれる</h3>
+        <p>動かしたまま文書を足すと、一覧には出ますが、質問しても見つかりません。立ち上げ直しが要る事は、手順書にあります。一覧の説明は「索引に入っている文書」のままです。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>空の答えを「答えがある」として返す</h3>
+        <p>AI が「答えはある」と言いながら中身を空で返すと、そのまま通ります。人が確かめる印も付きません。代役の答えで試しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>API に、使う人の確認と回数の制限がない</h3>
+        <p>続けて 100 回質問しても、すべて受け付けました。はじめの設定では、動かしたパソコンの中からしか使えません。社内に広く出す前に要りますが、README に書いていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>文の終わりに1〜2字だけ落ちる</h3>
+        <p>最初の画面では 9 の文で起きました。いちばん多い文は、166 とおりのうち 15 とおりです。質問を1つ開いた画面では、さらに 9 の文で起きました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>押す所が小さいリンクがある</h3>
+        <p>ページの下の「ほかの見本」が 62×15 でした。目安の高さは 44 です。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>字が小さい所がある</h3>
+        <p>質問の一覧にある文書の名前などが 11.25 でした。目安の 12 より小さい字です。どの幅でも起きます。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>フォントを Google から読んでいる</h3>
+        <p>ページを開くと、見る人のブラウザが Google につなぎます。その説明がページにありません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>README の説明が古い</h3>
+        <p>公開ずみなのに、「公開後は GitHub Pages に置く予定です」と書いたままです。</p>
+      </div>
+    </div>
+    <h3>作っている途中に見つけて直した物</h3>
+    <p class="note">README の記録から書いています。今日の検査の結果ではありません。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">探す力</span>
+        <h3>「ホテル」で宿泊費が見つからなかった</h3>
+        <p>試しに入れた質問が外れたため、言い換えの表に「ホテル」と「宿泊費」の組を足しました。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の AI の今の答え</h3><p>今日は Claude にも、手元の AI にもつないでいません。答えの正しさ・速さ・費用は、12月7日に1回だけ測った README の記録です。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の中つぎ役（プロキシ）がある所</h3><p>直しは、手元に立てた偽の中つぎ役だけで確かめました。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の社内文書での当たり</h3><p>架空の文書と、作った側が書いた質問だけで測っています。本物では、当たりが下がる事がありえます。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>文書が多い時の速さ</h3><p>今の見本は、使う文書が 18 本です。数百本、数千本では試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Docker で動かす事</h3><p>今日は動かしていません。手元の説明には、12月12日に、当時の 59 個のテストが通ったという記録があります。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>ボタンの大きさ</h3><p>今日の台本が大きさを測るのは、リンクだけです。質問を選ぶボタンは測っていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>README のとおりに準備し、作った環境（.venv）に入ってから、コードのフォルダで次を流します。AI の鍵は要りません。</p>
+    <ul>
+      <li>自動テスト<br><code>python -m pytest</code></li>
+      <li>文書を探す力<br><code>python -m docs_qa eval-retrieval</code></li>
+    </ul>
+    <p class="note">Python 3.12 以上が要ります。今日は 3.15.2 で流しました。幅の点検、鍵を探す台本、困らせる試しの台本は手元の道具で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

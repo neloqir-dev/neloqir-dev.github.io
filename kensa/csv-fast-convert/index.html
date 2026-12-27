@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜レジの CSV の読みかえ</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1>レジの CSV の読みかえ</h1>
+    <p class="lead">AI（Claude）と作った道具の見本を、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のデモと、そのコード</li>
+      <li><b>題材</b>架空のパン屋のレジのデータ</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>34<small>/ 34</small></strong><span>手元で流した自動テスト</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>9<small>/ 9</small></strong><span>手元と同じ中身だった公開中のファイル</span></div>
+    <div class="bad"><strong>13<small>件</small></strong><span>今回見つけた問題（重い2件、中4件、軽い7件。うち4件は同じ日に直して公開した）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>レジが出す CSV（表のファイル）を読み、日付・金額・コードの書き方をそろえて書き出す道具の見本です。読めない行は、行の番号と理由をつけて、別のファイルに出します。日ごと・店ごとの集計も出します。</p>
+    <p>お店・商品・金額は、すべて架空です。本物のレジや会計ソフトのファイルでは試していません。</p>
+    <div class="rows">
+      <div class="row"><div><h3>道具の本体</h3><p>Go という言葉で書いた、1つのファイルで動くコマンドです。コードは 1,878 行（テストを除く）。外から組みこんだ部品はありません。</p></div></div>
+      <div class="row"><div><h3>ブラウザのデモ</h3><p>同じプログラムを、ブラウザの中で動かします。選んだファイルは、どこにも送りません。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>文字コードの読み書き、値の直し、出力先の守りなどを確かめるテストが 735 行あります。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/csv-fast-convert/">デモのページを見る</a>
+      <a href="https://github.com/neloqir-dev/csv-fast-convert">コードを見る</a>
+    </div>
+    <p class="note">検査は、直す前の公開中の物で始めました。そのあと、見つけた 13 件のうち 4 件を直して公開しました。行の数とテストの数は、直したあとの物です。</p>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+      <div class="row">
+        <div><h3>手元の自動テスト</h3><p>本体のテスト 30 個と、デモのテスト 4 個を流し、すべて通過しました。デモとコマンドが出すファイルが、1バイトもちがわない事も見ています。直す前は 27 個で、すべて通過でしたが、下の 3 の重い問題は見つけられませんでした。そこで 7 個を足しました。</p></div>
+        <span class="mark">34 / 34</span>
+      </div>
+      <div class="row">
+        <div><h3>GitHub の上の自動テスト</h3><p>2026年12月7日の結果は、失敗でした。デモのファイルが最新かを見る所で止まっていました。原因を直して公開したあと、もう1か所、デモのテストが始まらない所で失敗しました。そこも直し、2026年12月28日に、GitHub の上でも全部通る事を確かめました。</p></div>
+        <span class="mark">成功</span>
+      </div>
+      <div class="row">
+        <div><h3>わざとくずしたデータ</h3><p>テストにない形のデータを作って、道具に読ませました。ちがう金額や日付を、そのまま書き出す場合がありました。重い 2 件は直し、日付などの問題は残っています。詳しくは下の 3 に書きます。</p></div>
+        <span class="mark ng">一部を直した</span>
+      </div>
+      <div class="row">
+        <div><h3>鍵・合言葉のもれ</h3><p>直す前のファイル 35 個と、変更の記録 1 回分を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。画像 2 枚の中は見ていません。</p></div>
+        <span class="mark">0 件</span>
+      </div>
+      <div class="row">
+        <div><h3>外の部品</h3><p>Go にはじめから付いている物だけで作っています。そのため、部品の弱点の一覧（OSV）には問い合わせていません。Go そのものの弱点は調べていません。</p></div>
+        <span class="mark">部品なし</span>
+      </div>
+      <div class="row">
+        <div><h3>公開中のページ（読むだけで確認）</h3><p>ページと、画像などを合わせた 9 個のファイルがすべて開け、手元と同じ中身でした。直す前と、直して公開したあとの、両方で確かめました。http で開くと、守られた https へ送られます。</p></div>
+        <span class="mark">9 / 9</span>
+      </div>
+      <div class="row">
+        <div><h3>デモの画面の幅</h3><p>見本のデータを変換した画面を、幅 320〜1920 の 166 とおりで開きました。ページが横にずれて動く事はなく、外への通信も 0 件です。文の終わりの落ちが 5 か所ありました（下の 3）。</p><p>台本は表の「はみ出し」も知らせましたが、表だけを横に動かして見る作りなので、問題には数えていません。出たエラーは、タブの小さな絵が無いという知らせでした。</p></div>
+        <span class="mark ng">落ち 5 か所</span>
+      </div>
+      <div class="row">
+        <div><h3>100万行の速さ</h3><p>架空の 100万行（88 MB）を、直した物で 3 回変換し、1.49 秒、1.47 秒、1.50 秒でした。直す前の物とほぼ同じで、出したファイルは1バイトもちがいません。別の回では、8〜9 秒かかった事もあります。その原因は調べていません。</p></div>
+        <span class="mark">測定ずみ</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <p>重い 2 件と、GitHub の自動テスト、README の古い説明の、合わせて 4 件を同じ日に直して公開しました。残りの 9 件は、まだ直していません。「再現した」は、今日実際に動かして同じ事が起きた物です。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">重い</span><span class="tag">直して公開した</span>
+        <h3>1,200円が1円になる事がある</h3>
+        <p>金額の「1,200」が引用符で囲まれていないと、「,」で2つの列に分かれます。列が多すぎる行を断らなかったので、金額が 1 円のまま書き出され、集計にも入りました。はじいた行は 0 件と出ます。</p>
+        <p>直し：列の数が見出しとちがう行は、書き出さずに、理由をつけてはじきます。足したテストで確かめました。</p>
+        <p>残り：ずれた行でも、列の数がたまたま見出しと同じなら、見つけられません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">重い</span><span class="tag">直して公開した</span>
+        <h3>引用符が1つ多いと、行がまとめて消える</h3>
+        <p>1,000 行のデータの1か所に、余分な「"」を入れました。そこから後の 990 行が、何も知らせずに消えました。はじいた行は 1 件と出ます。</p>
+        <p>離れた所にもう1つ「"」があると、491 行が1行にまとまり、はじいた行は 0 件でした。README の「読めない行は捨てずに」と食いちがっていました。</p>
+        <p>直し：おかしな行だけをはじき、後ろの行はふつうに読みます。同じデータで、999 行と 998 行が書き出される事を確かめました。</p>
+        <p>残り：列が2〜3しかなく、全部が文字の列だと、値の中の改行と見分けられない事があります。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>あいまいな日付と数を、断らずに読む</h3>
+        <p>「R60401」（令和6年4月1日のつもり）は、2070年11月22日になりました。「令和0年4月1日」は 2018年になります。</p>
+        <p>「△-100」はプラスの 100 に、「12,34」は 1234 になりました。どれも、はじいた行には出ません。</p>
+        <p>再現した。場所：values.go の 69・104・165・194 行。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>元のファイルを上書きする事がある</h3>
+        <p>元が pos.csv、出力先が POS.csv で、上書きを許す指定を付けると、元のファイルが消えて結果に置きかわりました。大文字と小文字を区別しないパソコン（この Mac など）で起きます。</p>
+        <p>再現した。場所：main.go の 233 行。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>はじいた行の一覧に、式がそのまま残る</h3>
+        <p>売上の表では、式として動く文字に「'」を付けて止めています。はじいた行の一覧には付けていません。金額に「=1+1」と入れると、そのまま出ました。表計算ソフトで開くと、式として動くおそれがあります。</p>
+        <p>書き出す所まで再現した。表計算ソフトでは開いていない。場所：convert.go の 158 行。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">直して公開した</span>
+        <h3>GitHub の上の自動テストが失敗していた</h3>
+        <p>デモのプログラムに、変更の記録の番号が自動で入っていました。そのため、記録したあとで作り直すと、必ずちがうファイルになりました。</p>
+        <p>直し：番号を入れない作り方に変え、デモも作り直しました。デモが古いままだと失敗する事も、手元で確かめました。</p>
+        <p>直し（2つ目）：公開したあと、GitHub の上の Node.js 22 では、デモのテストが始まりませんでした。流すファイルを名前で決める形に変え、成功しました。</p>
+        <p>GitHub の上（Linux）で作ったデモが、Mac で作った物と同じ中身になる事も、これで確かめられました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>前の回の「はじいた行」が残る</h3>
+        <p>はじいた行を直して出し直し、0 件になっても、前の一覧のファイルが消えずに残ります。まだ問題があるように見えます。</p>
+        <p>再現した。場所：main.go の 145 行。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>はじいていないのに「はじいた」と出る</h3>
+        <p>使わない列に読めない文字があると、行は書き出されます。それでも画面には「その行ははじきました」と出ます。</p>
+        <p>再現した。場所：main.go の 168 行。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>同じ見出しが2つあっても知らせない</h3>
+        <p>「金額」の列が2つあると、だまって左の列を使います。</p>
+        <p>再現した。場所：convert.go の 115 行。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>途中で止めると、書きかけが残る</h3>
+        <p>変換の途中で外から止めると、名前が「.」で始まる見えにくいファイルが2つ残りました。売上の中身が入っています。本当の名前のファイルは、できません。</p>
+        <p>再現した。場所：main.go の 107 行。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
+        <h3>README に「公開していません」とあった</h3>
+        <p>デモは公開ずみなのに、説明が古いままで、ページの場所も書かれていませんでした。</p>
+        <p>直し：デモのページの場所に書きかえました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>文の終わりに1〜2字だけ落ちる</h3>
+        <p>デモの5つの文で起きました。多い文で、166 とおりのうち 4 とおりです。題名は幅 450〜470 で起きます。</p>
+        <p>再現した。場所：docs の index.html と app.js。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>押す所が小さい部品が2つある</h3>
+        <p>目安の高さ 44 に対して、行の数を選ぶ所は 34、「決まりを見る」は 28 でした。幅 390 で測りました。</p>
+        <p>再現した。場所：docs の style.css。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のレジと会計ソフト</h3><p>本物のファイルを読む事も、会計ソフトに取りこむ事も試していません。README にも、同じ事を書いています。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>直したあとの公開ページの操作</h3><p>公開中のファイルが、手元と同じ中身である事は確かめました。公開ページの上でボタンを押す事は、していません。手元の Chrome では、見本を変換できました。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Windows</h3><p>道具を動かしたのは、Mac だけです。GitHub の上のテストは Linux で流れています。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>300万行と、Python との比べ</h3><p>README には、300万行が約 4.4 秒、Python で書いた物の約1.9倍の速さとあります。2026年12月7日の README の記録で、ここには今日の結果をまぜていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>デモでの大きいデータ</h3><p>デモで動かしたのは、2,000 行の見本だけです。10万行より大きいデータは、今日は試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
+    <ul>
+      <li>本体のテスト：<code>go test ./...</code><br>Go 1.27 が要ります。今日は 1.27.1 で流しました。</li>
+      <li>デモのテスト：<code>node --test tests/demo.test.mjs</code><br>Go と Node.js が要ります。今日は Node.js 26.10.0 で流しました。</li>
+    </ul>
+    <p class="note">くずしたデータ、幅の点検、鍵を探す台本は手元の物で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

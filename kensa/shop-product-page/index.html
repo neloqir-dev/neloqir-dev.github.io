@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜ネットショップの商品ページ</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1>ネットショップの商品ページ</h1>
+    <p class="lead">AI（Claude）と作ったネットショップの見本を、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のページと、そのコード</li>
+      <li><b>題材</b>架空の窯元「ひなた窯」</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>16<small>/ 16</small></strong><span>自動テスト通過</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>18<small>/ 18</small></strong><span>開けたリンクと部品</span></div>
+    <div class="bad"><strong>10<small>件</small></strong><span>今回見つけた問題（中が1件、軽いが9件。まだ直していない）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>色とサイズを選ぶと、器の絵・価格・在庫が変わる、商品ページの見本です。トップページ、カート、特定商取引法のページもあります。カートでは、地域ごとの送料と合計が分かります。</p>
+    <p>店・商品・価格・在庫は、すべて架空です。注文も支払いもできません。カートの中身はブラウザのタブの中にだけ置き、どこにも送りません。</p>
+    <div class="rows">
+      <div class="row"><div><h3>ページ</h3><p>HTML・CSS・JavaScript だけで作っています。コードは 1,851 行。外から組みこんだ部品はありません。文字の形（フォント）だけ、Google から読みます。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>在庫や送料の計算と、器の絵を確かめるテストが 162 行あります。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/shop-product-page/">見本のページを見る</a>
+      <a href="https://github.com/neloqir-dev/shop-product-page">コードを見る</a>
+    </div>
+    <p class="note">公開中のファイル 16 個は、検査したコードと同じ中身でした。</p>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+      <div class="row"><div><h3>計算と絵のテスト</h3><p>16 個を流して 16 個が通過。在庫より多くカートに入らない、地域ごとの送料、送料無料になる金額、すべての商品の絵が作れる事などを見ています。GitHub の上の最後の自動テストも、成功でした。</p></div><span class="mark">16 / 16</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 15 個と、1 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks など）ではありません。画像 8 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>外の部品</h3><p>ページにもテストにも、外から組みこんだ部品はありません。そのため、部品の弱点の一覧（OSV）には問い合わせていません。</p></div><span class="mark">部品なし</span></div>
+      <div class="row"><div><h3>入力のあつかい</h3><p>コードを読んで確かめました。文字を打ちこむ欄はありません。URL に書かれた色やサイズは、商品の表にある物だけを使います。URL に命令の文字を入れて開いても、「見つかりませんでした」と出るだけでした。</p></div><span class="mark">危ない所なし</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページと部品の 16 ファイル、GitHub へのリンク、フォントの、合わせて 18 か所がすべて開けました。http で開くと、守られた https へ送られます。</p></div><span class="mark">18 / 18</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>トップページと商品ページを、幅 320〜1920 の 166 とおりで開きました。横にずれて動く事はなく、12 より小さい字もエラーも 0 件です。</p><p>小さいリンクと、1〜2字の落ちがありました（下の 3）。Google のフォントは読まず、代わりの字で測りました。</p></div><span class="mark ng">問題 2 件</span></div>
+      <div class="row"><div><h3>買い物の操作</h3><p>画面に出さない Chrome の幅 390 で、色とサイズの決まった皿を2点、カートに入れました。商品 7,200円と送料 880円で、合計 8,080円と正しく出ました。在庫が2点なので、3点目は入りません。</p><p>そのあと、カートから消して「戻る」を押すと、消した商品が戻りました（下の 3）。</p></div><span class="mark ng">問題 1 件</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <h3>今回の検査で見つけた物</h3>
+    <p>10件とも、まだ直していません。公開中のページにも、同じ問題があります。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>消した商品が「戻る」で復活する</h3>
+        <p>商品をカートに入れ、別のページで消してから、ブラウザの「戻る」を押します。すると、消したはずの2点がカートに戻って見えました。</p>
+        <p>そのまま別の商品を入れると、消した商品も一緒に保存されます。手元の Chrome で再現しました。</p>
+        <p>原因：戻った時に、カートを読み直していません（app.js の 51 行目）。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>大きさの図で、高さの数字が切れる</h3>
+        <p>平皿の 24cm では「約2.8cm」の「cm」が切れて見えません。10 とおりのサイズのうち3つで、絵の枠から字が出ました。平皿の 21cm と 24cm、深めの鉢の 21cm です。</p>
+        <p>平皿の 24cm は、画面の絵でも確かめました。となりの表には、正しい数字が出ています（draw.js の 188〜189 行目）。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>お知らせの曜日がちがう</h3>
+        <p>ページの上に「12/12(金)」「12/26(金)」とあります。2026年は、どちらも土曜日です。</p>
+        <p>年は書いていません。金曜日になるのは 2025年でした（data.js の 115 行目）。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>キーボードで押すと、選んだ場所を見失う</h3>
+        <p>色のボタンや、カートの「1つ増やす」を Enter で押すと、選んでいた印が消えます。続けて押せず、もう一度そこまで進む必要があります。</p>
+        <p>手元の Chrome で再現しました。押すたびに、ボタンを作り直しているためです（app.js の 68・300・318 行目）。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>こわれたカートの一部を外せない</h3>
+        <p>保存されたカートに同じ商品が2行あると、在庫2点の皿が4点と数えられました。商品の番号だけが合わない行は、「削除」と同じ処理をしても消えません。</p>
+        <p>計算の部分だけを動かして再現しました。ふつうの操作では起きません。ただ、README の「在庫を超えない」という説明とは合いません（logic.js の 143 行目から）。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>全部売り切れでも「ほかに在庫がある」と出る</h3>
+        <p>売り切れの案内の文が、いつも同じです。平皿の在庫を手元で全部 0 にしても、「ほかの色・サイズには在庫があります」と出ました。</p>
+        <p>今の見本の商品には、どれも在庫があるので起きません（product.html の 71 行目）。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>押す所が小さいリンクがある</h3>
+        <p>目安の 44 に足りないリンクが 8 つあります。店名、上の帯の2つ、今の場所を示す2つ、ページの下の2つ、「うつわの一覧」です。</p>
+        <p>いちばん低い物は、高さ 14 でした。カートの「削除」ボタンも、幅が 40 です。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>文の終わりに1〜2字だけ落ちる</h3>
+        <p>どこかの幅で落ちた文が、トップページに 22、商品ページに 16 ありました。両方に出る文も、それぞれで数えています。</p>
+        <p>いちばん多い文は、166 とおりのうち 128 とおりです。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>フォントを Google から読んでいる</h3>
+        <p>ページを開くと、見る人のブラウザが Google につなぎます。カートの中身は送りませんが、つないだ事は Google に伝わります。その説明がページにありません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>ほかのサイトの枠の中に入れられる</h3>
+        <p>別のサイトにはめ込む事を、止めていません。コードと、サーバーの返事を読んで確かめました。</p>
+        <p>ログインも支払いもない見本なので、害は小さいです。</p>
+      </div>
+    </div>
+    <h3>作っている途中に見つけて直した物</h3>
+    <p class="note">変更の記録は1回分だけで、途中の直しは残っていません。そのため、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のネットショップと支払い</h3><p>Shopify や BASE に組みこむ所と、支払いにつなぐ所は試していません。README にも、確かめていないと書いています。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。README にも、本物のスマホでは確かめていないと書いています。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Google のフォントでの見え方</h3><p>幅の点検は、代わりの字で測りました。本当のフォントでは、文の落ち方や図の字の切れ方が少し変わる事があります。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>ほかの商品と、法律のページの幅</h3><p>幅の点検は、トップページと平皿のページだけです。ほかの5つの商品と、特定商取引法のページは測っていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>読み上げの道具</h3><p>画面の文字を声で読む道具では、試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
+    <ul>
+      <li>計算と絵のテスト：<code>npm test</code><br>Node.js 22 以上が要ります。今日は 26.10.0 で流しました。</li>
+    </ul>
+    <p class="note">幅の点検、買い物の操作、鍵を探す台本は手元の道具で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

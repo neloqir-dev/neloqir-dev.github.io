@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜請求書PDFのデータ化</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1>請求書PDFのデータ化</h1>
+    <p class="lead">AI（Claude）と作った、請求書の PDF を CSV にする道具の見本を、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のページと、そのコード</li>
+      <li><b>題材</b>架空の請求書 5 枚</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>89<small>/ 89</small></strong><span>自動テスト通過</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>23<small>/ 23</small></strong><span>開けたファイルとリンク</span></div>
+    <div class="bad"><strong>1<small>件</small></strong><span>外の部品の知られた弱点</span></div>
+    <div class="bad"><strong>14<small>件</small></strong><span>今回見つけた問題（重い2、中5、軽い7。うち重い2件は、同じ日に直して公開した）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>請求書の PDF をフォルダに入れると、取引先・日付・明細・合計を読み取り、計算が合うかを確かめて、CSV にする道具です。あやしい所には「要確認」の印を付け、画面で元の請求書と見くらべられます。</p>
+    <p>見本の請求書・会社名・番号・金額は、すべて架空です。紙をスキャンしただけの PDF と手書きは、はじめから対象外です。</p>
+    <div class="rows">
+      <div class="row"><div><h3>読み取りの道具</h3><p>Python で 888 行です。PDF から文字を取り出す所に、外の部品 pdfplumber を使っています。</p></div></div>
+      <div class="row"><div><h3>確認の画面</h3><p>HTML・CSS・JavaScript で 1,112 行です。外の部品は組みこんでいません。文字の形（フォント）だけ、Google から読みます。この事は README に書いてあります。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>読み取りと検算、画面の計算を確かめるテストが 626 行あります。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://neloqir-dev.github.io/invoice-pdf-to-csv/">見本のページを見る</a>
+      <a href="https://github.com/neloqir-dev/invoice-pdf-to-csv">コードを見る</a>
+    </div>
+    <p class="note">検査は、公開中のコードで始めました。そのあと、重い2件を直して公開しました。行の数とテストの数は、直したあとの物です。</p>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <div class="rows">
+      <div class="row"><div><h3>読み取りと検算のテスト</h3><p>75 個を流して 75 個が通過。架空の請求書 5 枚の読み取り、計算ちがいの発見、二重に届いた請求書の発見、こわれた PDF で止まらない事などを見ています。直す前は 49 個で、すべて通過でした。</p></div><span class="mark">75 / 75</span></div>
+      <div class="row"><div><h3>画面の計算のテスト</h3><p>14 個を流して 14 個が通過。値を直した時の検算や、CSV の作り方を見ています。</p></div><span class="mark">14 / 14</span></div>
+      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>直す前も、直して公開したあとも、成功でした。</p></div><span class="mark">成功</span></div>
+      <div class="row"><div><h3>見本の CSV の作り直し</h3><p>架空の請求書 5 枚を直したあとのコードで、もう一度変換しました。公開中の CSV 2 つと、まったく同じ中身になりました。</p></div><span class="mark">同じ</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 31 個と、直す前までの 6 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。画像 9 個と PDF 10 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>外の部品の弱点</h3><p>手元に入っている 14 個の名前と版を、弱点の一覧（OSV）に問い合わせました。Pillow に 1 件ありました（下の 3）。</p></div><span class="mark ng">1 件</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ファイル 21 個、GitHub へのリンク、フォントの、合わせて 23 か所がすべて開けました。21 個とも、手元のコードと同じ中身です。直したあとも、公開中のファイルが手元と同じ中身である事を確かめました。http で開くと、守られた https へ送られます。</p></div><span class="mark">23 / 23</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで開きました。ページが横にずれて動く事はなく、エラーも 0 件です。小さいリンクと、1〜2字の落ちがありました（下の 3）。フォントは止めて、代わりの字で測りました。</p><p>台本は CSV の表の「はみ出し」も知らせました。表の枠の中だけが横に動く作りなので、問題には数えていません。</p></div><span class="mark ng">問題あり</span></div>
+      <div class="row"><div><h3>画面での文字のあつかい</h3><p>コードを読んで確かめました。読み取った文字は、ただの文字として画面に出します。命令として動かす所はありません。</p></div><span class="mark">危ない所なし</span></div>
+      <div class="row"><div><h3>テストに無い書き方の請求書</h3><p>試しの請求書を作り、読み取らせました。まちがえても「OK」になる物が、いくつもありました。取引先の名前は直しましたが、ほかは残っています（下の 3）。</p></div><span class="mark ng">問題あり</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <h3>今回の検査で見つけた物</h3>
+    <p>重い2件は、同じ日に直して公開しました。中5件と軽い7件は、まだ直していません。</p>
+    <p>まちがえて読んでも「OK」と出る場合が、まだ残っています。直すまでは、「OK」の請求書も元の PDF と見くらべる必要があります。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">重い</span><span class="tag">直して公開した</span>
+        <h3>GitHub に置いても、自動の変換が始まらない</h3>
+        <p>フォルダに PDF を置くと自動で変換する、と README に書いています。ところが「.pdf」と「.PDF」の両方がそろわないと「PDF なし」と判断し、変換を飛ばしていました。</p>
+        <p>直し：どちらか片方だけでも変換が始まる形にしました。設定ファイルの命令をそのまま動かすテストを 7 個足しました。直す前のコードでは、そのうち 4 個が落ちます。</p>
+        <p>残り：GitHub の上では、まだ変換を試していません。</p>
+        <p>場所：.github/workflows/convert.yml の 30 行目。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">重い</span><span class="tag">直して公開した</span>
+        <h3>取引先の名前をまちがえても「OK」になる</h3>
+        <p>「株式会社◯◯ 経理部 御中」と書いた請求書で、送り先の会社を取引先として読みました。「株式会社 ◯◯」と間があくと、名前が「株式会社」だけになりました。どちらも要確認の印が付きませんでした。</p>
+        <p>直し：どちらも正しく読めるようにしました。送り先と見分けられない時や、名前の切れ目が分からない時は、空にして「要確認」にします。テストを 19 個足しました。直す前のコードでは、そのうち 15 個が落ちます。</p>
+        <p>残り：「(株)」と略した名前は読めません。その請求書に送り先でも請求元でもない会社の名前があると、それを取引先とする事があります。場所：src/invoice_reader/parser.py。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>CSV に、計算式として動く文字が残る</h3>
+        <p>品名が「=1+1」の PDF を変換すると、CSV にそのまま入りました。表計算ソフトで開くと、式として動くおそれがあります。画面から保存する明細の CSV には、防ぐ処理があります。</p>
+        <p>場所：src/invoice_reader/output.py の 81〜85 行目。CSV に残る所まで再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>品名の「*」が消える</h3>
+        <p>「ボルトM6*20」が「ボルトM620」になり、判定は「OK」でした。軽い税率の印とみなして、消しているためです。</p>
+        <p>場所：src/invoice_reader/parser.py の 241〜242 行目。試しの PDF で再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>単価や税率を読めなくても「OK」になる</h3>
+        <p>「@100」と書いた単価や「軽減8%」と書いた税率は、空のまま「OK」になりました。税率がどこにも無い時は、10% と決めて入れます。README の「空欄のまま通さない」と合いません。</p>
+        <p>場所：src/invoice_reader/checks.py の 51〜53 行目と 66〜74 行目、parser.py の 266 行目。試しの文字で再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>別の番号を、請求書番号として読む</h3>
+        <p>請求書番号より上に「お客様No.」や「口座No.」があると、そちらの番号を読み、「OK」になりました。</p>
+        <p>場所：src/invoice_reader/parser.py の 38〜41 行目と 282〜285 行目。試しの文字で再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <h3>請求日と支払期限が同じ行だと、まちがえる</h3>
+        <p>支払期限に、請求日の日付が入りました。請求日は空になり要確認が付きます。ただし、ほかの行に別の日付があると、それを請求日として読み、「OK」になりました。</p>
+        <p>場所：src/invoice_reader/parser.py の 286〜292 行目。試しの文字で再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>無い日付を通す</h3>
+        <p>「2026年2月31日」を、そのまま請求日にして「OK」としました。</p>
+        <p>場所：src/invoice_reader/parser.py の 99 行目。再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>消費税を二重に足す事がある</h3>
+        <p>合計の下に、税率ごとの内訳がもう一度あると、消費税が2倍になりました。要確認の印は付くので、だまって通る事はありません。</p>
+        <p>場所：src/invoice_reader/parser.py の 305〜307 行目。再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>画面の印と判定が食いちがう</h3>
+        <p>画面で登録番号を「T123」に直すと、検算の欄は ✕ なのに、判定は「問題なし」になりました。</p>
+        <p>場所：docs/logic.js の 50 行目と 149 行目。判定の部分を動かして再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>画像の部品に、知られた弱点が1件ある</h3>
+        <p>手元に入っている Pillow 13.0.0 に、GHSA-rr9w-vmjp-9cg9 が出ました。弱点のある機能は、この作品のコードでは使っていません。直った版は、一覧にまだありません。</p>
+        <p>使う部品の版も、決めていません（requirements.txt は「0.11 以上」だけ）。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>通知先の住所が、動きの記録に出る事がある</h3>
+        <p>通知先を「https://」なしで書きまちがえると、住所がそのまま記録に出ました。コードの説明には「出さない」とあります。</p>
+        <p>場所：src/invoice_reader/retry.py の 22 行目。うその住所で再現しました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>押す所が小さいリンクがある</h3>
+        <p>「元のPDFを開く」の高さが 21 で、目安の 44 に足りません。166 とおりの、すべての幅で同じです。</p>
+        <p>場所：docs/index.html の書類の画像の下。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <h3>文の終わりに1〜2字だけ落ちる</h3>
+        <p>はじめに開く画面の 14 の文で、どこかの幅で起きました。いちばん多いのは大きな見出しで、幅 370〜420 の 8 とおりです。</p>
+        <p>場所：docs/index.html と docs/app.js の文。</p>
+      </div>
+    </div>
+    <h3>作っている途中に見つけて直した物</h3>
+    <p class="note">変更の記録（2026年11月30日）から書いています。今日の検査の結果ではありません。</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">説明</span>
+        <h3>見本の枚数などが合っていなかった</h3>
+        <p>見本の枚数と、自分の請求書を画面で見る手順の食いちがいを直しました。</p>
+      </div>
+      <div class="card">
+        <span class="tag">スマホ</span>
+        <h3>入力欄の高さを直した</h3>
+        <p>点検で見つけ、スマートフォンでの高さを直しました。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の請求書</h3><p>試したのは、架空の請求書と、検査のために作った請求書だけです。本物をどれだけ正しく読めるかは、測っていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Slack と Discord への通知</h3><p>本物の通知先には送っていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>GitHub の上での変換</h3><p>変換を始めるかどうかの判断を、手元で確かめただけです。直したあとも、GitHub の上では流していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Excel と会計ソフト</h3><p>できた CSV を Excel で開く事と、会計ソフトに取りこむ事は試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>ボタンと入力欄の大きさ</h3><p>今日の台本が大きさを測るのは、リンクだけです。ほかの書類を開いた時の画面も、幅の点検はしていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div><span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
+    <ul>
+      <li>読み取りと検算のテスト：<code>pytest</code><br>Python 3.12 以上と、部品 pdfplumber・pytest が要ります。今日は 3.15.2 で流しました。</li>
+      <li>画面の計算のテスト：<code>node --test tests/js/*.test.js</code><br>Node.js 22 以上が要ります。今日は 26.10.0 で流しました。</li>
+    </ul>
+    <p class="note">幅の点検、鍵を探す台本、試しの請求書は手元の物で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>
