@@ -90,21 +90,21 @@
 <main class="wrap">
 
   <div class="score" aria-label="結果のまとめ">
-    <div><strong>15<small>/ 15</small></strong><span>自動テスト通過</span></div>
+    <div><strong>16<small>/ 16</small></strong><span>自動テスト通過</span></div>
     <div><strong>14<small>/ 14</small></strong><span>手元の WordPress での通し</span></div>
     <div><strong>6<small>/ 6</small></strong><span>守りの試し通過</span></div>
     <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
-    <div class="bad"><strong>6<small>件</small></strong><span>見つけた問題（中1件は同じ日に直した。軽い5件はまだ）</span></div>
+    <div class="bad"><strong>6<small>件</small></strong><span>見つけた問題（中1・軽い5。どれも同じ日に直して公開した）</span></div>
   </div>
 
   <section>
     <h2><i>1</i>何を作ったか</h2>
     <p>お店の人が、定休日や年末年始の休みを WordPress の管理画面で書きかえると、サイトの営業日カレンダーと「本日の営業」が変わる部品です。日本語のお店に合わせた見た目の直しも付けました。お店「こむぎ堂」は架空の見本です。</p>
     <div class="rows">
-      <div class="row"><div><h3>プラグイン（WordPress に足す部品）</h3><p>PHP。外の部品は使っていません。コードは 524 行。</p></div></div>
+      <div class="row"><div><h3>プラグイン（WordPress に足す部品）</h3><p>PHP。外の部品は使っていません。コードは 525 行。</p></div></div>
       <div class="row"><div><h3>子テーマ（見た目の直し）</h3><p>WordPress の標準のテーマ「Twenty Twenty-Five」用。行間・改行・フッターなどを直します。172 行。</p></div></div>
       <div class="row"><div><h3>デモのページ</h3><p>同じ決まりをブラウザの中で動かした再現です。WordPress そのものではありません。</p></div></div>
-      <div class="row"><div><h3>テスト</h3><p>決まりのテストが 200 行、手元の WordPress で通す台本が 39 行。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>決まりのテストが 211 行、手元の WordPress で通す台本が 39 行。</p></div></div>
     </div>
     <div class="links">
       <a href="https://neloqir-dev.github.io/wp-business-calendar/">デモを見る</a>
@@ -114,11 +114,11 @@
 
   <section>
     <h2><i>2</i>検査の結果</h2>
-    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <p>どれも 2026年12月28日に実際に流した結果です。数字は、見つけた問題を直したあとに流し直した物です。</p>
     <div class="rows">
       <div class="row">
-        <div><h3>決まりのテスト</h3><p>プラグインが 10 個、デモが 5 個で、15 個とも通過。休みの日の計算、日付の書き方のちがい、読めない行のあつかい、などを見ています。</p></div>
-        <span class="mark">15 / 15</span>
+        <div><h3>決まりのテスト</h3><p>プラグインが 11 個、デモが 5 個で、16 個とも通過。休みの日の計算、日付の書き方のちがい、読めない行のあつかい、などを見ています。</p></div>
+        <span class="mark">16 / 16</span>
       </div>
       <div class="row">
         <div><h3>手元の WordPress での通し</h3><p>この Mac の中に新しい WordPress 7.1.5（PHP 8.4.28）を立ち上げ、部品を入れて確かめました。カレンダーが出る事、おかしな値を直して保存する事、などです。WordPress から外への通信は止めて流しました。</p></div>
@@ -145,8 +145,8 @@
         <span class="mark">問題なし</span>
       </div>
       <div class="row">
-        <div><h3>デモのページの画面の幅</h3><p>幅 320 から 1920 まで 166 とおりで見ました。横にはみ出す所はありません。小さい字と、行の終わりの落ちが見つかりました（下の 3）。</p></div>
-        <span class="mark ng">2 件</span>
+        <div><h3>デモのページの画面の幅</h3><p>幅 320 から 1920 まで 166 とおりで見ました。横にはみ出す所はありません。小さい字と、行の終わりの落ちが見つかり、同じ日に直しました（下の 3）。流し直すと、どちらも 0 でした。</p></div>
+        <span class="mark">2 件を直した</span>
       </div>
       <div class="row">
         <div><h3>GitHub の上での自動テスト</h3><p>公開した時（12月7日）から失敗のままでした。同じ日に直して出し直し、通る事を見ました（下の 3）。</p></div>
@@ -157,39 +157,44 @@
 
   <section>
     <h2><i>3</i>見つけた問題と直し</h2>
-    <p>今回の検査で見つけた物です。中の 1 件は同じ日に直しました。軽い 5 件は、まだ直していません。</p>
+    <p>今回の検査で見つけた物です。6 件とも、同じ日に直して公開しました。公開ページのファイルが、直した物と同じ中身である事と、GitHub の上の自動テストが通る事を確かめました。</p>
     <div class="cards">
       <div class="card red">
         <span class="tag r">中</span><span class="tag">直した</span><span class="tag">GitHub で確認ずみ</span>
         <h3>GitHub の上の自動テストが失敗のままだった</h3>
         <p>プラグインの 10 個は通りましたが、デモの 5 個が始まる前に止まっていました。GitHub の側の Node.js（22）では、テストの場所の書き方が通じないためです。手元の新しい版（26）では 5 個とも通ります。</p>
         <p>コードを変えて何かがこわれても、GitHub の上で気づけない状態でした。</p>
-        <p>直し：テストの場所の書き方を、どの版でも通じる形に変えました。出し直すと、GitHub の上でも 15 個とも通りました。</p>
+        <p>直し：テストの場所の書き方を、どの版でも通じる形に変えました。出し直すと、GitHub の上でも、その時の 15 個がすべて通りました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
-        <h3>管理画面の注意が2回出る</h3>
-        <p>読めない日付を書いて保存すると、「読めませんでした」という同じ注意が2つ並びます。WordPress が自動で出す分と、プラグインが出す分が重なるためです。保存される中身は正しいです。</p>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">本物の画面で確認ずみ</span>
+        <h3>管理画面の注意が2回出た</h3>
+        <p>読めない日付を書いて保存すると、「読めませんでした」という同じ注意が2つ並びました。WordPress が自動で出す分と、プラグインが出す分が重なったためです。保存される中身は正しい物でした。</p>
+        <p>直し：プラグインが出す分をやめました。手元の WordPress で同じ日付を保存し、注意が1つだけ出る事を見ました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
-        <h3>お知らせに書いた「\」が消える</h3>
-        <p>「a\b」と書いて保存すると「ab」になりました。記号を取りのぞく処理が2回かかるためです。お店の文で使う事は少ない記号です。</p>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">本物の画面で確認ずみ</span>
+        <h3>お知らせに書いた「\」が消えた</h3>
+        <p>「a\b」と書いて保存すると「ab」になりました。記号を取りのぞく処理が2回かかったためです。お店の文で使う事は少ない記号です。</p>
+        <p>直し：余分な1回をやめました。「a\b」のまま保存され、お店のページにもそのまま出ます。テストも1個足しました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
-        <h3>デモの説明の字が小さい</h3>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">幅の点検で確認ずみ</span>
+        <h3>デモの説明の字が小さかった</h3>
         <p>「1行に1日」などの説明2か所の字が、めやすの 12 より少し小さく、どの幅でも同じでした。</p>
+        <p>直し：12 にそろえました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
-        <h3>デモの文の終わりが1〜2字だけ落ちる</h3>
-        <p>「テーマの直し」の6つの文で、幅 330 から 690 の一部で、最後の行が1〜2字だけになります。</p>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">幅の点検で確認ずみ</span>
+        <h3>デモの文の終わりが1〜2字だけ落ちた</h3>
+        <p>「テーマの直し」の6つの文で、幅 330 から 690 の一部で、最後の行が1〜2字だけになりました。</p>
+        <p>直し：言葉の切れ目で折り返す決まりを付けました。文は変えていません。166 とおりの幅で、落ちは 0 になりました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
-        <h3>説明書が「公開前」のまま</h3>
-        <p>デモはもう公開しているのに、GitHub の説明書（README）には「公開前」と書いてあり、デモへのリンクもありません。</p>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
+        <h3>説明書が「公開前」のままだった</h3>
+        <p>デモはもう公開しているのに、GitHub の説明書（README）には「公開前」と書いてあり、デモへのリンクもありませんでした。</p>
+        <p>直し：デモのリンクを入れ、「公開前」を消しました。</p>
       </div>
     </div>
   </section>
@@ -215,9 +220,9 @@
 
   <section>
     <h2><i>6</i>同じ検査をもう一度流す方法</h2>
-    <p>コードのフォルダで、次を流します。上の 15 と 14 の数字が出ます。</p>
+    <p>コードのフォルダで、次を流します。上の 16 と 14 の数字が出ます。</p>
     <ul>
-      <li>決まりのテスト：<code>npm test</code><br>PHP と、新しい Node.js（26 で確認）が要ります。</li>
+      <li>決まりのテスト：<code>npm test</code><br>PHP と Node.js（22 と 26 で確認）が要ります。</li>
       <li>手元の WordPress を立ち上げる：<code>scripts/setup.sh</code><br>Docker が要ります。</li>
       <li>通しの確かめ：<code>scripts/e2e.sh</code></li>
     </ul>
