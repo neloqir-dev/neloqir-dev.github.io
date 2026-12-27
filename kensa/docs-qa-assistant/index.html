@@ -90,11 +90,11 @@
 <main class="wrap">
 
   <div class="score" aria-label="結果のまとめ">
-    <div><strong>61<small>/ 61</small></strong><span>自動テスト通過</span></div>
+    <div><strong>113<small>/ 113</small></strong><span>自動テスト通過</span></div>
     <div><strong>24<small>/ 26</small></strong><span>正しい所を、上位5件に取り出せた質問</span></div>
     <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
     <div><strong>12<small>/ 12</small></strong><span>開けたページと部品</span></div>
-    <div class="bad"><strong>17<small>件</small></strong><span>今回見つけた問題（重いが1件、中が5件、軽いが11件。うち重い1件は、同じ日に直して公開した）</span></div>
+    <div><strong>17<small>件</small></strong><span>今回見つけた問題（重いが1件、中が5件、軽いが11件。どれも同じ日に直して公開した）</span></div>
   </div>
 
   <section>
@@ -102,36 +102,36 @@
     <p>「ホテル代はいくらまで？」のように聞くと、社内の文書から近い所を探します。その所だけをもとに AI が答え、どの文書のどの見出しかを付けて返します。文書に無い事は「見当たりません」と答えます。</p>
     <p>会社・文書・質問は、すべて架空です。公開中のページは AI を呼ばず、2026年12月7日に Claude が答えた記録を再生しています。</p>
     <div class="rows">
-      <div class="row"><div><h3>仕組み</h3><p>Python で書いた 1,376 行です。文書を探す所、AI に渡す前の守り、答えの確認、ほかのソフトから質問を受ける窓口（API）があります。</p></div></div>
-      <div class="row"><div><h3>ページ</h3><p>HTML・CSS・JavaScript の 342 行と、答えの記録です。文字の形（フォント）だけ、Google から読みます。</p></div></div>
-      <div class="row"><div><h3>テスト</h3><p>512 行です。本物の AI は呼ばず、決まった答えを返す代役で確かめます。</p></div></div>
+      <div class="row"><div><h3>仕組み</h3><p>Python で書いた 1,517 行です。文書を探す所、AI に渡す前の守り、答えの確認、ほかのソフトから質問を受ける窓口（API）があります。</p></div></div>
+      <div class="row"><div><h3>ページ</h3><p>HTML・CSS・JavaScript の 343 行と、答えの記録です。文字の形（フォント）だけ、Google から読みます。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>718 行です。本物の AI は呼ばず、決まった答えを返す代役で確かめます。</p></div></div>
     </div>
     <div class="links">
       <a href="https://neloqir-dev.github.io/docs-qa-assistant/">見本のページを見る</a>
       <a href="https://github.com/neloqir-dev/docs-qa-assistant">コードを見る</a>
     </div>
-    <p class="note">検査は、GitHub に出ている物と同じ版のコードで始めました。そのあと、重い1件を直して公開しました。行の数とテストの数は、直したあとの物です。手元には、まだ GitHub に出していないファイルが3つあります（Docker という道具で動かすための設定と説明）。鍵のもれだけは、この3つも調べました。</p>
+    <p class="note">検査は、GitHub に出ている物と同じ版のコードで始めました。そのあと、見つけた17件を直して公開しました。行の数とテストの数は、直したあとの物です。手元には、まだ GitHub に出していないファイルが3つあります（Docker という道具で動かすための設定と説明）。鍵のもれだけは、この3つも調べました。</p>
   </section>
 
   <section>
     <h2><i>2</i>検査の結果</h2>
     <p>どれも 2026年12月28日に実際に流した結果です。</p>
     <div class="rows">
-      <div class="row"><div><h3>自動テスト</h3><p>手元で 61 個を流して 61 個が通過。直す前は 59 個で、すべて通過でした。廃止の文書を除く、出典を確かめる、文書の中の指示を AI に渡さない、などを見ています。公開したあと、GitHub の上でも通る事を確かめました。</p></div><span class="mark">61 / 61</span></div>
-      <div class="row"><div><h3>文書を探す力</h3><p>答えが文書にある 26 問で測り直しました。正しい見出しが1番目に出たのは 21 問、上位5件に入ったのは 24 問です。README の数字と同じでした。文書も質問も、作った側が用意した物です。</p></div><span class="mark">24 / 26</span></div>
-      <div class="row"><div><h3>公開中の答えの記録</h3><p>ページの記録は、手元に残る Claude の記録と同じ中身でした。中の採点は、README と同じです。文書にある 26 問のうち 24 問が合い、無い 6 問はすべて「見当たりません」でした。今日 AI に聞き直した結果ではありません。</p></div><span class="mark">記録と一致</span></div>
+      <div class="row"><div><h3>自動テスト</h3><p>手元で 113 個を流して 113 個が通過。直す前は 59 個で、すべて通過でした。廃止の文書を除く、出典を確かめる、文書の中の指示を AI に渡さない、などを見ています。公開したあと、GitHub の上でも通る事を確かめました。</p></div><span class="mark">113 / 113</span></div>
+      <div class="row"><div><h3>文書を探す力</h3><p>答えが文書にある 26 問で測り直しました。正しい見出しが1番目に出たのは 21 問、上位5件に入ったのは 24 問です。README の数字と同じで、直したあとに測っても変わりません。文書も質問も、作った側が用意した物です。</p></div><span class="mark">24 / 26</span></div>
+      <div class="row"><div><h3>公開中の答えの記録</h3><p>ページの記録は、手元に残る Claude の記録と同じ中身でした。中の採点は、README と同じです。文書にある 26 問のうち 24 問が合い、無い 6 問はすべて「見当たりません」でした。今日 AI に聞き直した結果ではなく、直す前の記録です。32 問で AI に渡す文が、直す前と同じになる事は確かめました。</p></div><span class="mark">記録と一致</span></div>
       <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 61 個と、直す前までの 1 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。画像 3 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
       <div class="row"><div><h3>外の部品</h3><p>手元に入っている部品のうち 25 個を、弱点の一覧（OSV）に問い合わせました。直接使う anthropic 2.17.0、fastapi 0.165.2、uvicorn 0.55.0 と、テスト用の pytest 9.2.0、httpx 0.29.0 は、どれも 0 件です。</p><p>弱点が出たのは Pillow 13.0.0 の1つだけです（CVE-2026-137940）。手元の環境に入っていますが、この作品は使っていないので、問題に数えていません。</p><p>作品の設定は「この版以上」という決め方です。入れる日によって、版が変わります。</p></div><span class="mark">0 件</span></div>
-      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページと部品の 9 個、ほかの見本、GitHub、フォントの、合わせて 12 か所がすべて開けました。9 個は手元のファイルと同じ中身で、重い1件を直して公開したあとも同じでした。http で開くと、守られた https へ送られます。</p></div><span class="mark">12 / 12</span></div>
-      <div class="row"><div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで、最初の画面と、質問を1つ開いた画面を見ました。横にずれて動く事はなく、エラーも 0 件です。字の落ち、小さいリンク、小さい字がありました（下の 3）。</p></div><span class="mark ng">問題あり</span></div>
-      <div class="row"><div><h3>わざと困らせる試し</h3><p>代役の AI と、手元だけの小さな台本で試しました。変わった書き方の文書、つながらない AI、壊れた返事、偽の中つぎ役などです。下の 3 の問題の多くは、ここで見つけました。</p></div><span class="mark ng">問題あり</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページと部品の 9 個、ほかの見本、GitHub、フォントの、合わせて 12 か所がすべて開けました。9 個は手元のファイルと同じ中身でした。17件を直して公開したあとも、画像をのぞく 6 個が手元と同じ中身です。http で開くと、守られた https へ送られます。</p></div><span class="mark">12 / 12</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで、最初の画面と、質問を1つ開いた画面を見ました。横にずれて動く事はなく、エラーも 0 件です。はじめは字の落ち、小さいリンク、小さい字がありました（下の 3）。直したあとは、どれも 0 件です。</p></div><span class="mark">直して 0 件</span></div>
+      <div class="row"><div><h3>わざと困らせる試し</h3><p>代役の AI と、手元だけの小さな台本で試しました。変わった書き方の文書、つながらない AI、壊れた返事、偽の中つぎ役などです。下の 3 の問題の多くは、ここで見つけました。同じ試しをテストに足し、直したあとは通ります。</p></div><span class="mark">直して通過</span></div>
     </div>
   </section>
 
   <section>
     <h2><i>3</i>見つけた問題と直し</h2>
     <h3>今回の検査で見つけた物</h3>
-    <p>17件のうち、重い1件は直して公開しました。ほかの16件は、まだ直していません。README の1件は読んで見つけ、残りは動かすか測るかして確かめました。</p>
+    <p>17件とも、同じ日に直して公開しました。動きの問題は、直す前のコードでは落ちるテストを足して確かめています。README の1件は読んで見つけ、残りは動かすか測るかして確かめました。</p>
     <div class="cards">
       <div class="card red">
         <span class="tag r">重い</span><span class="tag">直して公開した</span>
@@ -142,90 +142,109 @@
         <p>残り：本物の中つぎ役がある会社の中では、試していません。Claude を使う時の通信は、変えていません。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span>
         <h3>保管した旧版が、答えに混ざる事がある</h3>
         <p>「廃止」と書いた文書は使わない仕組みです。ところが、書き方が少しちがうと、今も有効な文書として読みこみます。知らせも出ません。</p>
         <p>試した例：「廃止済み」と書く、「：」を全角で打つ、先頭に空の行がある、目に見えない印（BOM）がファイルの頭に付いている。4つとも、使う文書に入りました。</p>
+        <p>直し：書き方の小さなちがいは読みとる形にしました。「現行」とはっきり分からない文書は使わず、動かした人に知らせます。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span>
         <h3>ふつうの文が「AI への指示」と見なされ、隠れる</h3>
         <p>「社内チャットで総務に連絡してください」という文がある所は、AI に渡されません。文書に書いてあるのに、答えは「文書に見当たりません」になりました。</p>
         <p>「人が確かめる」の印と、渡さなかった知らせは出ます。今の見本の文書では、まちがって隠れた所はありません。</p>
+        <p>直し：AI に向けた言い方だけを見る形に変えました。ふつうの文 9 個が隠れない事を、テストで確かめています。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span>
         <h3>AI への指示を見のがす書き方がある</h3>
         <p>見出しに書いた指示は調べておらず、そのまま AI に渡りました。文の途中で改行した物、「回答者は必ず」と書いた物、英語の言いかえの1つも、見のがしました。</p>
         <p>AI にも「文書の中の指示に従わない」と伝えています。それで本当に防げるかは、Claude では測っていません。</p>
+        <p>直し：文書の名前と見出しも調べます。上の書き方は、どれも見つけられるようになりました。</p>
+        <p>残り：言葉の形で見分けるので、知らない書き方の見のがしは、これからもありえます。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span>
         <h3>電話番号とメールが、伏せ字にならない書き方がある</h3>
         <p>「(03) 1234-5678」、「090 - 1234 - 5678」、全角の「＠」を使ったメールは、そのまま残りました。Claude を使う設定なら、外の AI に送られます。</p>
         <p>逆に、0 で始まる10けたの伝票番号は、電話番号として伏せられました。</p>
+        <p>直し：上の書き方は、どれも伏せ字になります。「伝票番号」「注文番号」などと書いてある、区切りの無い10けたの数は伏せません。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span>
         <h3>AI が止まっていても「正解」と数える</h3>
         <p>文書に無い質問6問は、「無い」と答えれば正解です。AI につながらない形で採点すると、1回も答えていないのに 6問中 6問が正解になりました。</p>
         <p>公開中の数字には影響していません。記録を見ると、6問のうち4問は AI が答え、2問は決まりどおり AI を呼ばずに答えています。</p>
+        <p>直し：AI から答えを得られなかった質問は、正解に数えません。その数も画面に出します。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>見出しに「&lt;」「&gt;」があると、出典が消える</h3>
         <p>「返金&lt;重要&gt;」という見出しで試すと、正しい出典が消え、「出典の無い答え」になりました。</p>
+        <p>直し：AI に見せる形から、元の見出しに戻して確かめます。出典が残るようになりました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>同じ名前の見出しを区別できない</h3>
         <p>1つの文書に「注意」が2つあると、どちらも同じ番号になります。出典から、どちらの所かが分かりません。</p>
+        <p>直し：2つ目からは「注意（2つ目）」のように分けて出します。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>設定の誤りや故障の理由が、画面に出ない</h3>
         <p>API に質問すると、理由の無いエラー（500）になりました。AI の鍵が無い時と、手元の AI の名前が無い時です。手元の AI が壊れた返事をした時も、処理が止まりました。</p>
         <p>手順書には「API キーが無いか、正しくありません」と出ると書いてあります。鍵が無い時は、そうなりません。</p>
+        <p>直し：3つとも、理由の文が返る形にしました。鍵が無い時は、手順書と同じ言葉が出ます。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>文書の一覧と、探せる文書がずれる</h3>
         <p>動かしたまま文書を足すと、一覧には出ますが、質問しても見つかりません。立ち上げ直しが要る事は、手順書にあります。一覧の説明は「索引に入っている文書」のままです。</p>
+        <p>直し：一覧も、探す時と同じ読みこみから出します。足した文書は、立ち上げ直すと両方に出ます。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>空の答えを「答えがある」として返す</h3>
         <p>AI が「答えはある」と言いながら中身を空で返すと、そのまま通ります。人が確かめる印も付きません。代役の答えで試しました。</p>
+        <p>直し：空の答えは、こわれた答えと見なします。1回だけやり直し、だめなら人に回します。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>API に、使う人の確認と回数の制限がない</h3>
         <p>続けて 100 回質問しても、すべて受け付けました。はじめの設定では、動かしたパソコンの中からしか使えません。社内に広く出す前に要りますが、README に書いていません。</p>
+        <p>直し：1分に 30 回までにしました。合言葉を決めると、知っている人だけが使えます。社内に出す時の注意も README に書きました。</p>
+        <p>残り：合言葉は、はじめは「なし」です。社員ごとのログインはありません。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>文の終わりに1〜2字だけ落ちる</h3>
         <p>最初の画面では 9 の文で起きました。いちばん多い文は、166 とおりのうち 15 とおりです。質問を1つ開いた画面では、さらに 9 の文で起きました。</p>
+        <p>直し：言葉の切れ目で行を分ける決まりを付けました。文は変えていません。最初の画面と、質問を開いた画面 3 つで 0 件です。</p>
+        <p>残り：確かめたのは Chrome だけです。この決まりを知らないブラウザでは、落ちる事があります。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>押す所が小さいリンクがある</h3>
         <p>ページの下の「ほかの見本」が 62×15 でした。目安の高さは 44 です。</p>
+        <p>直し：押せる範囲を、高さ 44 以上に広げました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>字が小さい所がある</h3>
         <p>質問の一覧にある文書の名前などが 11.25 でした。目安の 12 より小さい字です。どの幅でも起きます。</p>
+        <p>直し：12 以上にしました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>フォントを Google から読んでいる</h3>
         <p>ページを開くと、見る人のブラウザが Google につなぎます。その説明がページにありません。</p>
+        <p>直し：ページの下に説明を書きました。フォントは、今も Google から読んでいます。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span>
         <h3>README の説明が古い</h3>
         <p>公開ずみなのに、「公開後は GitHub Pages に置く予定です」と書いたままです。</p>
+        <p>直し：公開ずみの説明に変えました。</p>
       </div>
     </div>
     <h3>作っている途中に見つけて直した物</h3>
@@ -248,11 +267,12 @@
     <h2><i>5</i>確かめていない事</h2>
     <div class="rows">
       <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
-      <div class="row"><div><h3>本物の AI の今の答え</h3><p>今日は Claude にも、手元の AI にもつないでいません。答えの正しさ・速さ・費用は、12月7日に1回だけ測った README の記録です。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の AI の今の答え</h3><p>今日は Claude にも、手元の AI にもつないでいません。答えの正しさ・速さ・費用は、12月7日に1回だけ測った README の記録です。直したあとの答えも、本物では見ていません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>本物の中つぎ役（プロキシ）がある所</h3><p>直しは、手元に立てた偽の中つぎ役だけで確かめました。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>本物の社内文書での当たり</h3><p>架空の文書と、作った側が書いた質問だけで測っています。本物では、当たりが下がる事がありえます。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>文書が多い時の速さ</h3><p>今の見本は、使う文書が 18 本です。数百本、数千本では試していません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>Docker で動かす事</h3><p>今日は動かしていません。手元の説明には、12月12日に、当時の 59 個のテストが通ったという記録があります。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>知らない書き方の「AI への指示」</h3><p>今日ためした書き方は見つけられます。ほかの書き方をすべて見つけられるかは、分かりません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>ボタンの大きさ</h3><p>今日の台本が大きさを測るのは、リンクだけです。質問を選ぶボタンは測っていません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>

@@ -90,11 +90,11 @@
 <main class="wrap">
 
   <div class="score" aria-label="結果のまとめ">
-    <div><strong>71<small>/ 71</small></strong><span>自動テスト通過</span></div>
+    <div><strong>94<small>/ 94</small></strong><span>自動テスト通過</span></div>
     <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
     <div><strong>0<small>件</small></strong><span>外の部品の弱点（7個を照会）</span></div>
-    <div><strong>11<small>/ 11</small></strong><span>公開中のファイルがコードと同じ</span></div>
-    <div class="bad"><strong>18<small>件</small></strong><span>今回見つけた問題（中が3件、軽いが15件。まだ直していない）</span></div>
+    <div><strong>8<small>/ 8</small></strong><span>公開中のファイルがコードと同じ（直したあと。画像は別）</span></div>
+    <div><strong>18<small>件</small></strong><span>今回見つけた問題（中が3件、軽いが15件。どれも同じ日に直して公開した）</span></div>
   </div>
 
   <section>
@@ -102,29 +102,30 @@
     <p>ネットショップの人が毎朝している、競合の価格と在庫の見回りを、自動にする仕組みです。Yahoo!ショッピングの公式の窓口（API）から価格を受け取り、履歴に残します。変わった商品だけを Slack や Discord に知らせます。</p>
     <p>公開ページの商品・店・価格は、すべて架空です。本物の価格は、まだ取得していません。</p>
     <div class="rows">
-      <div class="row"><div><h3>仕組みと画面</h3><p>毎朝の処理は Python、画面は HTML・CSS・JavaScript です。コードは 2,342 行。画面のグラフにだけ、外の部品（Chart.js）を使っています。</p></div></div>
-      <div class="row"><div><h3>テスト</h3><p>記録・通知・設定・画面の計算を確かめるテストが 781 行あります。</p></div></div>
+      <div class="row"><div><h3>仕組みと画面</h3><p>毎朝の処理は Python、画面は HTML・CSS・JavaScript です。コードは 2,454 行。画面のグラフにだけ、外の部品（Chart.js）を使っています。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>記録・通知・設定・画面の計算を確かめるテストが 984 行あります。</p></div></div>
     </div>
     <div class="links">
       <a href="https://neloqir-dev.github.io/ec-price-checker/">見本のページを見る</a>
       <a href="https://github.com/neloqir-dev/ec-price-checker">コードを見る</a>
     </div>
+    <p class="note">検査は、公開中のページと同じコードで始めました。そのあと、見つけた18件を直して公開しました。行の数とテストの数は、直したあとの物です。</p>
   </section>
 
   <section>
     <h2><i>2</i>検査の結果</h2>
-    <p>どれも 2026年12月28日に実際に流した結果です。</p>
+    <p>どれも 2026年12月28日に実際に流した結果です。直したあとに流し直した物は、そう書いています。</p>
     <div class="rows">
-      <div class="row"><div><h3>毎朝の処理のテスト</h3><p>61 個を流して 61 個が通過。前回との比べ方、同じ日の行が増えない事、失敗しても残りを続ける事、通知の文などを見ています。通信は作り物です。</p></div><span class="mark">61 / 61</span></div>
-      <div class="row"><div><h3>画面の計算のテスト</h3><p>10 個を流して 10 個が通過。しぼり込み、並べ方、最安との差、通知の見本の文などを見ています。</p></div><span class="mark">10 / 10</span></div>
-      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>最後にコードを変えた時（2026年12月1日）の結果は成功でした。</p></div><span class="mark">成功</span></div>
+      <div class="row"><div><h3>毎朝の処理のテスト</h3><p>直したあと、78 個を流して 78 個が通過。前回との比べ方、履歴が消えない事、失敗しても残りを続ける事、通知の文などを見ています。通信は作り物です。直す前は 61 個で、すべて通過でした。</p></div><span class="mark">78 / 78</span></div>
+      <div class="row"><div><h3>画面の計算のテスト</h3><p>直したあと、16 個を流して 16 個が通過。しぼり込み、並べ方、期間の切り方、最安との差などを見ています。直す前は 10 個で、すべて通過でした。</p></div><span class="mark">16 / 16</span></div>
+      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>直して公開したあと、GitHub の上でも通る事を確かめました（変更の番号 a6907bc）。直す前の結果も成功でした。</p></div><span class="mark">成功</span></div>
       <div class="row"><div><h3>GitHub の上の毎朝の実行</h3><p>これまでの 28 回は、どれも「成功」です。ただし直近の回を見ると、取得に要る ID が未登録なので、取得はせずに終わっていました。README の説明どおりの動きです。</p></div><span class="mark yet">取得はなし</span></div>
-      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 39 個と、10 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。画像 3 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 39 個と、直す前までの 10 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。画像 3 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
       <div class="row"><div><h3>外の部品</h3><p>グラフの Chart.js 4.4.7 と、テストの道具など 6 個を、弱点の一覧（OSV）に問い合わせました。毎朝の処理は、外の部品を使いません。テストの道具の版は「8 以上」とだけ決めてあり、手元の版（pytest 9.2.0 など）で調べました。</p></div><span class="mark">弱点 0 件</span></div>
       <div class="row"><div><h3>グラフの部品のすりかえ防止</h3><p>ページには、部品の中身が変わったら動かさない印が付いています。今日配られている物と、印が合いました。</p></div><span class="mark">一致</span></div>
       <div class="row"><div><h3>入力のあつかい</h3><p>商品を足す欄に、命令になる文字を入れて試しました。ただの文字として出て、命令は動きませんでした。この操作で、外への通信もありませんでした。</p></div><span class="mark">通過</span></div>
-      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ファイル 11 個がすべて開け、手元のコードと同じ中身でした。http で開くと、守られた https へ送られます。</p></div><span class="mark">11 / 11</span></div>
-      <div class="row"><div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで、商品のくわしい欄も開いて測りました。本当の文字の形とグラフでは、ページ全体が横にずれる事はなく、エラーも 0 件です。</p><p>表のはみ出し、低いボタン、1〜2字の落ちがありました（下の 3）。上を流れる価格の帯は、わざと窓の外まで続く飾りなので数えていません。値下がりの印「▼」は 9.75 の大きさですが、文ではないので数えていません。</p></div><span class="mark ng">問題あり</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>直して公開したあと、画像をのぞくファイル 8 個が、直した手元のコードと同じ中身でした。見たのは中身の一致までです。直す前には、画像 3 個もふくむ 11 個がすべて開け、同じ中身でした。http で開くと守られた https へ送られる事も、直す前に確かめました。</p></div><span class="mark">8 / 8</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで、商品のくわしい欄も開いて測りました。本当の文字の形とグラフでは、ページ全体が横にずれる事はなく、エラーも 0 件です。</p><p>はじめは、表のはみ出し、低いボタン、1〜2字の落ちがありました（下の 3）。直したあとは、どれも 0 件です。本当の文字の形と、代わりの字の、両方で測りました。</p><p>上を流れる価格の帯は、わざと窓の外まで続く飾りなので数えていません。台本は値札の「円」を1字の落ちと知らせますが、値段と同じ行にある小さい字なので、数えていません。</p></div><span class="mark">直して 0 件</span></div>
       <div class="row"><div><h3>一覧の操作</h3><p>画面に出さない Chrome で、商品を1つ足し、しぼり込みと検索を動かしました。出た行の数は、ボタンの数字と合っていました。</p></div><span class="mark">通過</span></div>
     </div>
   </section>
@@ -132,33 +133,33 @@
   <section>
     <h2><i>3</i>見つけた問題と直し</h2>
     <h3>今回の検査で見つけた物</h3>
-    <p>18件とも、まだ直していません。「動かして再現」は、作り物のデータか手元のページで、実際に起こした物です。</p>
+    <p>18件とも、同じ日に直して公開しました。「動かして再現」は、作り物のデータか手元のページで、実際に起こした物です。仕組みの直しには、直す前は落ち、直したあとは通るテストを足しました。画面の見た目は、幅の点検と目で確かめました。</p>
     <div class="cards">
-      <div class="card red"><span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>在庫があるのに「在庫切れ」と記録する事がある</h3><p>安い順の 20 件だけを受け取り、その中で在庫を見ています。安い 20 件が全部在庫切れだと、21 件目に在庫があっても気づきません。README の「全店で在庫切れのとき」という説明とも合いません。</p><p>場所：<code>yahoo.py</code> 38〜62行。作り物の応答で試しました。</p></div>
-      <div class="card red"><span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>ためた価格の履歴が、だまって消える事がある</h3><p>取得の記録のファイル（<code>meta.json</code>）が無いと、別の取得元と見なして、それまでの履歴を捨てます。5 行あった履歴が 1 行になり、「成功」で終わりました。保存先を指定せずに見本のデータで動かした時も、同じ事が起きます。</p><p>場所：<code>main.py</code> 173〜177行。GitHub に残した古い版からは戻せます。</p></div>
-      <div class="card red"><span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>CSV の中の文字が、計算式として動くおそれ</h3><p>店の名前が「=」で始まると、そのまま CSV に書きます。表計算ソフトで開くと、式として動くおそれがあります。スプレッドシートへ書き込む側には、止める処理があります。</p><p>場所：<code>history.py</code> 68〜75行。式のまま書かれる所まで確かめました。Excel では開いていません。</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>長く使うと、スプレッドシートに書けなくなる</h3><p>受け口は 1 枚 20,000 行までです。履歴は毎回まるごと送るので、30 商品なら 667 日目で断られます。その後は毎回失敗し、履歴の表は古いままです。</p><p>場所：<code>sheet_writer.js</code> 50行。Google の機能をまねた物で試しました。</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>見張りをやめた商品が残り続ける</h3><p>設定から消した商品も、「最新の価格」の表に古い値段のまま並びます。画面も同じ履歴から作るので、同じように残ります。</p><p>場所：<code>main.py</code> 134行。表は動かして、画面はコードを読んで確かめました。</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>在庫切れのまま値段が動くと「値下げ」と届く</h3><p>買えない商品でも「値下げ」とだけ知らせます。在庫切れである事は、通知に書かれません。</p><p>場所：<code>history.py</code> 101行</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>同じ日に2回動かすと、同じ通知が2回届く</h3><p>履歴の行は増えませんが、通知は同じ文がもう一度送られます。</p><p>場所：<code>main.py</code> 181〜207行</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>通知の送り先が、実行の記録に出る事がある</h3><p>登録した送り先のアドレスに空白がまざっていると、失敗の説明にアドレスの一部が出ます。「URL は出さない」というコードの説明と合いません。</p><p>場所：<code>retry.py</code> 22行。作り物のアドレスで試しました。</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>店の名前で、全員への呼び出しが起きるおそれ</h3><p>店の名前に「@everyone」などが入っていると、そのまま Slack や Discord へ送る文に入ります。</p><p>場所：<code>notify.py</code> 90〜93行。送る文までの確認で、本物には送っていません。</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>応答が途中で切れた時は、やり直さない</h3><p>README には「通信に失敗したら3回まで」とありますが、途中で切れた応答と、読めない応答は、やり直しの対象に入っていません。</p><p>場所：<code>retry.py</code> 25〜29行</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>「30日」が30日分にならない事がある</h3><p>日数ではなく、記録の数で切っています。1日おきの記録で試すと、「30日」に59日分が入りました。</p><p>場所：<code>logic.js</code> 82行</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>期間の「最安」に、在庫切れの日の値段が入る</h3><p>「いまの最安」は在庫のある店だけですが、期間の「最安」と「平均」は、買えなかった日の値段もふくみます。画面に説明がありません。</p><p>場所：<code>logic.js</code> 86〜101行</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>全角の JAN コードを止めない</h3><p>設定に全角の数字を書いても、誤りとして知らせず、そのまま問い合わせます。</p><p>場所：<code>config.py</code> 59行</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>ある商品 ID で、一覧が出なくなる</h3><p>商品の ID を「constructor」にすると、画面の計算が止まります。設定では使える名前です。ふつうは付けない名前なので、害は小さいです。</p><p>場所：<code>logic.js</code> 56〜61行</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>せまい画面で、店の表の右はしがかくれる</h3><p>幅 320〜350 では、店ごとの表の「在庫」の列が窓の外に出ます。幅 320 では「価格が動いた日」の表も同じです。指で横に動かせば見えます。</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>パソコンの幅で、押す所が目安より低い</h3><p>幅 770 以上では、CSV の保存・検索・しぼり込み・並べ方が 40、期間のボタンが 32、「もっと前の日も見る」が 36 です。目安は 44 です。README には、ほかのサービスに合わせて、ボタンは 40〜44、期間のボタンは 32 にしたとあります。</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>文の終わりに1〜2字だけ落ちる</h3><p>画面の説明など 8 つの文で、それぞれ 2〜3 とおりの幅で起きました。幅 1000〜1030 では、一覧の店の名前も落ちます。読みこみに失敗した時の文でも起きました。</p></div>
-      <div class="card red"><span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span><h3>文字の形とグラフの部品を、外から読んでいる</h3><p>ページを開くと、見る人のブラウザが Google と jsDelivr につなぎます。その説明がページにありません。グラフの部品が読めない時は、グラフが空のままで、知らせも出ません。</p></div>
+      <div class="card red"><span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>在庫があるのに「在庫切れ」と記録する事がある</h3><p>安い順の 20 件だけを受け取り、その中で在庫を見ています。安い 20 件が全部在庫切れだと、21 件目に在庫があっても気づきません。README の「全店で在庫切れのとき」という説明とも合いません。</p><p>直す前の場所：<code>yahoo.py</code> 38〜62行。作り物の応答で試しました。</p><p>直し：20 件が全部在庫切れの時だけ、在庫のある店にしぼって、もう1回たずねます。前の問い合わせから 1.5 秒空けます。本物の Yahoo!ショッピングでは試していません。</p></div>
+      <div class="card red"><span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>ためた価格の履歴が、だまって消える事がある</h3><p>取得の記録のファイル（<code>meta.json</code>）が無いと、別の取得元と見なして、それまでの履歴を捨てます。5 行あった履歴が 1 行になり、「成功」で終わりました。保存先を指定せずに見本のデータで動かした時も、同じ事が起きます。</p><p>直す前の場所：<code>main.py</code> 173〜177行。GitHub に残した古い版からは戻せます。</p><p>直し：どちらの履歴かを、履歴の中身で見分けます。記録のファイルが無くても、こわれていても、履歴は残ります。本物の履歴がある所で見本を動かすと、何も変えずに止まります。</p></div>
+      <div class="card red"><span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>CSV の中の文字が、計算式として動くおそれ</h3><p>店の名前が「=」で始まると、そのまま CSV に書きます。表計算ソフトで開くと、式として動くおそれがあります。スプレッドシートへ書き込む側には、止める処理があります。</p><p>直す前の場所：<code>history.py</code> 68〜75行。式のまま書かれる所まで確かめました。Excel では開いていません。</p><p>直し：「=」や「@」などで始まる文字の先頭に「'」を付けて書きます。画面と通知では、元の文字に戻します。Excel では開いていません。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>長く使うと、スプレッドシートに書けなくなる</h3><p>受け口は 1 枚 20,000 行までです。履歴は毎回まるごと送るので、30 商品なら 667 日目で断られます。その後は毎回失敗し、履歴の表は古いままです。</p><p>直す前の場所：<code>sheet_writer.js</code> 50行。Google の機能をまねた物で試しました。</p><p>直し：新しい方から 19,999 行だけを送ります。古い分もふくむ全期間は、CSV に残ります。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>見張りをやめた商品が残り続ける</h3><p>設定から消した商品も、「最新の価格」の表に古い値段のまま並びます。画面も同じ履歴から作るので、同じように残ります。</p><p>直す前の場所：<code>main.py</code> 134行。表は動かして、画面はコードを読んで確かめました。</p><p>直し：「最新の価格」の表と画面には、設定にある商品だけを出します。履歴には残します。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>在庫切れのまま値段が動くと「値下げ」と届く</h3><p>買えない商品でも「値下げ」とだけ知らせます。在庫切れである事は、通知に書かれません。</p><p>直す前の場所：<code>history.py</code> 101行</p><p>直し：行の終わりに「※在庫切れのまま」と付けます。画面の通知の見本も同じです。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>同じ日に2回動かすと、同じ通知が2回届く</h3><p>履歴の行は増えませんが、通知は同じ文がもう一度送られます。</p><p>直す前の場所：<code>main.py</code> 181〜207行</p><p>直し：知らせ終わった変動を覚えておき、同じ日には、まだ知らせていない物だけを送ります。取得の失敗は、そのつど知らせます。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>通知の送り先が、実行の記録に出る事がある</h3><p>登録した送り先のアドレスに空白がまざっていると、失敗の説明にアドレスの一部が出ます。「URL は出さない」というコードの説明と合いません。</p><p>直す前の場所：<code>retry.py</code> 22行。作り物のアドレスで試しました。</p><p>直し：アドレスの形の誤りでは、元の文を出さず、決まった説明だけを出します。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>店の名前で、全員への呼び出しが起きるおそれ</h3><p>店の名前に「@everyone」などが入っていると、そのまま Slack や Discord へ送る文に入ります。</p><p>直す前の場所：<code>notify.py</code> 90〜93行。送る文までの確認で、本物には送っていません。</p><p>直し：Discord には「だれも呼び出さない」指定を付け、Slack には記号を置きかえて送ります。本物の Slack と Discord では試していません。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>応答が途中で切れた時は、やり直さない</h3><p>README には「通信に失敗したら3回まで」とありますが、途中で切れた応答と、読めない応答は、やり直しの対象に入っていません。</p><p>直す前の場所：<code>retry.py</code> 25〜29行</p><p>直し：途中で切れた応答と、読めない応答も、3回までやり直します。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>「30日」が30日分にならない事がある</h3><p>日数ではなく、記録の数で切っています。1日おきの記録で試すと、「30日」に59日分が入りました。</p><p>直す前の場所：<code>logic.js</code> 82行</p><p>直し：記録の数ではなく、日付で切ります。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>期間の「最安」に、在庫切れの日の値段が入る</h3><p>「いまの最安」は在庫のある店だけですが、期間の「最安」と「平均」は、買えなかった日の値段もふくみます。画面に説明がありません。</p><p>直す前の場所：<code>logic.js</code> 86〜101行</p><p>直し：最安・最高・平均を、在庫があった日だけで出し、画面にもそう書きました。一日も在庫がなかった時だけ、全部の日で出します。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>全角の JAN コードを止めない</h3><p>設定に全角の数字を書いても、誤りとして知らせず、そのまま問い合わせます。</p><p>直す前の場所：<code>config.py</code> 59行</p><p>直し：半角の数字でない時は、設定の誤りとして知らせます。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>ある商品 ID で、一覧が出なくなる</h3><p>商品の ID を「constructor」にすると、画面の計算が止まります。設定では使える名前です。ふつうは付けない名前なので、害は小さいです。</p><p>直す前の場所：<code>logic.js</code> 56〜61行</p><p>直し：どの名前の ID でも、計算が止まらない形にしました。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>せまい画面で、店の表の右はしがかくれる</h3><p>幅 320〜350 では、店ごとの表の「在庫」の列が窓の外に出ます。幅 320 では「価格が動いた日」の表も同じです。指で横に動かせば見えます。</p><p>直し：せまい画面だけ、字と余白を少しつめ、「最安」の印を店の名前の下に置きました。幅 320 でも、右はしまで見えます。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>パソコンの幅で、押す所が目安より低い</h3><p>幅 770 以上では、CSV の保存・検索・しぼり込み・並べ方が 40、期間のボタンが 32、「もっと前の日も見る」が 36 です。目安は 44 です。README には、ほかのサービスに合わせて、ボタンは 40〜44、期間のボタンは 32 にしたとあります。</p><p>直し：ボタンと入力欄を 44 にしました。期間のボタンは、見た目を 32 のまま残し、押せる範囲だけを 44 以上に広げました。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>文の終わりに1〜2字だけ落ちる</h3><p>画面の説明など 8 つの文で、それぞれ 2〜3 とおりの幅で起きました。幅 1000〜1030 では、一覧の店の名前も落ちます。読みこみに失敗した時の文でも起きました。</p><p>直し：言葉の切れ目で行を分け、最後の行が短くならない決まりを付けました。Chrome では 0 になりました。この決まりを知らないブラウザでは、まだ落ちる事があります。</p></div>
+      <div class="card red"><span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span><h3>文字の形とグラフの部品を、外から読んでいる</h3><p>ページを開くと、見る人のブラウザが Google と jsDelivr につなぎます。その説明がページにありません。グラフの部品が読めない時は、グラフが空のままで、知らせも出ません。</p><p>直し：ページの下に説明を書きました。グラフの部品が届かない時は、その事を画面に出します。文字の形と部品は、今も外から読んでいます。</p></div>
     </div>
     <h3>作っている途中に見つけて直した物</h3>
     <p class="note">変更の記録（2026年11月30日〜12月1日）から書いています。今日の検査の結果ではありません。</p>
     <div class="cards">
       <div class="card"><span class="tag">説明</span><h3>README の見本が、実際のデータとちがった</h3><p>点検で見つけ、実際のデータに合わせました。</p></div>
       <div class="card"><span class="tag">動き</span><h3>はじめて動かす時に、保存先がなかった</h3><p>はじめての実行で、保存先のフォルダを作るようにしました。</p></div>
-      <div class="card"><span class="tag">スマホ</span><h3>押す所が小さかった</h3><p>スマホの幅で、押す部品と入力欄を 44 以上にしました。</p></div>
+      <div class="card"><span class="tag">スマホ</span><h3>押す所が小さかった</h3><p>スマホの幅で、押す部品と入力欄を 44 以上にしました。パソコンの幅は、今日直しました。</p></div>
     </div>
   </section>
 
@@ -171,10 +172,10 @@
     <h2><i>5</i>確かめていない事</h2>
     <div class="rows">
       <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
-      <div class="row"><div><h3>本物の価格の取得</h3><p>Yahoo!ショッピングにはつないでいません。在庫切れの問題も、作り物の応答で見つけた物です。</p></div><span class="mark yet">未確認</span></div>
-      <div class="row"><div><h3>本物の通知</h3><p>Slack と Discord に届く所は試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の価格の取得</h3><p>Yahoo!ショッピングにはつないでいません。在庫切れの問題も直しも、作り物の応答で確かめた物です。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の通知</h3><p>Slack と Discord に届く所は試していません。全員への呼び出しを止める直しも、送る中身までの確認です。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>スプレッドシートへの書き込み</h3><p>本物の Google にはつないでいません。README にも、公開の時点で確かめていないと書いています。数式で読み込む方法は、変更の記録に「実際に確かめた」とありますが、今日は試していません。</p></div><span class="mark yet">未確認</span></div>
-      <div class="row"><div><h3>Excel で開いた時の動き</h3><p>CSV を Excel で開いて、式が動くかどうかは見ていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Excel で開いた時の動き</h3><p>CSV を Excel で開いて、式が止まるかどうかは見ていません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
     </div>

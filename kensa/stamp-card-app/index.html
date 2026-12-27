@@ -90,10 +90,10 @@
 <main class="wrap">
 
   <div class="score" aria-label="結果のまとめ">
-    <div><strong>12<small>/ 12</small></strong><span>自動テスト通過</span></div>
+    <div><strong>22<small>/ 22</small></strong><span>自動テスト通過</span></div>
     <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
     <div><strong>0<small>件</small></strong><span>外の部品 56 個の、知られている弱点</span></div>
-    <div class="bad"><strong>9<small>件</small></strong><span>今回見つけた問題（中が3件、軽いが6件。どれもまだ直していない）</span></div>
+    <div><strong>9<small>件</small></strong><span>今回見つけた問題（中が3件、軽いが6件。8件は同じ日に直して公開し、1件は説明と手順を直した）</span></div>
   </div>
 
   <section>
@@ -101,83 +101,90 @@
     <p>紙のスタンプカードを、スマホのアプリにした見本です。お客様が画面を見せ、お店の人が4けたの番号を入れて押します。10個たまると、クーポンになります。</p>
     <p>お店の名前と住所は、すべて架空です。記録は端末の中に保存し、アプリがどこかへ送る処理はありません。</p>
     <div class="rows">
-      <div class="row"><div><h3>アプリ</h3><p>Flutter という道具で作っています。iPhone・Android・ブラウザの3つに向けた作りです。アプリのコードは 1,154 行です。</p></div></div>
-      <div class="row"><div><h3>テスト</h3><p>押す数の上限、クーポンの期限、番号のまちがいなどを確かめるテストが 229 行あります。</p></div></div>
+      <div class="row"><div><h3>アプリ</h3><p>Flutter という道具で作っています。iPhone・Android・ブラウザの3つに向けた作りです。アプリのコードは 1,324 行です。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>押す数の上限、クーポンの期限、番号のまちがいなどを確かめるテストが 400 行あります。</p></div></div>
     </div>
     <div class="links">
       <a href="https://github.com/neloqir-dev/stamp-card-app">コードを見る</a>
     </div>
-    <p class="note">さわれるデモのページは、公開していません。</p>
+    <p class="note">さわれるデモのページは、公開していません。検査のあと、見つけた問題を直しました。行の数とテストの数は、直したあとの物です。</p>
   </section>
 
   <section>
     <h2><i>2</i>検査の結果</h2>
     <p>どれも 2026年12月28日に実際に調べた結果です。</p>
     <div class="rows">
-      <div class="row"><div><h3>自動テスト</h3><p>12 個を流して 12 個が通過。1日3個までの上限、あまりを次のカードへ回す事、クーポンが1回だけ使える事、期限の境目、番号を5回まちがえた時の待ちなどを見ています。コードの写しで流しました。</p></div><span class="mark">12 / 12</span></div>
-      <div class="row"><div><h3>コードの書き方の点検</h3><p>Flutter に付いている点検（flutter analyze）で、指摘はありませんでした。</p></div><span class="mark">0 件</span></div>
-      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>いちばん新しい結果は成功です。流れたのは、公開した時の1回だけです。</p></div><span class="mark">成功</span></div>
-      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>ファイル 88 個と、変更の記録1回分を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。画像など 33 個の中は見ていません。見本の番号 1234 は、わざと書いてある物です。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>自動テスト</h3><p>22 個を流して 22 個が通過。1日3個までの上限、あまりを次のカードへ回す事、クーポンが1回だけ使える事、期限の境目、番号を5回まちがえた時の待ちなどを見ています。直す前は 12 個で、すべて通過でした。</p></div><span class="mark">22 / 22</span></div>
+      <div class="row"><div><h3>コードの書き方の点検</h3><p>Flutter に付いている点検（flutter analyze）で、指摘はありませんでした。直したあとのコードの結果です。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>直したあとの版（8674df4）で、書き方の点検とテスト 22 個が通りました。公開した時と、直した時の2回とも成功しています。</p></div><span class="mark">成功</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>ファイル 89 個と、変更の記録2回分を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。画像など 33 個の中は見ていません。見本の番号 1234 は、わざと書いてある物です。</p></div><span class="mark">0 件</span></div>
       <div class="row"><div><h3>外の部品</h3><p>版の一覧にある 56 個を、弱点の一覧（OSV）に問い合わせました。Flutter 本体は、この中に入っていません。</p></div><span class="mark">弱点 0 件</span></div>
-      <div class="row"><div><h3>画面の大きさと文字の大きさ</h3><p>横 320・390・844 の3つの画面と、文字の大きさ 1〜3倍の4つを組み合わせ、12 とおりで開きました。カード、番号、クーポン、履歴の画面で、並びがくずれるエラーは 0 件です。ただし、文が切れる所が1つありました（下の 3）。テストの中の画面で、本物のスマホではありません。</p></div><span class="mark">エラー 0 件</span></div>
+      <div class="row"><div><h3>画面の大きさと文字の大きさ</h3><p>横 320・390・844 の3つの画面と、文字の大きさ 1〜3倍の4つを組み合わせ、12 とおりで開きました。カード、番号、クーポン、履歴の画面で、並びがくずれるエラーは 0 件です。はじめは、文が切れる所が1つありました（下の 3）。直したあとは切れません。テストの中の画面で、本物のスマホではありません。</p></div><span class="mark">エラー 0 件</span></div>
       <div class="row"><div><h3>入力のあつかい</h3><p>コードを読んで確かめました。お客様が文字を打つ所はなく、入れるのは番号のボタンだけです。外へ送る処理も見つかりませんでした。</p></div><span class="mark">危ない所なし</span></div>
     </div>
   </section>
 
   <section>
     <h2><i>3</i>見つけた問題と直し</h2>
-    <p>9件とも、まだ直していません。「動かして再現」は、コードの写しに小さなテストを足して確かめた物です。</p>
+    <p>8件は同じ日に直して公開し、1件は説明と手順を直しました。「動かして再現」の7件は、テストかコードの写しで、直った事も確かめています。</p>
     <div class="cards">
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>開き直すと、番号の「30秒待ち」が消える</h3>
-        <p>お店の番号を5回まちがえると、30秒待ちになります。でもアプリを閉じて開き直すと、すぐにまた番号を入れられます。</p>
-        <p>まちがえた回数と待ちの時刻を、保存していないためです。README には、番号は強い守りではないと書いてありますが、この抜け道は書いていません。</p>
+        <p>お店の番号を5回まちがえると、30秒待ちになります。でもアプリを閉じて開き直すと、すぐにまた番号を入れられました。</p>
+        <p>直し：まちがえた回数と待ちの終わりを、端末に保存しました。開き直しても待ちが続く事を、足したテストで確かめています。</p>
+        <p>残り：端末の時刻を変えると、待ちを飛ばせます。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>保存に失敗しても、知らせが出ない</h3>
-        <p>端末への保存が失敗しても、画面ではスタンプが増えて見えます。開き直すと、増えた分は消えています。</p>
-        <p>「押しました」の知らせは出ませんが、失敗したとも出ません。お店の人もお客様も気づけません。</p>
+        <p>端末への保存が失敗しても、画面ではスタンプが増えて見えました。開き直すと、増えた分は消えていました。</p>
+        <p>直し：保存できてから画面を変えます。できない時は増やさず、「保存できませんでした」と出します。わざと失敗させるテストで確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>手順どおりに番号を変えると、テストが落ちる</h3>
-        <p>運用の手順には、お店の番号を変えたあと、テストが全部通る事を確かめると書いてあります。</p>
-        <p>実際に番号を変えると、12 個のうち 2 個が落ちました。テストの中に、見本の番号 1234 が書いてあるためです。</p>
+        <p>運用の手順のとおりにお店の番号を変えると、12 個のうち 2 個のテストが落ちました。</p>
+        <p>直し：テストは、テスト用のお店で動く形にしました。番号、いっぱいの数、営業時間などを変えた写しで、22 個すべてが通りました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>記録がこわれると、だまって0個に戻る</h3>
-        <p>保存した記録が読めない時は、新しいカードから始まります。これは README のとおりです。</p>
-        <p>ただ、画面には何も出ません。次に押すと、こわれた記録も上書きされます。</p>
+        <p>保存した記録が読めない時、何も知らせずに新しいカードから始まりました。次に押すと、こわれた記録も上書きされました。</p>
+        <p>直し：「前の記録を読めませんでした」と出します。読めなかった記録の写しも、端末に残します。テストで確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>必要な数を減らすと「あと-1個」と出る</h3>
-        <p>9個たまった人がいる時に、10個から8個でいっぱいに変えた版を入れると、「9 / 8」「あと-1個」と出ます。</p>
+        <p>9個たまった人がいる時に、10個から8個でいっぱいに変えた版を入れると、「9 / 8」「あと-1個」と出ました。</p>
+        <p>直し：もう足りているカードは、開いた時にクーポンになります。あまりの1個は次のカードに残ります。テストで確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>待ちの知らせが切れる</h3>
-        <p>「続けてまちがえたので、30秒待ってください」の2行目が、途中で切れます。横 320 の画面と、横 390 で文字を 1.3 倍以上にした時に起きました。</p>
+        <p>30秒待ってもらう知らせの2行目が、途中で切れました。横 320 の画面と、横 390 で文字を 1.3 倍以上にした時です。</p>
+        <p>直し：文の長さに合わせて、高さが広がるようにしました。3つの大きさのテストで確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>2つの画面で、同じクーポンを使える</h3>
-        <p>ブラウザで2つの画面を開いておくと、片方で使ったクーポンが、もう片方ではまだ使えます。保存と決まりの部分だけを動かして確かめました。</p>
+        <p>ブラウザで2つの画面を開いておくと、片方で使ったクーポンが、もう片方ではまだ使えました。</p>
+        <p>直し：番号を入れたあと、記録を読み直してから使います。先に使われていれば断る事を、テストで確かめました。</p>
+        <p>残り：2つの画面で、ほとんど同時に使う場合までは防げません。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">コードを読んだだけ</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">コードを読んで確認</span>
         <h3>「端末の中だけ」の説明が足りない</h3>
-        <p>画面には「どこにも送りません」とあります。でも、スマホ本体の控え（バックアップ）を止める設定がありません。</p>
-        <p>お客様の端末の設定しだいで、記録が Google などの控えに入る事があります。README の「機種変更で消える」とも、合わない事があります。</p>
+        <p>画面には「どこにも送りません」とありました。でも、記録がスマホ本体の控え（バックアップ）に入る事がありました。</p>
+        <p>直し：Android では、控えに入れない設定にしました。iPhone では入る事があると、画面と README に書きました。</p>
+        <p>残り：Android の設定は、本物では確かめていません。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">コードを読んだだけ</span>
+        <span class="tag r">軽い</span><span class="tag">説明と手順を直した</span><span class="tag">コードを読んで確認</span>
         <h3>配る前の設定が、ひな形のまま</h3>
-        <p>ブラウザ版の説明の文が、英語のひな形のままです。Android 版の署名も、開発用の鍵を使う設定です。</p>
-        <p>名前を変える手順はありますが、説明の文と署名の事は、手順に書いてありません。</p>
+        <p>ブラウザ版の説明の文が、英語のひな形のままでした。Android 版の署名も、開発用の鍵を使う設定です。</p>
+        <p>直し：名前と説明の文を、日本語に変えました。署名とアプリの ID を変える事は、運用の手順に書きました。</p>
+        <p>残り：署名の設定は、開発用のままです。お店ごとの鍵が要るため、配る時に変えます。</p>
       </div>
     </div>
   </section>
@@ -191,8 +198,8 @@
     <h2><i>5</i>確かめていない事</h2>
     <div class="rows">
       <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
-      <div class="row"><div><h3>本物の iPhone と Android</h3><p>本物のスマホでも、パソコンの中のスマホでも動かしていません。アプリの組み立ても、今日はしていません。お店への提出（ストアの審査）もまだです。</p></div><span class="mark yet">未確認</span></div>
-      <div class="row"><div><h3>ブラウザ版</h3><p>今日は開いていません。README の記録では、Chrome で動かして確かめています。日本語の文字の形は、Google から読むと書いてあります。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物の iPhone と Android</h3><p>本物のスマホでも、パソコンの中のスマホでも動かしていません。直したあとのアプリの組み立ても、iPhone・Android・ブラウザのどれもしていません。控えに入れない設定や、本物の端末で保存に失敗した時の動きも見ていません。お店への提出（ストアの審査）もまだです。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>ブラウザ版</h3><p>直したあとも、今日は開いていません。2つの画面の直しも、テストの中だけで確かめました。README の記録では、Chrome で動かして確かめています。日本語の文字の形は、Google から読むと書いてあります。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>読み上げと、端末の日付の変更</h3><p>画面の読み上げは試していません。日付を進めると1日の上限をこえて押せる事は、README に書いてあります。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>本当のお店での使い心地</h3><p>実際のお店では使っていません。お客様が増えるかどうかも、測っていません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
@@ -206,7 +213,7 @@
       <li>自動テスト：<code>flutter test</code></li>
       <li>書き方の点検：<code>flutter analyze</code></li>
     </ul>
-    <p class="note">今日は Flutter 3.50.1 で流しました。鍵を探す台本と、問題を再現した小さなテストは手元の物で、このコードには入っていません。</p>
+    <p class="note">今日は Flutter 3.50.1 で流しました。鍵を探す台本と、画面の大きさを変えて開いた台本は手元の物で、このコードには入っていません。</p>
   </section>
 
 </main>

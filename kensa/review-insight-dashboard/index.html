@@ -90,11 +90,11 @@
 <main class="wrap">
 
   <div class="score" aria-label="結果のまとめ">
-    <div><strong>43<small>/ 43</small></strong><span>自動テスト通過</span></div>
+    <div><strong>94<small>/ 94</small></strong><span>自動テスト通過</span></div>
     <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
     <div><strong>0<small>件</small></strong><span>外の部品 2 個で見つかった弱点</span></div>
     <div><strong>14<small>/ 14</small></strong><span>開けたリンクと部品</span></div>
-    <div class="bad"><strong>17<small>件</small></strong><span>今回見つけた問題（中が4件、軽いが13件。まだ直していない）</span></div>
+    <div><strong>17<small>件</small></strong><span>今回見つけた問題（中が4件、軽いが13件。どれも同じ日に直して公開した）</span></div>
   </div>
 
   <section>
@@ -103,129 +103,151 @@
     <p>分け方は、決めた言葉が入っているかどうかです。AI は使っていません。</p>
     <p>公開中の口コミと商品名は、すべて架空です。本物のお店や購入者の物ではありません。</p>
     <div class="rows">
-      <div class="row"><div><h3>分けて数えるプログラム</h3><p>Python で 565 行。動かすのに、外の部品は要りません。</p></div></div>
-      <div class="row"><div><h3>結果を見る画面</h3><p>HTML・CSS・JavaScript で 1,174 行。グラフは Chart.js という外の部品で描きます。</p></div></div>
-      <div class="row"><div><h3>テスト</h3><p>2つ合わせて 390 行あります。</p></div></div>
+      <div class="row"><div><h3>分けて数えるプログラム</h3><p>Python で 669 行。動かすのに、外の部品は要りません。</p></div></div>
+      <div class="row"><div><h3>結果を見る画面</h3><p>HTML・CSS・JavaScript で 1,215 行。グラフは Chart.js という外の部品で描きます。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>2つ合わせて 581 行あります。</p></div></div>
     </div>
     <div class="links">
       <a href="https://neloqir-dev.github.io/review-insight-dashboard/">公開中の画面を見る</a>
       <a href="https://github.com/neloqir-dev/review-insight-dashboard">コードを見る</a>
     </div>
+    <p class="note">検査は、公開中のページと同じコードで始めました。そのあと、見つけた17件を直して公開しました。行の数とテストの数は、直したあとの物です。</p>
   </section>
 
   <section>
     <h2><i>2</i>検査の結果</h2>
     <p>どれも 2026年12月28日に実際に流した結果です。</p>
     <div class="rows">
-      <div class="row"><div><h3>分けて数える所のテスト</h3><p>32 個を流して 32 個が通過。種類の分け方、日付と星の読み方、連絡先を伏せる事、通知の文などを見ています。</p></div><span class="mark">32 / 32</span></div>
-      <div class="row"><div><h3>画面の集計のテスト</h3><p>11 個を流して 11 個が通過。画面の数が、プログラムの出した数と合う事も見ています。</p></div><span class="mark">11 / 11</span></div>
-      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>いちばん新しい結果は成功です。2026年11月30日、今のコードを送った時の物です。毎週の自動の集計も、直近の 3 回は成功しています。</p></div><span class="mark">成功</span></div>
-      <div class="row"><div><h3>見本の結果の作り直し</h3><p>架空の口コミから、結果の CSV を作り直しました。公開中の物と、1字も違いませんでした。</p></div><span class="mark">一致</span></div>
-      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>ソースのファイル 32 個と、6 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。32 個のうち画像 4 個は、絵の中の文字を見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>分けて数える所のテスト</h3><p>78 個を流して 78 個が通過。直す前は 32 個で、すべて通過でした。種類の分け方、日付と星の読み方、連絡先を伏せる事、通知の文などを見ています。</p></div><span class="mark">78 / 78</span></div>
+      <div class="row"><div><h3>画面の集計のテスト</h3><p>16 個を流して 16 個が通過。直す前は 11 個で、すべて通過でした。画面の数が、プログラムの出した数と合う事も見ています。</p></div><span class="mark">16 / 16</span></div>
+      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>直したあとのコード（変更の番号 9ae14df）で成功しました。中でも 78 個と 16 個が通過しています。</p><p>自動の集計も動き、成功しました。変わったのは集計した日時だけなので、直した決まりのとおり「変更なし」で終わりました。</p></div><span class="mark">成功</span></div>
+      <div class="row"><div><h3>見本の結果の作り直し</h3><p>架空の口コミから、結果の CSV を作り直しました。公開中の物と、1字も違いませんでした。直したあとも同じです。</p></div><span class="mark">一致</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>直したあとのソースのファイル 33 個と、7 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks）ではありません。33 個のうち画像 4 個は、絵の中の文字を見ていません。</p></div><span class="mark">0 件</span></div>
       <div class="row"><div><h3>外の部品の弱点</h3><p>画面の Chart.js 4.4.7 と、テスト用の pytest 9.2.0 を、弱点の一覧（OSV）で調べました。pytest は「8 以上」とだけ決めてあり、版は固定していません。調べたのは手元の版です。</p></div><span class="mark">0 件</span></div>
       <div class="row"><div><h3>画面に入れた文字のあつかい</h3><p>「分け方をためす」に命令の形の文を入れました。命令としては動かず、ただの文字として出ました。</p></div><span class="mark">通過</span></div>
-      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページと部品と画像の 10 個、GitHub、作品の一覧、文字の形、グラフの部品の、合わせて 14 か所が開けました。10 個は手元の物と同じ中身です。</p><p>http で開くと、守られた https へ送られます。グラフの部品は、すりかえを防ぐ印が本物と合いました。</p></div><span class="mark">14 / 14</span></div>
-      <div class="row"><div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで開きました。エラーは 0 件です。小さいボタンが 1 つ、1〜2字の落ちが 18 の文でありました（下の 3）。</p><p>手元では口コミのデータをじかに読めないため、同じデータを中に入れた写しで測りました。外の文字の形とグラフの部品は、止めて測っています。</p><p>月ごとの表は、幅 530 より狭いと、枠の中で横に動かして見る作りです。問題には数えていません。幅 320 だけ、画面が 9 横にずれました。グラフの部品を止めたためで、グラフの場所を外すと消えました。</p></div><span class="mark ng">問題 2 件</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページと部品と画像の 10 個、GitHub、作品の一覧、文字の形、グラフの部品の、合わせて 14 か所が開けました。10 個は手元の物と同じ中身です。</p><p>http で開くと、守られた https へ送られます。グラフの部品は、すりかえを防ぐ印が本物と合いました。</p><p>どれも、直した物を公開したあとに、もう一度確かめた結果です。</p></div><span class="mark">14 / 14</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>幅 320〜1920 の 166 とおりで開きました。エラーは 0 件です。はじめは、小さいボタンが 1 つ、1〜2字の落ちが 18 の文でありました（下の 3）。直したあとは、どちらも 0 件です。</p><p>台本は「3.9 / 5」の所も知らせますが、大きい字と小さい字が並ぶためで、落ちではありません。</p><p>手元では口コミのデータをじかに読めないため、同じデータを中に入れた写しで測りました。外の文字の形とグラフの部品は、止めて測っています。</p><p>月ごとの表は、幅 530 より狭いと、枠の中で横に動かして見る作りです。問題には数えていません。幅 320 だけ、画面が 9 横にずれました。グラフの部品を止めたためで、グラフの場所を外すと消えました。</p></div><span class="mark">直して 0 件</span></div>
     </div>
   </section>
 
   <section>
     <h2><i>3</i>見つけた問題と直し</h2>
     <h3>今回の検査で見つけた物</h3>
-    <p>17件とも、まだ直していません。テストがすべて通っていても、テストが見ていない所に残っていました。</p>
+    <p>17件とも、同じ日に直して公開しました。もとのテストはすべて通っていましたが、テストが見ていない所に問題が残っていました。足したテストの多くは、直す前のコードでは落ち、直したあとは通る事を確かめています。</p>
     <div class="cards">
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>本物の口コミが、公開用のフォルダに入る</h3>
         <p>説明のとおりに自分の口コミを分析すると、結果は <code>docs/data</code> に書かれます。ここは Git が記録する場所です。</p>
         <p>元の CSV は Git に入らない設定ですが、結果の CSV には本文がそのまま入ります。気づかず送ると、公開の場所では本文が見えてしまいます。</p>
         <p>README には、本物の口コミは非公開の場所で使うよう書いてあります。</p>
+        <p>直し：自分の口コミの結果は、Git が記録しない <code>output</code> に書く形に変えました。分析しても、Git から見える変化がない事を確かめました。</p>
+        <p>残り：GitHub の上で自動で集計する使い方では、今も結果を記録します。README のとおり、非公開の場所で使う必要があります。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>伏せられない電話番号がある</h3>
         <p>全角の数字、点や全角の空白で区切った番号、+81 で始まる番号は、そのまま結果に出ました。</p>
         <p>番号のすぐ後で改行し、次の行が数字で始まる時は、下4けたが残りました。逆に、10けたの注文番号の一部を電話番号とまちがえて伏せます。</p>
+        <p>直し：全角や点、+81 の書き方も伏せます。けた数を見て、注文番号とのまちがいも減らしました。</p>
+        <p>残り：0 から始まる10けたの注文番号は、今も電話番号として伏せます。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>ありえない日付が1つあると、全部止まる</h3>
         <p>「2月30日」のような日付が、いちばん新しい日付になった時に起きます。集計が止まり、結果は1つも出ません。</p>
         <p>README では、読めない行は飛ばして止まらないと説明しています。</p>
+        <p>直し：ありえない日付の行は飛ばし、飛ばした数を記録に残します。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>口コミの文が、表計算の式になりうる</h3>
         <p>「=」で始まる口コミを、そのまま CSV に書き出します。Excel で開くと、式として読まれるおそれがあります。</p>
         <p>書き出された中身までを確かめました。Excel では開いていません。</p>
+        <p>直し：「=」「+」「-」「@」で始まる文は、先頭に「'」を付けて書き出します。数だけの物は、そのままです。画面では「'」を外して見せます。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>メールの前後の文まで消える</h3>
         <p>「アドレスに送ったが返信がない」のように文が続くと、くっついた日本語まで一緒に伏せます。大事な不満の文が、読めなくなる事があります。</p>
+        <p>直し：アドレスに使う文字だけを伏せます。前後の日本語は残ります。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>読みまちがえる星の書き方がある</h3>
         <p>「★4」「★★★★☆(4)」は、星なしになります。「5点満点中2点」は、星5になります。知らせは出ません。</p>
+        <p>直し：これらの書き方を読めるようにしました。5点満点でない評価は、星なしにします。読めなかった数は、記録に残します。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>月から始まる日付を読みまちがえる</h3>
         <p>「1/5/2026 12:30」は、12月30日になりました。時刻がない「1/5/2026」は、読めない行として飛ばします。</p>
+        <p>直し：どちらが月か決められないので、読まずに飛ばします。README に、年・月・日の順で書くよう足しました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>改行でつながる言葉がある</h3>
         <p>1件の口コミの中に改行があると、前後の文字がすき間なくつながります。元の区切りは残りません。</p>
+        <p>直し：改行の所に空白を残します。電話番号の下4けたが残る問題も、これで直りました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>同じ画面で、割合が1%ずれる事がある</h3>
         <p>8件のうち1件が不満の時、まとめの文は 12%、上の数字は 13% になります。はしたの丸め方が、2つのプログラムで違うためです。今の見本の数では起きていません。</p>
+        <p>直し：丸め方を、どちらも四捨五入にそろえました。200件までのすべての組み合わせで確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>伏せた印の文字に、色が付く</h3>
         <p>「(連絡先を伏せました)」の「連絡」が、「対応・サポート」の言葉として印が付きます。その種類に入っていない口コミでも付きます。</p>
+        <p>直し：伏せた印の中は、言葉をさがす所から外しました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>決まりを変えても、画面に出ない事がある</h3>
         <p>言葉を足しても、口コミの分かれ方が変わらない時は、GitHub の自動の集計が「変更なし」とします。画面の「分け方の決まり」は、古いままです。</p>
         <p>手元の写しで、同じ手順をまねて確かめました。</p>
+        <p>直し：決まりが変わった時も保存します。集計した日時だけが変わった時は、今までどおり保存しません。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>通知先の書きまちがいが、記録に出る</h3>
         <p>通知先の URL の始めの https:// を忘れると、URL がそのまま実行の記録に出ます。通知先の URL は、合言葉と同じあつかいの物です。</p>
         <p>にせの URL で確かめました。外へは送っていません。</p>
+        <p>直し：https:// で始まらない時は、送らずに、理由だけを記録に残します。ほかのエラーでも、URL は出しません。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>はじめの言葉の表に、まぎらわしい物がある</h3>
         <p>「品質が高い」は、「価格」にも入ります。星のない口コミでは、「間違いない商品」が不満になります。「違い」という字を含むためです。</p>
         <p>文の意味を読めない事は README に書いてあります。言葉の表は、自分で変えられます。</p>
+        <p>直し：数えない言い回しを、設定に書けるようにしました。「品質が高い」「間違いない」などを、はじめから入れています。</p>
+        <p>残り：文の意味は読めないので、ほかの言い回しでは今も起きます。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">幅の点検で確認</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">幅の点検で確認</span>
         <h3>CSV を保存するボタンが、少し小さい</h3>
-        <p>高さは 40 で、目安の 44 に足りません。どの幅でも同じです。README には、高さを 40 にそろえたと書いてあります。</p>
+        <p>高さは 40 で、目安の 44 に足りません。どの幅でも同じです。README には、高さを 40 にそろえたと書いていました。</p>
+        <p>直し：高さを 44 にしました。README の説明も合わせました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">幅の点検で確認</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">幅の点検で確認</span>
         <h3>文の終わりに1〜2字だけ落ちる</h3>
         <p>口コミの本文も入れて、18 の文で起きました。いちばん多い文は、166 とおりのうち 12 とおりです。</p>
+        <p>直し：言葉の切れ目で行を分ける決まりを付けました。文は変えていません。Chrome では 0 になりました。</p>
+        <p>残り：この決まりを知らないブラウザでは、まだ落ちる事があります。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">コードを読んで確認</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">コードを読んで確認</span>
         <h3>外から読む物の説明が、ページにない</h3>
         <p>文字の形は Google から、グラフの部品は jsDelivr から読みます。開いた事はそこへ伝わりますが、その説明がありません。口コミの文は送りません。</p>
+        <p>直し：ページの下に説明を書きました。文字の形とグラフの部品は、今も外から読んでいます。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">コードを読んで確認</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">コードを読んで確認</span>
         <h3>「動きを減らす」設定を見ていない</h3>
         <p>棒や種類の名前を押すと、画面がなめらかに動きます。端末で動きを減らす設定にしていても、同じように動きます。</p>
+        <p>直し：この設定の時は、すぐに移る形にしました。Chrome で、設定のある時とない時の両方を確かめました。</p>
       </div>
     </div>
     <h3>作っている途中に見つけて直した物</h3>
@@ -244,14 +266,14 @@
       <div class="card">
         <span class="tag">スマホ</span>
         <h3>押す部品の高さが足りなかった</h3>
-        <p>スマートフォンでの高さを直しました。CSV のボタンは、今日の点検でまだ 40 でした。</p>
+        <p>スマートフォンでの高さを直しました。CSV のボタンが残っていたので、今日直しました。</p>
       </div>
     </div>
   </section>
 
   <section>
     <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
-    <p>コードとテストは AI（Claude）が書きました。変更の記録 6 回すべてに、Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録 7 回すべてに、Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
   </section>
 
   <section>
@@ -260,8 +282,8 @@
       <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>本物の口コミでの当たりぐあい</h3><p>試したのは架空の口コミだけです。本物の口コミを、どれだけ正しく分けられるかは測っていません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>Slack と Discord への通知</h3><p>本物の通知先には送っていません。テストは、にせの送り先で確かめています。</p></div><span class="mark yet">未確認</span></div>
-      <div class="row"><div><h3>Excel での見え方</h3><p>書き出した CSV を、本物の Excel では開いていません。</p></div><span class="mark yet">未確認</span></div>
-      <div class="row"><div><h3>外の部品も読んだ時の画面</h3><p>グラフの絵と、本当の文字の形での幅は、今日は見ていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Excel での見え方</h3><p>書き出した CSV を、本物の Excel では開いていません。「'」を付けた文の見え方も、未確認です。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>公開中の画面を動かす事</h3><p>公開中のページは、中身が手元と同じ事までを見ました。画面の動きは、手元の写しで確かめています。グラフの絵と、本当の文字の形での幅は、今日は見ていません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>ボタンと入力欄の大きさ</h3><p>すべての幅で測ったのは、リンクだけです。README には、パソコンでは 32〜40 の高さにしたと書いてあります。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>たくさんの口コミ</h3><p>見本は 438 件です。何万件もある時の速さは、測っていません。</p></div><span class="mark yet">未確認</span></div>

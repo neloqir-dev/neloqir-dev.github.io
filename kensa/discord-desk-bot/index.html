@@ -90,10 +90,10 @@
 <main class="wrap">
 
   <div class="score" aria-label="結果のまとめ">
-    <div><strong>47<small>/ 47</small></strong><span>自動テスト通過</span></div>
+    <div><strong>57<small>/ 57</small></strong><span>自動テスト通過</span></div>
     <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
     <div><strong>0<small>件</small></strong><span>外の部品 3 個で、知られている弱点</span></div>
-    <div class="bad"><strong>11<small>件</small></strong><span>今回見つけた問題（重いが1件、中が2件、軽いが8件。うち重い1件は同じ日に直して公開した）</span></div>
+    <div><strong>11<small>件</small></strong><span>今回見つけた問題（重いが1件、中が2件、軽いが8件。どれも同じ日に直して公開した）</span></div>
   </div>
 
   <section>
@@ -101,8 +101,8 @@
     <p>Discord は、仲間で使うチャットのサービスです。この BOT は、メンバーの問い合わせを番号つきで運営に届けます。運営は、ボタンで「受け持つ」「解決にする」を選びます。毎週決まった時刻のお知らせも送ります。</p>
     <p>サークル・人・ID は、すべて架空です。本物の Discord には、一度もつないでいません。送る所は「記録だけ」の代役で動かしています。</p>
     <div class="rows">
-      <div class="row"><div><h3>BOT のコード</h3><p>TypeScript で 1,118 行です。動かす時に要る外の部品はありません。</p></div></div>
-      <div class="row"><div><h3>テスト</h3><p>手伝いのコードも入れて 604 行あります。</p></div></div>
+      <div class="row"><div><h3>BOT のコード</h3><p>TypeScript で 1,136 行です。動かす時に要る外の部品はありません。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>手伝いのコードも入れて 756 行あります。</p></div></div>
       <div class="row"><div><h3>デモのページ</h3><p>BOT を手元で動かした 13 のやりとりの記録を、順に見せるページです。</p></div></div>
     </div>
     <div class="links">
@@ -113,20 +113,20 @@
 
   <section>
     <h2><i>2</i>検査の結果</h2>
-    <p>どれも 2026年12月28日に実際に流した結果です。自動テストの数は、重い1件を直したあとの物です。</p>
+    <p>どれも 2026年12月28日に実際に流した結果です。自動テストの数は、11 件を直したあとの物です。</p>
     <div class="rows">
-      <div class="row"><div><h3>自動テスト</h3><p>47 個を流して 47 個が通過。直す前は 44 個で、すべて通過でした。にせの署名を断る、運営でない人のボタンを断る、同じお知らせを二度送らない、などを見ています。書き方の誤りを探す検査（型の検査）も、誤り 0 でした。</p><p>Discord の代わりに、その場で作った鍵と代役を使っています。直して公開したあと、GitHub の上の自動テストも成功しました。</p></div><span class="mark">47 / 47</span></div>
-      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 35 個と、変更の記録 1 回分を探しました。形が似た所が 3 つのファイルにありましたが、どれも「デモでは使わない」と書いた見本の文字でした。自分で書いた決まりで、gitleaks などの専用の道具ではありません。画像 4 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>自動テスト</h3><p>57 個を流して 57 個が通過。直す前は 44 個で、すべて通過でした。にせの署名を断る、運営でない人のボタンを断る、同じお知らせを二度送らない、などを見ています。書き方の誤りを探す検査（型の検査）も、誤り 0 でした。</p><p>Discord の代わりに、その場で作った鍵と代役を使っています。11 件を直して公開したあと、GitHub の上の自動テストも成功しました。</p></div><span class="mark">57 / 57</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>直したあとの文字のファイル 36 個と、変更の記録 3 回分を探しました。形が似た所が 3 つのファイルにありましたが、どれも「デモでは使わない」と書いた見本の文字でした。自分で書いた決まりで、gitleaks などの専用の道具ではありません。画像 4 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
       <div class="row"><div><h3>外の部品</h3><p>作る時だけ使う部品が 3 個あります。typescript 6.0.3、@types/node 26.6.11、undici-types 8.9.0 です。弱点の一覧（OSV）に問い合わせ、どれも 0 件でした。</p></div><span class="mark">弱点 0 件</span></div>
-      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページと部品の 9 個のファイルがすべて開け、手元の物と同じ中身でした。直して公開したあとにも、もう一度確かめました。http で開くと、守られた https へ送られます。ほかのサイトから読む物はありません。</p></div><span class="mark">9 / 9</span></div>
-      <div class="row"><div><h3>画面の幅</h3><p>デモの1番目の画面を、幅 320〜1920 の 166 とおりで開きました。ページが横にずれて動く事はなく、エラーも 0 件です。文の落ちと小さい字がありました（下の 3）。</p><p>台本は「はみ出し」も知らせました。せまい画面で横に動かして選ぶ、順番の帯の中です。わざとそう作った所なので、問題に数えていません。</p><p>13 の画面すべても、9 とおりの幅で開きました。帯のほかに、はみ出す物はありませんでした。</p></div><span class="mark ng">問題あり</span></div>
-      <div class="row"><div><h3>失敗した時と、数の端</h3><p>コードを読み、小さな台本で動かしました。送信の失敗、時刻のすぐあと、長い文、絵文字、二重のリクエストで、問題が出ました。送信の失敗は、直しました（下の 3）。</p></div><span class="mark ng">問題あり</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページと部品の 9 個のファイルがすべて開け、手元の物と同じ中身でした。11 件を直して公開したあとにも、もう一度確かめました。http で開くと、守られた https へ送られます。ほかのサイトから読む物はありません。</p></div><span class="mark">9 / 9</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>デモの1番目の画面を、幅 320〜1920 の 166 とおりで開きました。ページが横にずれて動く事はなく、エラーも 0 件です。はじめは文の落ちと小さい字がありました（下の 3）。直したあとは、どちらも 0 件です。</p><p>台本は「はみ出し」も知らせました。せまい画面で横に動かして選ぶ、順番の帯の中です。わざとそう作った所なので、問題に数えていません。</p><p>直したあと、13 の画面すべてを、幅 320〜1920 の 81 とおりでも開きました。文の落ちと小さい字は、どれも 0 件でした。</p></div><span class="mark">直して 0 件</span></div>
+      <div class="row"><div><h3>失敗した時と、数の端</h3><p>コードを読み、小さな台本で動かしました。送信の失敗、時刻のすぐあと、長い文、絵文字、二重のリクエストで、問題が出ました。どれも直し、足したテストで確かめました（下の 3）。</p></div><span class="mark">直した</span></div>
     </div>
   </section>
 
   <section>
     <h2><i>3</i>見つけた問題と直し</h2>
-    <p>今回の検査で 11 件見つけました。重い1件は、同じ日に直して公開しました。残りの 10 件は、まだ直していません。</p>
+    <p>今回の検査で 11 件見つけました。11 件とも、同じ日に直して公開しました。</p>
     <div class="cards">
       <div class="card red">
         <span class="tag r">重い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
@@ -137,62 +137,75 @@
         <p>残り：自動では送り直しません。本人が、もう一度書いて送ります。2秒で終わらない時は「届いたか、確かめられませんでした」と返すので、同じ問い合わせが2つ届く事があります。（src/handler.ts の submitContact と deliver）</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>足したばかりのお知らせが、すぐ送られる</h3>
-        <p>時刻を過ぎて30分以内に、その時刻のお知らせを足すと起きます。返事は「次は来週」なのに、次の定期の実行で今週の分が送られます。</p>
+        <p>時刻を過ぎて30分以内に、その時刻のお知らせを足すと起きました。返事は「次は来週」なのに、次の定期の実行で今週の分が送られました。</p>
         <p>火曜の 18:30 に「毎週火曜 18:25」を足して、再現しました。（src/handler.ts の runDue、src/schedule.ts の dueSlot）</p>
+        <p>直し：足した時に過ぎていた回は「すんだ」と印を付け、次の週から送ります。足したテストで確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>問い合わせの本文が、だれでも読めるファイルに残る</h3>
         <p>「記録だけ」の時に書く sent.jsonl は、同じパソコンを使うほかの人も読める設定（644）でした。中には問い合わせの本文が入ります。</p>
         <p>もう1つのファイル desk.json は、本人だけが読める設定です。（src/sender.ts の RecordingSender）</p>
+        <p>直し：sent.jsonl も、本人だけが読める設定（600）にしました。前からあるファイルも、次に書く時に直ります。足したテストで確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>改行がとても多い問い合わせは、長さの上限をこえる</h3>
         <p>Discord の1つのメッセージは 2000 字までです。行ごとに引用の印を足すため、1000字で改行が 480 個ある本文では 2032 字になりました。</p>
-        <p>本物の Discord へは送っていません。断られれば、本人に「まだ届いていません」と返ります。同じ文を送り直しても、届きません。（src/tickets.ts の staffMessage）</p>
+        <p>断られる長さなので、同じ文を送り直しても、届かないはずでした。（src/tickets.ts の staffMessage）</p>
+        <p>直し：上限をこえる時だけ、引用の印を1つにまとめ、本文を最後に置きます。中身は切りません。改行が 499 個ある本文で、2000 字に収まる事をテストで確かめました。</p>
+        <p>残り：本物の Discord での見え方と、絵文字の数え方は、確かめていません。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>ボタンの返事に「通知を飛ばさない」設定がない</h3>
         <p>新しく送るメッセージには付いています。ボタンを押して書きかえる時の返事には、付いていませんでした。</p>
-        <p>本文に @everyone があっても、そのまま返します。本当に通知が飛ぶかは、確かめていません。（src/handler.ts の ticketButton）</p>
+        <p>本文に @everyone があっても、そのまま返していました。本当に通知が飛ぶかは、確かめていません。（src/handler.ts の ticketButton）</p>
+        <p>直し：ボタンの返事にも、同じ設定を付けました。足したテストで確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>絵文字の多いお知らせが、だまって短くなる</h3>
-        <p>絵文字 600 個の本文が、500 個に切られて保存されました。切った事は知らせません。</p>
-        <p>一覧でも、切れ目に絵文字が当たると、文字がこわれます。（src/handler.ts の notice）</p>
+        <p>絵文字 600 個の本文が、500 個に切られて保存されました。切った事は知らせませんでした。</p>
+        <p>一覧でも、切れ目に絵文字が当たると、文字がこわれました。（src/handler.ts の notice）</p>
+        <p>直し：絵文字も1字と数え、1000 字まで受け取ります。長い時は切らずに断り、今の字数を知らせます。一覧の文字も、こわれなくなりました。足したテストで確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>同じリクエストを2回受けると、2件になる</h3>
-        <p>5分以内なら、同じ署名のリクエストをもう一度受け取ります。2回送ると、問い合わせが2件できました。</p>
+        <p>5分以内なら、同じ署名のリクエストをもう一度受け取っていました。2回送ると、問い合わせが2件できました。</p>
         <p>送れるのは、Discord の署名が付いた物だけです。（src/server.ts、src/verify.ts）</p>
+        <p>直し：同じリクエストがまた届いたら、処理をせず、前と同じ返事をします。同時に2つ届いた時も、1件だけになる事をテストで確かめました。</p>
+        <p>残り：覚えているのは、BOT が動いている間だけです。動かし直した直後は、防げません。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">読んで確認</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">読んで確認</span>
         <h3>運用の手順の例が、自分の決まりと合わない</h3>
-        <p>運用の手順は「トークンをファイルに書かない」と言いながら、定期の実行の例では、設定の行にトークンを書く形です。（運用の手順.md）</p>
-        <p>README にも「公開していません」という古い文がありました。こちらは直しました。</p>
+        <p>運用の手順は「トークンをファイルに書かない」と言いながら、定期の実行の例では、設定の行にトークンを書く形でした。（運用の手順.md）</p>
+        <p>README にも「公開していません」という古い文がありました。こちらも直しました。</p>
+        <p>直し：トークンは、作品の外に置く「自分だけが読めるファイル」に入れる手順に変えました。定期の実行の行には書きません。その読み方で設定が届く事を、テストで確かめました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>デモのページの押す所と字が小さい</h3>
-        <p>「前へ」「次へ」は高さ 38〜40、「JSON を見る」は 22 でした。目安は 44 です。順番のボタンも、低い所で 38 です。</p>
-        <p>「HTTP 200」などの札の字は 11 で、目安の 12 より小さいです。（docs/style.css）</p>
+        <p>「前へ」「次へ」は高さ 38〜40、「JSON を見る」は 22 でした。目安は 44 です。順番のボタンも、低い所で 38 でした。</p>
+        <p>「HTTP 200」などの札の字は 11 で、目安の 12 より小さい物でした。（docs/style.css）</p>
+        <p>直し：3つとも、低い所で 44 にしました。札の字は 12 にしました。画面に出さない Chrome で、13 の画面を測りました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>文の終わりに1〜2字だけ落ちる</h3>
         <p>デモのページの 8 か所で、どこかの幅で起きました。多い所では、166 とおりのうち 47 とおりです。（docs/index.html、docs/style.css）</p>
+        <p>直し：言葉の切れ目で行を分け、最後の行が短くならない決まりを付けました。文は変えていません。Chrome では 0 になりました。</p>
+        <p>残り：この決まりを知らないブラウザでは、まだ落ちる事があります。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">動かして再現</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">動かして再現</span>
         <h3>おかしな番号のリンクで、中身が出ない</h3>
-        <p>デモのページの番号に 1.5 のような数を付けて開くと、エラーになります。やりとりの欄が空のままでした。（docs/app.js）</p>
+        <p>デモのページの番号に 1.5 のような数を付けて開くと、エラーになりました。やりとりの欄が空のままでした。（docs/app.js）</p>
+        <p>直し：おかしな番号の時は、1番目のやりとりを出します。足したテストで確かめました。</p>
       </div>
     </div>
   </section>

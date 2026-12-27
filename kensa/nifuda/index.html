@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>検査の記録｜ファイルを直接送るアプリ Nifuda</title>
+<style>
+  :root { --ink:#0b0b0b; --paper:#fff; --red:#d6001c; --line:#d9d9d9; --soft:#f4f4f4; --mute:#595959; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; overflow-wrap:anywhere; word-break:auto-phrase; text-wrap:pretty; }
+  .wrap { max-width:920px; margin:auto; padding:0 clamp(16px,4vw,40px); }
+  a { color:inherit; text-underline-offset:3px; }
+  a:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+
+  header { background:var(--ink); color:#fff; padding:clamp(36px,7vw,72px) 0 clamp(32px,6vw,56px); }
+  .kind { margin:0 0 14px; font-size:14px; letter-spacing:.18em; color:#fff; }
+  .kind::before { content:""; display:inline-block; width:10px; height:10px; background:var(--red); margin-right:10px; }
+  h1 { margin:0; font-size:clamp(34px,8.4vw,68px); line-height:1.15; font-weight:800; letter-spacing:.01em; }
+  .lead { margin:20px 0 0; max-width:34em; font-size:clamp(16px,2.2vw,18px); color:#e6e6e6; }
+  .facts { margin:28px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:#3a3a3a; border:1px solid #3a3a3a; }
+  .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
+  .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
+
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
+  .score .bad { border-top-color:var(--red); }
+  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
+  .score .bad strong { color:var(--red); }
+  .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
+
+  section { padding:clamp(36px,6vw,60px) 0 0; }
+  h2 { margin:0 0 6px; font-size:clamp(22px,3.6vw,28px); line-height:1.4; font-weight:800; }
+  h2 i { font-style:normal; color:var(--red); margin-right:10px; font-variant-numeric:tabular-nums; }
+  h3 { margin:28px 0 8px; font-size:17px; line-height:1.5; }
+  p { margin:10px 0; }
+  .note { color:var(--mute); font-size:14px; line-height:1.75; }
+
+  .rows { margin:18px 0 0; border-top:1px solid var(--ink); }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 108px; gap:6px 20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .row h3 { margin:0; font-size:16px; }
+  .row p { margin:4px 0 0; font-size:14px; line-height:1.75; color:#333; }
+  .mark { justify-self:end; align-self:start; min-width:108px; text-align:center; padding:5px 8px; font-size:14px; font-weight:700; line-height:1.5; border:2px solid var(--ink); }
+  .mark.ng { border-color:var(--red); background:var(--red); color:#fff; }
+  .mark.yet { border-style:dashed; font-weight:600; }
+  @media (max-width:520px) { .row { grid-template-columns:1fr; } .mark { justify-self:start; } }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .card { border:1px solid var(--ink); padding:18px 18px 16px; }
+  .card.red { border:2px solid var(--red); }
+  .card h3 { margin:0 0 6px; font-size:16px; }
+  .card p { margin:6px 0 0; font-size:14px; line-height:1.75; }
+  .tag { display:inline-block; margin:0 6px 6px 0; padding:1px 8px; font-size:12px; font-weight:700; border:1px solid var(--ink); }
+  .tag.r { background:var(--red); border-color:var(--red); color:#fff; }
+
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:18px; }
+  .two > div { background:var(--soft); padding:18px 20px; }
+  .two .ai { background:var(--ink); color:#fff; }
+  .two h3 { margin:0 0 8px; font-size:16px; }
+  ul { margin:8px 0 0; padding-left:1.3em; }
+  li { margin:6px 0; font-size:15px; line-height:1.75; }
+  code { font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace; background:var(--soft); padding:2px 6px; word-break:break-all; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .links a { display:inline-flex; align-items:center; min-height:48px; padding:8px 20px; border:2px solid var(--ink); font-weight:700; text-decoration:none; }
+  .links a:hover { background:var(--ink); color:#fff; }
+
+  footer { margin-top:clamp(48px,8vw,80px); background:var(--ink); color:#fff; padding:32px 0 40px; font-size:14px; line-height:1.8; }
+  footer a { display:inline-block; padding:10px 0; }
+  @media print { header, footer, .two .ai { background:#fff !important; color:#000 !important; } .facts li { background:#fff; color:#000; } .facts b, .lead { color:#333; } section { break-inside:avoid; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kind">検査の記録</p>
+    <h1>ファイルを直接送るアプリ</h1>
+    <p class="lead">AI（Claude）と作ったアプリ「Nifuda」を、どう確かめたかの記録です。良かった所だけでなく、見つけた問題と、まだ確かめていない事も書いています。</p>
+    <ul class="facts">
+      <li><b>検査した日</b>2026年12月28日</li>
+      <li><b>検査した物</b>公開中のコードの、送り受けの部分が中心</li>
+      <li><b>題材</b>自分で企画したアプリ（お客さんの仕事ではない）</li>
+      <li><b>検査した人</b>作った本人（Neloqir Labs と Claude）</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="score" aria-label="結果のまとめ">
+    <div><strong>19<small>/ 20</small></strong><span>手元の Mac で通った自動テスト。残る1個は外につなぐ物で、GitHub の上で通った</span></div>
+    <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
+    <div><strong>8<small>/ 8</small></strong><span>開けたリンクと配布ファイル</span></div>
+    <div class="bad"><strong>10<small>件</small></strong><span>今回見つけた問題（重いが2件、中が3件、軽いが5件。うち9件は、同じ日にコードを直した。配布中の 0.1.1 には、まだ入っていない）</span></div>
+  </div>
+
+  <section>
+    <h2><i>1</i>何を作ったか</h2>
+    <p>パソコンやスマホの間で、ファイルを直接送るアプリです。同じ Wi‑Fi の端末は、自動で一覧に出ます。離れた相手には「共有コード」を使って送ります。</p>
+    <p>届いた時は毎回、受け取るかどうかを尋ねます。窓を閉じるとアプリは終わり、裏で動き続けません。会員登録は要りません。</p>
+    <div class="rows">
+      <div class="row"><div><h3>作り</h3><p>送り受けの部分は Rust という言語で、画面は HTML・CSS・JavaScript で作っています。通信には iroh、アプリの枠には Tauri という、公開されている部品を使っています。</p></div></div>
+      <div class="row"><div><h3>配っている物</h3><p>Windows・macOS・Ubuntu・Android 用のファイルを、GitHub で配っています。iPhone 用は、配るファイルがありません。</p></div></div>
+    </div>
+    <div class="links">
+      <a href="https://github.com/neloqir-dev/nifuda/releases/tag/v0.1.1">配布のページを見る</a>
+      <a href="https://github.com/neloqir-dev/nifuda">コードを見る</a>
+    </div>
+    <p><strong>配布中の 0.1.1 には、今日の直しが入っていません。</strong>直しはコードにだけ入れました。配るファイルに入るのは、次の版からです。</p>
+    <p class="note">ブラウザで試せる見本のページは、ありません。</p>
+  </section>
+
+  <section>
+    <h2><i>2</i>検査の結果</h2>
+    <p>どれも 2026年12月28日に調べた結果です。前に流れた物は、その日付を書いています。</p>
+    <div class="rows">
+      <div class="row"><div><h3>自動テスト（手元の Mac）</h3><p>20 個のうち 19 個を流し、19 個とも通過しました。直す前は 7 個で、直しに合わせて 13 個を足しました。1台の Mac の中で2台分を動かし、本当に送って受け取ります。中身が同じ事、断れる事、前からあるファイルを上書きしない事、送る側が閉じたら書きかけを残さない事などを見ています。</p><p>残る1個は、共有コードで送るテストです。外の中継サーバーにつなぐため、手元では流していません。GitHub の上では通りました。流した 19 個も、外の中継へのつなぎを止めた状態で動かしました。</p></div><span class="mark">19 / 19</span></div>
+      <div class="row"><div><h3>GitHub の上の自動テスト</h3><p>9件の直しをすべて入れたコード（ec27738）で、Windows・Ubuntu・Mac・Android の4つとも成功しました。</p><p>Windows と Ubuntu では、Mac だけのテスト1個を除く 19 個が通過。共有コードで送るテストも入っています。Mac では、近くの端末を探す9個を飛ばし、11 個が通過しました。Android は、アプリを作れる事だけを見ています。</p><p>1回目の直し（3件分）の時は、Mac だけ GitHub の機械が割り当てられず、取り消しになりました。その回の Mac の結果はありません。</p></div><span class="mark">成功</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 75 個と、7 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、gitleaks などの専用の道具ではありません。画像など 84 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>外の部品</h3><p>直接使っている 20 個の名前と版を、弱点の一覧（OSV）に問い合わせました。19 個は 0 件、1 個に 3 件ありました（下の 3）。その部品が使う部品までは調べていません。</p></div><span class="mark ng">3 件</span></div>
+      <div class="row"><div><h3>公開中の物（読むだけで確認）</h3><p>公開中のコードのうち、送り受け・アプリ・画面の部分と説明の 15 個のファイルが、直した手元の物と同じ中身でした。</p><p>コードのページ、配布のページ、配布ファイル 4 個、説明の中のリンク 2 本の、合わせて 8 か所が開けました。配布ファイルは、ある事だけを見ました。中身は開いていません。</p></div><span class="mark">8 / 8</span></div>
+      <div class="row"><div><h3>相手から届く名前のあつかい</h3><p>保存先の外に書かせるような名前は、安全な名前に直します。これはテストで確かめています。画面では、届いた名前をただの文字として出します。こちらはコードを読んで確かめました。</p></div><span class="mark">外に書かない</span></div>
+      <div class="row"><div><h3>直した画面の表示</h3><p>画面の部分だけを、見えない Chrome で開きました。幅 360・960・1280 で、新しい知らせとボタンが出る事を見ました。アプリ全体は、Mac で組み立てが通る所までです。起動はしていません。</p></div><span class="mark">表示した</span></div>
+      <div class="row"><div><h3>テストが見ていない動き</h3><p>小さな台本を 7 本作り、手元の Mac で送り受けを試しました。名前が同じ、名前が長い、同時に届く、途中で止める、などです。ここで見つかった問題は、同じ日に直しました（下の 3）。</p></div><span class="mark">直した</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>3</i>見つけた問題と直し</h2>
+    <h3>今回の検査で見つけた物</h3>
+    <p>10件のうち9件は、同じ日にコードを直しました。<strong>配布中の 0.1.1 では、この9件がまだ起きます。</strong>残る1件は、使っている部品の弱点です。「再現した」は、台本で本当に起きた物です。</p>
+    <div class="cards">
+      <div class="card red">
+        <span class="tag r">重い</span><span class="tag">直してコードを公開</span><span class="tag">配布は次の版から</span><span class="tag">再現した</span>
+        <h3>同時に受け取ると、片方が消える</h3>
+        <p>2人から同時に受け取り、どちらにも同じ名前のファイルがあると、あとの物が先の物を上書きする事がありました。試すと、2人が送った report.txt は1つしか残りませんでした。送った2人には、どちらも「保存した」と伝わりました。</p>
+        <p>原因：保存する名前を、受け取り始める時に決めていました。書き終わる時に、もう一度確かめていませんでした。</p>
+        <p>直し：書く直前に、空いている名前を取る形に変えました。取った名前は、ほかの受け取りには使えません。書き終わる時にも、もう一度確かめます。</p>
+        <p>2人から同時に受け取るテストを足しました。直す前は落ち、直したあとは2つとも残ります。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">重い</span><span class="tag">直してコードを公開</span><span class="tag">配布は次の版から</span><span class="tag">一部を再現</span>
+        <h3>Android で、同じ名前の2つ目が見えない</h3>
+        <p>別々のフォルダから同じ名前のファイルを2つ送ると、2つ目が「ダウンロード」へ移りませんでした。アプリの中に残り、使う人からは見えません。それでも画面は「保存しました」と出ます。</p>
+        <p>移す物の一覧に1つしか入らない所は、Mac で再現しました。Android での動きは、コードを読んだだけです。</p>
+        <p>直し：できたファイルを、1つずつすべて一覧に入れる形に変えました。Mac でのテストを足し、直す前は落ち、直したあとは通る事を確かめました。</p>
+        <p>残り：Android で本当に移る事は、未確認です。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">直してコードを公開</span><span class="tag">配布は次の版から</span><span class="tag">再現した</span>
+        <h3>大文字と小文字だけ違う名前が消える</h3>
+        <p>Memo.txt と memo.txt を一度に Mac へ送ると、あとの1つしか残りませんでした。両方の端末に、成功と出ました。Linux から送る時に起きやすい形です。</p>
+        <p>直し：1つ目の問題と同じ直しで、直りました。2つ目は「memo (2).txt」のような名前で残ります。これもテストを足し、直す前は落ちる事を確かめました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">直してコードを公開</span><span class="tag">配布は次の版から</span><span class="tag">再現した</span>
+        <h3>長い日本語の名前で、種類の印が消える</h3>
+        <p>名前が 200 バイトをこえると、終わりを切っていました。日本語だと 66 字ほどです。このとき「.pdf」などの印も切れるので、押しても開けないファイルになりました。</p>
+        <p>直し：名前の前のほうだけを縮め、「.pdf」などの印は残します。足したテストで確かめました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">中</span><span class="tag">直してコードを公開</span><span class="tag">配布は次の版から</span><span class="tag">再現した</span>
+        <h3>受け取りの申し込みに、数の制限がない</h3>
+        <p>1台から続けて 100 件を申し込むと、100 件とも受け取る側に届きました。同じ Wi‑Fi の人や、共有コードを知っている人なら、画面を申し込みで埋められました。</p>
+        <p>直し：まだ答えていない申し込みは、1台から5件、全部で20件までにしました。こえた分は、送る側に「少し待ってから」と出ます。1台から8件を申し込み、5件だけ届く事をテストで確かめました。全部で20件の方は、テストしていません。</p>
+        <p>残り：相手を止める機能と、共有コードを作り直す機能は、今もありません。作りを大きく変えるので、今回は入れていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">直してコードを公開</span><span class="tag">配布は次の版から</span><span class="tag">再現した</span>
+        <h3>途中で止めると、届いた分だけ残る</h3>
+        <p>2つのうち1つ目が届いた所で止めると、1つ目は保存先に残ります。画面は「取り消しました」とだけ出て、残った物を知らせませんでした。</p>
+        <p>直し：先に届いた数を「先に届いた2件は、保存先に残っています」のように知らせます。パソコンでは、保存先を開くボタンも出ます。数が合う事は、テストで確かめました。</p>
+        <p>残り：Android では知らせません。止めた時に届いていた分は、アプリの中に残ったままです。本物で確かめられないので、入れていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">直してコードを公開</span><span class="tag">配布は次の版から</span><span class="tag">再現した</span>
+        <h3>フォルダの形が変わる事がある</h3>
+        <p>同じ名前のフォルダを2つ送ると、1つに混ざりました。空のフォルダは送られませんでした。どちらも、画面では知らせませんでした。</p>
+        <p>直し：2つ目のフォルダに「写真 (2)」のような番号を付け、空のフォルダも送る形にしました。テストで確かめました。</p>
+        <p>残り：空のフォルダが届くのは、両方の端末が新しい版の時だけです。空のフォルダだけを送る事はできません。Android では、空のフォルダは「ダウンロード」へ移りません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">直してコードを公開</span><span class="tag">配布は次の版から</span><span class="tag">再現した</span>
+        <h3>種類をごまかした名前を、そのまま通す</h3>
+        <p>文字の向きを変える特別な文字を、名前から取りのぞいていませんでした。危ないファイルを、書類のような名前に見せる事ができました。</p>
+        <p>直し：向きを変える文字を、ファイルと端末の名前から取りのぞきます。受け取る前の画面にも、直したあとの名前を出します。取りのぞく事は、テストで確かめました。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">直してコードを公開</span><span class="tag">配布は次の版から</span><span class="tag">再現した</span>
+        <h3>「外から来た」印が付かない</h3>
+        <p>Mac で受け取ったファイルに、外から来た事を示す印が付きませんでした。そのため、開く時に Mac の注意が出ない事があります。</p>
+        <p>直し：Mac では、受け取ったファイルとフォルダに印を付けます。印が付く事は、テストで確かめました。開く時に注意が出る所は、見ていません。</p>
+        <p>残り：Windows にも同じような印がありますが、手元で確かめられないので、付けていません。</p>
+      </div>
+      <div class="card red">
+        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">版を調べた</span>
+        <h3>使っている部品に、知られた弱点がある</h3>
+        <p>serde_json 1.0.154 に3件あります。番号は RUSTSEC-2026-0649、0650、0659 です。3件とも 1.0.157 では直っています。</p>
+        <p>相手から届く文字を読む所を見ましたが、弱点に当たる使い方は見つかりませんでした。アプリの枠（Tauri）の中での使い方は、調べていません。</p>
+        <p>直していない理由：部品を新しい版に入れかえる必要があります。今回は、部品の入れかえをしない決まりで直しました。</p>
+      </div>
+    </div>
+    <h3>作っている途中に見つけて直した物</h3>
+    <p class="note">変更の記録と配布の説明（2026年12月4日）から書いています。今日の検査の結果ではありません。</p>
+    <div class="cards">
+      <div class="card"><span class="tag">macOS</span><h3>配ったアプリが開けなかった</h3><p>0.1.0 は「壊れている」と出て、起動できませんでした。簡単な署名を付けて、0.1.1 で直しました。</p></div>
+      <div class="card"><span class="tag">テスト</span><h3>GitHub の macOS で3個が時間切れ</h3><p>近くの端末を探す通信が、そこでは通りませんでした。直したのではなく、macOS だけ、その3個を飛ばす形にしました。今日足した同じ種類の6個も、macOS では飛ばしています。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>4</i>AI に任せた所と、人が決めた所</h2>
+    <p>コードとテストは AI（Claude）が書きました。変更の記録に Claude の名前があります。公開する事は人が決めました。細かい分担は記録に残っていないので、ここには書きません。</p>
+  </section>
+
+  <section>
+    <h2><i>5</i>確かめていない事</h2>
+    <div class="rows">
+      <div class="row"><div><h3>外の人による検査</h3><p>この記録は、作った本人による検査です。第三者の検査は受けていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>離れた相手への送り受け</h3><p>GitHub の上のテストでは、共有コードと中継サーバーを使う送り受けが通りました。1台の機械の中での事です。本当に離れた2台の間では、試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>アプリの画面と操作</h3><p>今日は、アプリを起動していません。窓を閉じる動き、ボタンの大きさ、細かい画面の幅、メニューから終了した時の動きも見ていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>Windows・Ubuntu の画面</h3><p>README には、Windows は手元で未確認、Ubuntu は画面が未確認とあります。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>直したあとの、Mac のほかの動き</h3><p>GitHub の上では、Windows・Ubuntu・Android のアプリも組み立てられました。起動はしていません。Android で、受け取った物が「ダウンロード」へ移る所も見ていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>新しい版と 0.1.1 の間の送り受け</h3><p>0.1.1 から届く形の申し込みを読める事は、テストで見ました。本物の 0.1.1 とは、つないでいません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>本物のスマホ</h3><p>README の記録では、iPhone はシミュレータ、Android はエミュレータでの確認です。どちらもパソコンの中のまねで、本物の端末ではありません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>2台の本物の端末の間</h3><p>今日のテストは、1台の Mac の中で2台分を動かした物です。速さや、電波が弱い時の動きは見ていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><i>6</i>同じ検査をもう一度流す方法</h2>
+    <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
+    <ul>
+      <li>送り受けのテスト：<code>cargo test -p nifuda-core</code><br>Rust と、ネットワークが要ります。今日は Rust 1.99.0 で流しました。</li>
+      <li>外の中継を使うテストを除く時：<code>cargo test -p nifuda-core -- --skip send_by_code</code><br>この形でも、起動の時に中継サーバーへつなぎに行きます。今日は Mac の機能で、それを止めました。</li>
+    </ul>
+    <p class="note">問題を見つけた時の台本と、鍵を探す台本は手元の道具で、このコードには入っていません。</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Neloqir Labs<br>
+    <a href="mailto:info@neloqir.com">info@neloqir.com</a><br>
+    この記録は 2026年12月28日の時点のものです。
+  </div>
+</footer>
+
+</body>
+</html>

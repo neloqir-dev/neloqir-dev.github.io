@@ -23,10 +23,10 @@
   .facts li { background:var(--ink); padding:12px 14px; font-size:14px; line-height:1.6; }
   .facts b { display:block; font-size:12px; font-weight:400; letter-spacing:.08em; color:#bdbdbd; }
 
-  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); border-bottom:1px solid var(--ink); }
+  .score { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); border-bottom:1px solid var(--ink); }
   .score div { padding:22px 4px 20px; border-top:6px solid var(--ink); margin-right:16px; }
   .score .bad { border-top-color:var(--red); }
-  .score strong { display:block; font-size:clamp(34px,6vw,48px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score strong { display:block; white-space:nowrap; font-size:clamp(34px,4.8vw,42px); line-height:1.1; font-weight:800; font-variant-numeric:tabular-nums; }
   .score strong small { font-size:.42em; font-weight:600; margin-left:4px; }
   .score .bad strong { color:var(--red); }
   .score span { display:block; margin-top:6px; font-size:14px; line-height:1.55; }
@@ -90,10 +90,10 @@
 <main class="wrap">
 
   <div class="score" aria-label="結果のまとめ">
-    <div><strong>85<small>/ 85</small></strong><span>自動テスト通過</span></div>
+    <div><strong>111<small>/ 111</small></strong><span>自動テスト通過</span></div>
     <div><strong>0<small>件</small></strong><span>鍵・合言葉のもれ</span></div>
     <div><strong>21<small>/ 21</small></strong><span>開けたファイルとリンク</span></div>
-    <div class="bad"><strong>15<small>件</small></strong><span>今回見つけた問題（中が3件、軽いが12件。まだ直していない）</span></div>
+    <div><strong>15<small>件</small></strong><span>今回見つけた問題（中が3件、軽いが12件。どれも同じ日に直して公開した）</span></div>
   </div>
 
   <section>
@@ -101,10 +101,10 @@
     <p>ネットショップの商品の在庫を3時間ごとに確かめ、変わった時だけ Slack や Discord に知らせる仕組みです。在庫切れ、入荷、残りわずか、在庫の回復を知らせます。在庫は、Yahoo!ショッピングが公式に出している窓口から取ります。</p>
     <p>公開中のページは見本です。商品・店・在庫数は、すべて架空です。本物の商品の見張りは、まだ動かしていません。</p>
     <div class="rows">
-      <div class="row"><div><h3>見張る仕組み</h3><p>Python で 942 行です。Python のほかに、外の部品は要りません。GitHub の定期実行で動かします。</p></div></div>
-      <div class="row"><div><h3>見る画面</h3><p>HTML・CSS・JavaScript で 1,097 行です。グラフの部品と文字の形（フォント）は、外から読みます。</p></div></div>
+      <div class="row"><div><h3>見張る仕組み</h3><p>Python で 1,015 行です。Python のほかに、外の部品は要りません。GitHub の定期実行で動かします。</p></div></div>
+      <div class="row"><div><h3>見る画面</h3><p>HTML・CSS・JavaScript で 1,112 行です。グラフの部品と文字の形（フォント）は、外から読みます。</p></div></div>
       <div class="row"><div><h3>スプレッドシートの受け口</h3><p>Google の表に書き込むための、97 行の小さな仕組みです。使う人だけが入れます。</p></div></div>
-      <div class="row"><div><h3>テスト</h3><p>通知の決まりなどを確かめるテストが 859 行あります。</p></div></div>
+      <div class="row"><div><h3>テスト</h3><p>通知の決まりなどを確かめるテストが 1,144 行あります。</p></div></div>
     </div>
     <div class="links">
       <a href="https://neloqir-dev.github.io/ec-stock-alert/">見本のページを見る</a>
@@ -116,117 +116,132 @@
     <h2><i>2</i>検査の結果</h2>
     <p>どれも 2026年12月28日に実際に流した結果です。</p>
     <div class="rows">
-      <div class="row"><div><h3>自動テスト</h3><p>見張る仕組みのテストが 75 個、画面の計算のテストが 10 個です。同じ状態が続く間は通知しない、1つの商品で失敗しても続ける、合言葉がちがう書き込みを断る、などを見ています。</p><p>GitHub の上のテストも、最後の結果（11月30日）は成功でした。</p></div><span class="mark">85 / 85</span></div>
+      <div class="row"><div><h3>自動テスト</h3><p>見張る仕組みのテストが 96 個、画面のテストが 15 個です。直す前は 75 個と 10 個で、すべて通過でした。同じ状態が続く間は通知しない、1つの商品で失敗しても続ける、合言葉がちがう書き込みを断る、などを見ています。</p><p>GitHub の上のテストも、直したあとの版（590813c）で成功しました。</p></div><span class="mark">111 / 111</span></div>
       <div class="row"><div><h3>GitHub の定期実行</h3><p>新しい方から 100 回の実行のうち、見回りは 92 回で、すべて「成功」でした。</p><p>ただし、いちばん新しい回の中身を見ると、鍵が未登録のため、在庫の確認は飛ばしていました。見張りが動いた証拠にはなりません。</p></div><span class="mark yet">確認は休み</span></div>
-      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 39 個と、7 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks など）ではありません。画像 3 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
+      <div class="row"><div><h3>鍵・合言葉のもれ</h3><p>文字のファイル 41 個と、8 回分の変更の記録を、鍵や合言葉の形で探しました。自分で書いた決まりで、専用の道具（gitleaks など）ではありません。画像 3 個の中は見ていません。</p></div><span class="mark">0 件</span></div>
       <div class="row"><div><h3>外の部品の弱点</h3><p>画面が使うグラフの部品（Chart.js 4.4.7）と、手元のテストの道具 5 個を、弱点の一覧（OSV）で調べました。</p><p>グラフの部品は、中身が変わっていたら動かさない設定です。今の中身が、その設定と合う事も確かめました。</p></div><span class="mark">0 件</span></div>
-      <div class="row"><div><h3>入力のあつかい</h3><p>コードを読んで確かめました。商品の名前などは、ただの文字として画面に出します。スプレッドシートへ送る時も、計算式として動かない形にします。CSV だけは、この守りがありません（下の 3）。</p></div><span class="mark ng">一部に問題</span></div>
-      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページのファイル 11 個は、すべて開けて、手元のコードと同じ中身でした。ほかのリンクと外の部品 10 か所も開けました。http で開くと、守られた https へ送られます。</p></div><span class="mark">21 / 21</span></div>
-      <div class="row"><div><h3>画面の幅</h3><p>手元で開いた同じページを、幅 320〜1920 の 166 とおりで測りました。外の部品を読んだ時は、横のはみ出しもエラーも 0 件です。</p><p>低いボタン、1〜2字の落ち、小さいしるしがありました（下の 3）。商品と出来事の行にも「落ち」の知らせが出ましたが、横に並ぶ欄を台本が行と数えるため、数に入れていません。</p></div><span class="mark ng">問題あり</span></div>
+      <div class="row"><div><h3>入力のあつかい</h3><p>コードを読んで確かめました。商品の名前などは、ただの文字として画面に出します。スプレッドシートへ送る時も、計算式として動かない形にします。CSV だけは守りがなかったので、直しました（下の 3）。</p></div><span class="mark">直して 0 件</span></div>
+      <div class="row"><div><h3>公開中のページ（読むだけで確認）</h3><p>ページのファイル 11 個は、すべて開けて、手元のコードと同じ中身でした。ほかのリンクと外の部品 10 か所も開けました。http で開くと、守られた https へ送られます。</p><p>直して公開したあとは、画像 3 個を除く 8 個のファイルが、直した手元のコードと同じ中身である事を確かめました。公開中の画面は、動かしていません。</p></div><span class="mark">21 / 21</span></div>
+      <div class="row"><div><h3>画面の幅</h3><p>手元で開いた同じページを、幅 320〜1920 の 166 とおりで測りました。外の部品を読んだ時は、横のはみ出しもエラーも 0 件です。</p><p>はじめは、低いボタン、1〜2字の落ち、小さいしるしがありました（下の 3）。直したあとは、どれも 0 件です。商品の行は、横に並ぶ欄を台本が行と数えるため、名前だけを別に測りました。</p></div><span class="mark">直して 0 件</span></div>
       <div class="row"><div><h3>画面の操作</h3><p>画面に出さない Chrome の幅 390 で、在庫切れの商品に「20個入荷した」を押すと、入荷の通知の見本が出ました。続けて1個減らすと「通知なし」になりました。検索と、状態でのしぼり込みも動きました。</p></div><span class="mark">通過</span></div>
-      <div class="row"><div><h3>困った時の動き</h3><p>にせの店と、にせの通知先を手元に作り、通知の失敗、お試しの実行、商品の入れかえなどを試しました。外には何も送っていません。ここで多くの問題が見つかりました（下の 3）。</p></div><span class="mark ng">問題あり</span></div>
+      <div class="row"><div><h3>困った時の動き</h3><p>にせの店と、にせの通知先を手元に作り、通知の失敗、お試しの実行、商品の入れかえなどを試しました。外には何も送っていません。ここで多くの問題が見つかり、直しました（下の 3）。</p></div><span class="mark">直して通過</span></div>
     </div>
   </section>
 
   <section>
     <h2><i>3</i>見つけた問題と直し</h2>
     <h3>今回の検査で見つけた物</h3>
-    <p>15件あり、どれもまだ直していません。「再現した」は、実際に動かして確かめた物です。「読んだだけ」は、コードを読んで見つけた物です。</p>
+    <p>15件とも、同じ日に直しました。動きの直しには、直す前は落ちて、直したあとは通るテストを足しています。それぞれの説明と場所の行の番号は、直す前の物です。</p>
     <div class="cards">
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>送れなかった通知は、あとから届かない</h3>
         <p>通知を送る前に、「在庫切れになった」と記録します。3回ためして送れないと、次の回は「変化なし」になり、通知は二度と出ません。</p>
         <p>送れなかった事は、実行の記録には残ります。</p>
+        <p>直し：送れなかった通知を宛先ごとに残し、次の回に古い順で送り直します。送れた宛先には、二重に送りません。残すのは、宛先ごとに新しい20通までです。</p>
         <p>場所：main.py 189・216行</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>お試しの実行が、本物の通知を消す</h3>
         <p><code>--dry-run</code> は、通知を送らずに内容だけを見る動かし方です。ところが、記録は本物と同じ場所に書きます。</p>
         <p>お試しで在庫切れを見つけると、次の本物の実行では通知が出ませんでした。説明書のとおりに試すと起きます。</p>
+        <p>直し：お試しの実行では、記録も通知もしない形に変えました。説明書も合わせました。</p>
         <p>場所：main.py 189行</p>
       </div>
       <div class="card red">
-        <span class="tag r">中</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">中</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>見張りをやめた商品が、一覧に残る</h3>
         <p>設定から商品を外しても、最後の状態が「今の在庫」として残ります。もう確かめていないのに、在庫切れのままに見えます。</p>
         <p>画面とスプレッドシートの両方で起きます。</p>
+        <p>直し：今の設定にある商品だけを、一覧と「現在の在庫」に出します。履歴には残ります。</p>
         <p>場所：main.py 136行、logic.js 76行</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>表への書き込みが、2万行で止まる</h3>
         <p>スプレッドシートの受け口は、1つの表で2万行までです。こえると、履歴と出来事の表が新しくなりません。</p>
         <p>見本の12商品は、30日で834行でした。同じ速さなら、2年ほどで届きます。</p>
+        <p>直し：新しい方から2万行までを送ります。古い記録は CSV に残ります。</p>
         <p>場所：sheet_writer.js 15・50行</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>基準を変えただけで、通知が出る</h3>
         <p>「残りわずか」の基準を5個から10個に変えると、在庫が8個のままでも「残り8個（前回 残り8個）」と通知が出ました。</p>
+        <p>直し：在庫の数が同じ時は、記録だけを直し、通知はしません。</p>
         <p>場所：main.py 113行</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>色やサイズごとの売り切れは分からない</h3>
-        <p>在庫数は、色やサイズの分を合計して見ます。Mが0個でも、Lが20個あれば「在庫あり」です。この事が説明書にありません。</p>
+        <p>在庫数は、色やサイズの分を合計して見ます。Mが0個でも、Lが20個あれば「在庫あり」です。この事が説明書にありませんでした。</p>
         <p>手で作った応答で確かめました。</p>
+        <p>直し：説明書と設定ファイルに、この事を書きました。合計で見る動きは変えていません。</p>
         <p>場所：yahoo.py 73行</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>店の名前が、計算式として保存される</h3>
         <p>店の名前が「=」で始まると、保存した CSV にそのまま入ります。表計算ソフトが式として読むおそれがあります。</p>
         <p>スプレッドシートへ書く時は防いでいますが、CSV は防いでいません。Excel では開いていません。</p>
+        <p>直し：式として読まれる形の文字には、先頭に「'」を付けます。画面では外して出します。</p>
         <p>場所：stock.py 132行</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>見本を動かすと、本物の記録が消える</h3>
         <p>置き場所を書かずに見本のデータで動かすと、それまでの本物の記録が、確認なしで見本に置きかわります。</p>
         <p>説明書の手順は、別の場所を使う書き方です。</p>
+        <p>直し：本物の記録がある場所では、見本の書き込みを断って止まります。</p>
         <p>場所：main.py 176行</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>通知先の書きまちがいが、記録に出る</h3>
         <p>通知先の URL の頭の「https://」を忘れると、その URL が実行の記録にそのまま出ます。URL は合言葉と同じで、人に見せない物です。</p>
+        <p>直し：URL は出さず、「書き方が正しくない」とだけ出します。</p>
         <p>場所：retry.py 22行</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">読んだだけ</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">あとで再現した</span>
         <h3>記録の保存が負けると、通知が重なる</h3>
-        <p>見回りの間に別の変更が入ると、記録の保存に失敗します。通知は送ったあとなので、次の回に同じ通知がまた出ます。</p>
+        <p>見回りの間に別の変更が入ると、記録の保存に失敗しました。通知は送ったあとなので、次の回に同じ通知がまた出ます。</p>
+        <p>直し：先に入った変更を取りこみ、3回までやり直します。手元に作った置き場所で確かめました。残り：同じ記録が両方で変わった時は、保存せずに止まります。GitHub の定期実行の中では未確認です。</p>
         <p>場所：check.yml 63行</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>出来事は、40件までしか見られない</h3>
         <p>見本の出来事は79件ありますが、「もっと前の出来事も見る」を押しても40件で終わります。残りがある事も出ません。CSV には全部あります。</p>
+        <p>直し：押すたびに40件ずつ足し、最後まで見られます。79件すべて出る事を確かめました。</p>
         <p>場所：app.js 259行</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>広い画面で、押す所が低い</h3>
         <p>目安の高さ44に対し、幅770以上では、CSV を保存するリンク2つが36、ほかのボタンや入力欄が30〜40でした。幅760以下では、すべて44以上です。</p>
+        <p>直し：どの幅でも、高さを44以上にしました。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>文の終わりに1〜2字だけ落ちる</h3>
         <p>7つの文で、どこかの幅で起きました。多い2つの文は、166 とおりのうち 88 と 89 で起き、パソコンの幅でも出ます。</p>
+        <p>直し：言葉の切れ目で行を分け、最後の行が短くならない決まりを付けました。Chrome では 0 になりました。ほかのブラウザでは、まだ落ちる事があります。</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>状態のしるしが小さい</h3>
         <p>「✕」「△」「●」「○」の大きさが 9.75〜11.25 で、目安の12より小さいです。となりの言葉でも状態は分かります。</p>
+        <p>直し：どのしるしも12にしました。</p>
         <p>場所：style.css 181行</p>
       </div>
       <div class="card red">
-        <span class="tag r">軽い</span><span class="tag">まだ直していない</span><span class="tag">再現した</span>
+        <span class="tag r">軽い</span><span class="tag">直して公開した</span><span class="tag">再現した</span>
         <h3>外の部品を読む事の説明がない</h3>
-        <p>ページを開くと、見る人のブラウザが Google と jsDelivr につなぎます。その説明がページにありません。</p>
+        <p>ページを開くと、見る人のブラウザが Google と jsDelivr につなぎます。その説明がページにありませんでした。</p>
         <p>グラフの部品が読めないと、グラフは空のままで、お知らせも出ません。幅320では横に11はみ出しました。</p>
+        <p>直し：ページの下に説明を書きました。グラフの部品が読めない時は、お知らせを出します。外から読む事は、今も同じです。</p>
         <p>場所：index.html 11・113行</p>
       </div>
     </div>
@@ -263,6 +278,7 @@
       <div class="row"><div><h3>本物の在庫を取る所</h3><p>Yahoo!ショッピングの窓口には、つないでいません。鍵が要るためです。テストは、手で作った応答で流しています。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>本物の Slack・Discord への通知</h3><p>通知が本当に届く所は、今日は試していません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>スプレッドシートへの書き込み</h3><p>本物の表への書き込みは試していません。README にも、公開の時点で確かめていないと書いています。</p><p>数式で読み込む方法は、変更の記録（11月29日）に「実際のスプレッドシートで確かめた」とあります。今日は試していません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>定期実行の中での、直したあとの動き</h3><p>GitHub の自動テストは通りました。記録を保存する所は、鍵が未登録で飛ばされるため、本物の定期実行ではまだ動いていません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>長い間の見張り</h3><p>本物の商品で、何日も続けて動かした結果はありません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
@@ -273,8 +289,8 @@
     <h2><i>6</i>同じ検査をもう一度流す方法</h2>
     <p>コードのフォルダで次を流すと、テストの数字が出ます。</p>
     <ul>
-      <li>見張る仕組みのテスト：<code>pytest</code><br>Python 3.12 以上と pytest が要ります。今日は Python 3.15.2 で流しました。</li>
-      <li>画面の計算のテスト：<code>node --test tests/js/*.test.js</code><br>Node.js 22 以上が要ります。今日は 26.10.0 で流しました。</li>
+      <li>見張る仕組みのテスト：<code>pytest</code><br>Python 3.12 以上、pytest、Node.js、git が要ります。今日は Python 3.15.2 で流しました。</li>
+      <li>画面のテスト：<code>node --test tests/js/*.test.js</code><br>Node.js 22 以上が要ります。今日は 26.10.0 で流しました。</li>
     </ul>
     <p class="note">幅の点検、鍵を探す台本、問題を再現した台本は手元の道具で、このコードには入っていません。</p>
   </section>
