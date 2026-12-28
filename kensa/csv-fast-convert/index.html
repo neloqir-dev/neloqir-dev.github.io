@@ -256,7 +256,7 @@
       <div class="row"><div><h3>本物のレジと会計ソフト</h3><p>本物のファイルを読む事も、会計ソフトに取りこむ事も試していません。README にも、同じ事を書いています。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>直したあとの公開ページの操作</h3><p>公開ページの上でボタンを押す事は、していません。手元の Chrome では、見本を変換できました。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>Windows</h3><p>道具を動かしたのは、Mac だけです。途中で止めた時の片づけも、Windows では試していません。GitHub の上のテストは Linux で流れています。</p></div><span class="mark yet">未確認</span></div>
-      <div class="row"><div><h3>300万行と、Python との比べ</h3><p>README には、300万行が約 4.4 秒、Python で書いた物の約1.9倍の速さとあります。2026年12月7日の README の記録です。今日も流しましたが、300万行は 4.40 秒の回と、27〜30 秒の回があり、ばらつきました。原因は調べていないので、確かめた事にはしていません。</p></div><span class="mark yet">未確認</span></div>
+      <div class="row"><div><h3>300万行と、Python との比べ</h3><p>README には、300万行が約 4.4 秒、Python で書いた物の約1.9倍の速さとあります。今日ははじめ、300万行が 4.40 秒の回と 27〜30 秒の回に分かれました。</p><p>調べた事：何も足さずに測ると 4.10〜4.18 秒でした。道具がする仕事の量は、速い回も遅い回も同じです。優先度を下げて動かすと 19.7 秒、そこに重い処理が重なると 21.6 秒になりました。置き場を変えても変わりません。Python の版は100万行で 2.74・2.77 秒、この道具は 1.37〜1.38 秒で、出力は同じでした。</p><p>残り：27〜30 秒そのものは再現していません。優先度が下がった所に重い処理が重なった物と考えていますが、その時の様子は残っていません。測ったのはこの Mac 1台だけです。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>デモでの大きいデータ</h3><p>デモで動かしたのは、2,000 行の見本だけです。それより大きいデータは、今日は試していません。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>本物のスマホと、ほかのブラウザ</h3><p>今日の点検は、パソコンの Chrome だけです。</p></div><span class="mark yet">未確認</span></div>
       <div class="row"><div><h3>専用の道具での鍵の検査</h3><p>専用の道具（gitleaks など）では流していません。</p></div><span class="mark yet">未確認</span></div>
